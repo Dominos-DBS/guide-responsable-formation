@@ -1,6 +1,12 @@
 {
-  "version": "0.17.9",
+  "version": "0.17.10",
   "releases": [
+    {
+      "version": "0.17.10",
+      "notes": [
+        "Activer le mode démo conserve la page en cours."
+      ]
+    },
     {
       "version": "0.17.9",
       "notes": [
