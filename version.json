@@ -1,6 +1,13 @@
 {
-  "version": "0.17.6",
+  "version": "0.17.7",
   "releases": [
+    {
+      "version": "0.17.7",
+      "notes": [
+        "Deux exemples de cahiers des charges dans le mode démo : premiers secours et Power BI.",
+        "Modèle réutilisable, simple ou complet, à remplir dans l’application ou à imprimer."
+      ]
+    },
     {
       "version": "0.17.6",
       "notes": [
