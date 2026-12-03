@@ -1,6 +1,13 @@
 {
-  "version": "0.17.10",
+  "version": "0.17.11",
   "releases": [
+    {
+      "version": "0.17.11",
+      "notes": [
+        "Cahier des charges Brillant complet et modifiable, avec logo, neuf tableaux et annexes.",
+        "Impression Brillant en six pages A4, proche du document Word de référence."
+      ]
+    },
     {
       "version": "0.17.10",
       "notes": [
