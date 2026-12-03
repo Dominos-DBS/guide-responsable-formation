@@ -1,6 +1,13 @@
 {
-  "version": "0.17.12",
+  "version": "0.17.13",
   "releases": [
+    {
+      "version": "0.17.13",
+      "notes": [
+        "Le comparateur présente le budget prévu dans Planification et l’écart au budget.",
+        "Les plafonds fixes Brillant sont propres à ce cas en mode démo."
+      ]
+    },
     {
       "version": "0.17.12",
       "notes": [
