@@ -1,6 +1,12 @@
 {
-  "version": "0.17.7",
+  "version": "0.17.8",
   "releases": [
+    {
+      "version": "0.17.8",
+      "notes": [
+        "Cas Brillant dans le mode démo : transmission des savoir-faire, besoin lié, planification et budget, achats et cahier des charges complet."
+      ]
+    },
     {
       "version": "0.17.7",
       "notes": [
