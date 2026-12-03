@@ -1,6 +1,13 @@
 {
-  "version": "0.17.11",
+  "version": "0.17.12",
   "releases": [
+    {
+      "version": "0.17.12",
+      "notes": [
+        "Cas et document Brillant mis à jour selon la révision 13.",
+        "Dépouillement Brillant avec preuves par critère, notation du formateur à 0/8/10, seuil technique et contrôle des plafonds TTC."
+      ]
+    },
     {
       "version": "0.17.11",
       "notes": [
