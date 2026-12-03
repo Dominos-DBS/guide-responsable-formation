@@ -1,6 +1,13 @@
 {
-  "version": "0.17.8",
+  "version": "0.17.9",
   "releases": [
+    {
+      "version": "0.17.9",
+      "notes": [
+        "Création guidée du cahier des charges depuis une formation validée, avec reprise des informations connues et questions sur les données manquantes.",
+        "Relire et modifier le brouillon avant de l’enregistrer, en format simple ou complet."
+      ]
+    },
     {
       "version": "0.17.8",
       "notes": [
