@@ -1,6 +1,20 @@
 {
-  "version": "0.17.4",
+  "version": "0.17.6",
   "releases": [
+    {
+      "version": "0.17.6",
+      "notes": [
+        "Le cahier des charges est lié aux achats, avec formats simple et complet.",
+        "Comparaison pondérée des offres et décision motivée.",
+        "Checklist de réalisation, indicateurs de formation et objectifs mesurables."
+      ]
+    },
+    {
+      "version": "0.17.5",
+      "notes": [
+        "Création et impression de cahiers des charges avec préremplissage depuis le planning."
+      ]
+    },
     {
       "version": "0.17.4",
       "notes": [
