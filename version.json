@@ -1,6 +1,13 @@
 {
-  "version": "0.17.13",
+  "version": "0.17.14",
   "releases": [
+    {
+      "version": "0.17.14",
+      "notes": [
+        "Questionnaire et cahier des charges complet structurés sur le modèle de consultation Rév. 13.",
+        "Aperçu PDF avant enregistrement, sommaire et cadres de réponse technique et financière."
+      ]
+    },
     {
       "version": "0.17.13",
       "notes": [
