@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mettre à jour Guide Responsable formation</title>
+<style>
+body{font:16px/1.5 system-ui;background:#eef6ec;color:#173352;margin:0;padding:clamp(18px,5vw,56px)}
+main{max-width:680px;margin:auto;background:white;border:1px solid #cde3cc;border-top:4px solid #288840;border-radius:16px;padding:clamp(18px,5vw,36px)}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.12}button{font:inherit;font-weight:700;border:1px solid #173352;border-radius:8px;padding:9px 14px;background:white;color:#173352;margin:4px 8px 4px 0}
+button.primary{background:#173352;color:white}button:disabled{opacity:.5}a{color:inherit}
+</style>
+<main>
+<h1>Mettre à jour Guide Responsable formation</h1>
+<p>Choisissez le fichier HTML du Guide que vous ouvrez habituellement. L’application est mise à jour au même emplacement, ce qui conserve l’accès aux données enregistrées dans Chrome.</p>
+<p>Le navigateur vous demandera d’autoriser la modification du fichier sélectionné.</p>
+<button id="pick" type="button" class="primary" disabled>Choisir le fichier installé</button>
+<button id="apply" type="button" hidden>Appliquer la mise à jour</button>
+<p id="status" role="status" aria-live="polite">Recherche de la version disponible…</p>
+<a href="./">Retour à la page du Guide</a>
+</main>
+<script src="install-update.js"></script>
+<script>
+(async()=>{
+ const status=document.getElementById('status'),pick=document.getElementById('pick');
+ if(!supportsLocalUpdate()){
+  status.textContent='Ouvrez cette page dans une version récente de Chrome ou Edge.';
+  return;
+ }
+ try{
+  const release=new URL('./',location.href);
+  const manifest=new URL('version.json',release);
+  manifest.searchParams.set('check',String(Date.now()));
+  const response=await fetch(manifest,{cache:'no-store',signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw Error();
+  const item=updateTarget(await response.json());
+  if(!item)throw Error();
+  status.textContent='Version disponible : '+item.version+'.';
+  pick.disabled=false;
+  bindLocalUpdateControls({release,item,pick,apply:document.getElementById('apply'),status,onComplete:()=>{
+   status.textContent='Mise à jour installée. Rechargez l’onglet du Guide ou rouvrez le même fichier HTML.';
+  }});
+ }catch{status.textContent='La mise à jour est momentanément indisponible. Rechargez cette page pour réessayer.'}
+})();
+</script>
+</html>

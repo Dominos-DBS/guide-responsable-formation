@@ -1,6 +1,13 @@
 {
-  "version": "0.17.14",
+  "version": "0.17.15",
   "releases": [
+    {
+      "version": "0.17.15",
+      "notes": [
+        "Mise à jour du fichier HTML installé directement dans Chrome ou Edge, après sélection et confirmation.",
+        "Page de mise à niveau officielle pour les versions précédentes."
+      ]
+    },
     {
       "version": "0.17.14",
       "notes": [
@@ -147,5 +154,11 @@
         "Ventilation du planning par groupe et alertes sur les objectifs et les budgets."
       ]
     }
-  ]
+  ],
+  "installedUpdate": {
+    "file": "guide-responsable-formation-update.bin",
+    "version": "0.17.15",
+    "size": 2368550,
+    "sha256": "91e91856e5514372c88044dea037f34d08e63b5ea1cf963a25acba195d675fdb"
+  }
 }
