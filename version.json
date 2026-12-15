@@ -1,6 +1,14 @@
 {
-  "version": "0.17.15",
+  "version": "0.18.0",
   "releases": [
+    {
+      "version": "0.18.0",
+      "notes": [
+        "Plan d’évaluation par session : objectifs, critères, cibles, méthodes, responsables et échéances.",
+        "Saisie distincte des acquis et du transfert au poste, preuves, décisions, actions et bilan imprimable.",
+        "Exemple Brillant préremplissable (14/20 et J+60) ; anciennes évaluations conservées."
+      ]
+    },
     {
       "version": "0.17.15",
       "notes": [
@@ -157,8 +165,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.17.15",
-    "size": 2368550,
-    "sha256": "91e91856e5514372c88044dea037f34d08e63b5ea1cf963a25acba195d675fdb"
+    "version": "0.18.0",
+    "size": 2393764,
+    "sha256": "df4114ec6fbc90f0b3c8e20e93ff27607ac9606d745213866e446f0e9954bad3"
   }
 }

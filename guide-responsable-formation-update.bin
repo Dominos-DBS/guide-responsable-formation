@@ -4117,7 +4117,7 @@ var qrcode = function() {
 'use strict';
 const RELEASE='https://dominos-dbs.com/guide-responsable-formation/';
 
-const APP_VERSION='0.17.15';
+const APP_VERSION='0.18.0';
 const versionPattern=/^\d{1,6}\.\d{1,6}\.\d{1,6}$/;
 function compareVersions(a,b){
  const first=a.split('.').map(Number),second=b.split('.').map(Number);
@@ -8042,8 +8042,157 @@ function bindLocalUpdateControls({release,item,expected,pick,apply,status,onComp
  };
 }
 
-const KEY='atelier-formation-data-v1';
-let data=empty(), page='home', storageError=false;
+let activeEvaluationSession='';
+const evaluationKinds={learning:'Acquis',transfer:'Transfert au poste'};
+const evaluationDecisions=['','Valider','Ajuster','Réévaluer'];
+const evaluationFields={objective:1600,criterion:500,method:500,owner:150,due:10,target:10,baseline:160};
+const observationFields={subject:150,date:10,value:10,evidence:1000,decision:30,action:500,actionOwner:150,actionDue:10};
+const evaluationError=message=>'<p id="workflow-error" class="notice" role="alert" hidden>'+esc(message||'')+'</p>';
+const evaluationDateValid=value=>/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
+const evaluationIdValid=id=>typeof id==='string'&&/^[a-f0-9-]{36}$/i.test(id);
+const evaluationValue=value=>/^\d{1,7}(\.\d{1,3})?$/.test(value);
+function validateEvaluationPlans(workspace){
+ const textFields=(record,fields)=>record&&Object.entries(fields).every(([k,max])=>typeof record[k]==='string'&&record[k].length<=max);
+ for(const session of workspace.sessions){
+  const plan=session.evaluationPlan;if(plan===undefined)continue;
+  if(!Array.isArray(plan)||plan.length>100)throw Error('Plan d’évaluation invalide.');
+  const ids=new Set();
+  for(const row of plan){
+   const metric=row?.metric;
+   if(!textFields(row,evaluationFields)||!evaluationIdValid(row.id)||ids.has(row.id)||!Object.hasOwn(evaluationKinds,row.kind)||!['score','yesno'].includes(metric)||!row.objective.trim()||!row.criterion.trim()||!row.method.trim()||!row.owner.trim()||!evaluationDateValid(row.due)||!(metric==='score'?evaluationValue(row.target):['oui','non'].includes(row.target))||!Array.isArray(row.results)||row.results.length>500)throw Error('Complétez l’objectif, le critère, la méthode, le responsable, l’échéance et la cible du plan.');
+   ids.add(row.id);
+   const subjects=new Set(); 
+   for(const result of row.results){
+    if(!textFields(result,observationFields)||!evaluationIdValid(result.id)||ids.has(result.id)||!evaluationDateValid(result.date)||!(metric==='score'?evaluationValue(result.value):['oui','non'].includes(result.value))||!result.evidence.trim()||!evaluationDecisions.includes(result.decision)||(result.action&&(!result.actionOwner.trim()||!evaluationDateValid(result.actionDue)))||(!result.action&&(result.actionOwner||result.actionDue)))throw Error('Indiquez la date, le résultat et la preuve. Si une action est prévue, précisez qui fait quoi et pour quand.');
+    const subject=result.subject.trim().toLocaleLowerCase('fr');if(subjects.has(subject))throw Error('Ce participant (ou le groupe) a déjà un résultat sur ce critère. Modifiez le résultat existant.');
+    subjects.add(subject);ids.add(result.id);
+   }
+  }
+ }
+}
+function evaluationPlusDays(base,days){
+ if(!evaluationDateValid(base))return '';
+ const date=new Date(base+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+days);return date.toISOString().slice(0,10);
+}
+function evaluationOutcome(row,result){
+ if(!result)return 'À évaluer';
+ return (row.metric==='score'?Number(result.value)>=Number(row.target):result.value===row.target)?'Cible atteinte':'Cible non atteinte';
+}
+function evaluationTarget(row){return row.metric==='score'?'≥ '+row.target:row.target==='oui'?'Oui':'Non'}
+function evaluationObserved(row,result){return row.metric==='score'?result.value:result.value==='oui'?'Oui':'Non'}
+function evaluationContext(session){
+ const objective=specificationForSession(session)?.objectives||session.objective||'';
+ return {objective,base:session.end||session.start||''};
+}
+function evaluationInput(name,label,value,options={}){
+ const type=options.type||'text', attrs=' name="'+name+'"'+(options.required?' required':'')+(options.max?' maxlength="'+options.max+'"':'')+(options.number?' min="0" max="9999999" step="0.001"':'');
+ return '<label>'+label+(type==='area'?'<textarea rows="3"'+attrs+'>'+esc(value)+'</textarea>':'<input type="'+type+'" value="'+esc(value)+'"'+attrs+'>')+'</label>';
+}
+function evaluationSelect(name,label,value,choices,required=false){
+ return '<label>'+label+'<select name="'+name+'"'+(required?' required':'')+'>'+choices.map(([id,title])=>'<option value="'+esc(id)+'"'+(id===value?' selected':'')+'>'+esc(title)+'</option>').join('')+'</select></label>';
+}
+function evaluationFind(sessionId,rowId){return data.sessions.find(s=>s.id===sessionId)?.evaluationPlan?.find(row=>row.id===rowId)}
+function evaluationSave(sessionId,change){
+ const session=data.sessions.find(s=>s.id===sessionId);if(!session)throw Error('Session introuvable.');
+ saveSessionWorkflow(sessionId,{evaluationPlan:change(session.evaluationPlan||[])});
+}
+function evaluationPlanView(){
+ const intro='<div class="card"><h2>Plan d’évaluation</h2><p>Préparez les critères avant la formation, puis saisissez les preuves d’acquisition et d’application au poste. Les anciennes notes à chaud et à froid restent ci-dessous.</p>';
+ if(!data.sessions.length)return intro+'<p>Créez une session dans Planification pour démarrer.</p><button data-page="sessions">Ouvrir la planification</button></div>';
+ const session=data.sessions.find(row=>row.id===activeEvaluationSession)||data.sessions.find(row=>row.evaluationPlan?.length)||data.sessions[0];
+ activeEvaluationSession=session.id;
+ const plan=session.evaluationPlan||[], options=data.sessions.map(s=>[s.id,s.title+' · '+sessionDateLabel(s)]);
+ const results=plan.flatMap(row=>row.results.map(result=>[row,result]));
+ const pending=plan.filter(row=>!row.results.length).length;
+ return intro+evaluationSelect('evaluation-session','Session',session.id,options).replace('<select name="evaluation-session"','<select id="evaluation-session" name="evaluation-session"')+
+ '<div class="actions" style="margin:10px 0"><button class="primary" data-eval-add="'+esc(session.id)+'">Ajouter un critère</button>'+
+ (plan.length?'<button data-eval-print="'+esc(session.id)+'">Imprimer / enregistrer le bilan PDF</button>':'')+
+ (plan.length===0&&/formateurs internes/i.test(session.title)?'<button data-eval-brillant="'+esc(session.id)+'">Préremplir l’exemple Brillant</button>':'')+'</div>'+
+ '<p>'+plan.length+' critère(s) · '+pending+' sans résultat · '+results.length+' résultat(s) saisi(s)</p>'+
+ (!plan.length?'<p>Aucun critère défini.</p>':plan.map(row=>evaluationRow(session,row)).join(''))+'</div>';
+}
+function evaluationRow(session,row){
+ const r=esc(row.id), s=esc(session.id);
+ return '<details style="margin:10px 0"><summary><strong>'+evaluationKinds[row.kind]+' · '+esc(row.criterion)+'</strong> · '+(row.results.length?row.results.length+' résultat(s)':'À évaluer')+' · Échéance : '+esc(row.due)+'</summary>'+
+ '<dl><dt><strong>Objectif</strong></dt><dd>'+esc(row.objective)+'</dd><dt><strong>Cible</strong></dt><dd>'+esc(evaluationTarget(row))+'</dd><dt><strong>Méthode / preuve attendue</strong></dt><dd>'+esc(row.method)+'</dd><dt><strong>Responsable</strong></dt><dd>'+esc(row.owner)+'</dd>'+
+ (row.baseline?'<dt><strong>Point de départ</strong></dt><dd>'+esc(row.baseline)+'</dd>':'')+'</dl>'+
+ '<div class="actions"><button data-eval-edit="'+r+'" data-eval-session="'+s+'">Modifier le critère</button><button class="primary" data-eval-result="'+r+'" data-eval-session="'+s+'">Saisir un résultat</button></div>'+
+ (row.results.length?'<ul>'+row.results.map(o=>'<li><strong>'+esc(o.subject||'Groupe')+'</strong> · '+esc(o.date)+' · '+esc(evaluationObserved(row,o))+' · '+evaluationOutcome(row,o)+'<br>Preuve : '+esc(o.evidence)+(o.decision?'<br>Décision : '+esc(o.decision):'')+(o.action?'<br>Action : '+esc(o.action)+' · '+esc(o.actionOwner)+' · '+esc(o.actionDue):'')+' <button data-eval-result="'+r+'" data-eval-session="'+s+'" data-eval-observation="'+esc(o.id)+'">Modifier</button></li>').join('')+'</ul>':'')+'</details>';
+}
+function evaluationForm(title,body,onSave,onDelete){
+ const dialog=workflowDialog(title,'<form id="evaluation-form">'+body+evaluationError()+'<div class="actions"><button class="primary">Enregistrer</button>'+(onDelete?'<button type="button" id="evaluation-delete">Supprimer</button>':'')+'</div></form>');
+ const complete=()=>{dialog.close();render();$( 'evaluation-session')?.focus()};
+ $('evaluation-form').onsubmit=event=>{event.preventDefault();try{onSave(new FormData(event.target));complete()}catch(error){workflowError(error)}};
+ if(onDelete)$('evaluation-delete').onclick=()=>{if(!confirm('Supprimer cet élément ?'))return;try{onDelete();complete()}catch(error){workflowError(error)}};
+}
+function evaluationTargetControl(metric,value,name){
+ return metric==='yesno'?evaluationSelect(name,'Valeur',value,[['','Sélectionner'],['oui','Oui'],['non','Non']],true):evaluationInput(name,name==='target'?'Seuil minimal':'Résultat mesuré',value,{type:'number',number:true,required:true});
+}
+function editEvaluationCriterion(sessionId,id){
+ const session=data.sessions.find(s=>s.id===sessionId);if(!session)return;
+ const current=evaluationFind(sessionId,id), context=evaluationContext(session);
+ const row=current||{objective:context.objective.slice(0,1600),kind:'learning',metric:'score',target:'',due:context.base,results:[]};
+ const field=(key,label,options={})=>evaluationInput(key,label,row[key]||'',{max:evaluationFields[key],...options});
+ evaluationForm(current?'Modifier le critère':'Ajouter un critère',
+ '<p>'+esc(session.title)+'</p>'+evaluationSelect('kind','Niveau',row.kind,Object.entries(evaluationKinds),true)+
+ field('objective','Objectif à vérifier',{type:'area',required:true})+field('criterion','Critère observable',{required:true})+
+ '<div class="grid">'+evaluationSelect('metric','Type de mesure',row.metric,[['score','Nombre / note'],['yesno','Oui / non']],true)+'<div id="evaluation-target">'+evaluationTargetControl(row.metric,row.target,'target')+'</div></div>'+
+ field('baseline','Point de départ (facultatif)')+field('method','Méthode et preuve attendue',{type:'area',required:true})+
+ '<div class="grid">'+field('owner','Responsable de l’évaluation',{required:true})+field('due','Date prévue',{type:'date',required:true})+'</div>',
+ form=>{
+  const values=Object.fromEntries(Object.keys(evaluationFields).map(key=>[key,String(form.get(key)||'').trim()]));
+  const next={...values,id:current?.id||uid(),kind:String(form.get('kind')),metric:String(form.get('metric')),results:row.results};
+  if(current?.results.length&&(next.kind!==current.kind||next.metric!==current.metric||next.target!==current.target||next.objective!==current.objective||next.criterion!==current.criterion))throw Error('Des résultats existent. Ajoutez un nouveau critère pour changer l’objectif, le critère, la mesure ou la cible.');
+  evaluationSave(sessionId,list=>current?list.map(x=>x.id===id?next:x):[...list,next]);
+ },current&&!current.results.length?()=>evaluationSave(sessionId,list=>list.filter(x=>x.id!==id)):null);
+ const form=$('evaluation-form');
+ form.elements.metric.onchange=()=>{$('evaluation-target').innerHTML=evaluationTargetControl(form.elements.metric.value,'','target')};
+ if(!current)form.elements.kind.onchange=()=>{
+  const transfer=form.elements.kind.value==='transfer';
+  form.elements.metric.value=transfer?'yesno':'score';form.elements.metric.onchange();
+  form.elements.due.value=evaluationPlusDays(context.base,transfer?60:0);
+ };
+}
+function editEvaluationResult(sessionId,rowId,resultId){
+ const row=evaluationFind(sessionId,rowId);if(!row)return;
+ const current=row.results.find(o=>o.id===resultId), value=current||{date:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)};
+ const field=(key,label,options={})=>evaluationInput(key,label,value[key]||'',{max:observationFields[key],...options});
+ evaluationForm(current?'Modifier le résultat':'Saisir un résultat',
+ '<p>'+esc(row.criterion)+' · Cible : '+esc(evaluationTarget(row))+'</p>'+
+ field('subject','Participant ou groupe (laisser vide pour le groupe)')+
+ '<div class="grid">'+field('date','Date d’évaluation',{type:'date',required:true})+evaluationTargetControl(row.metric,value.value||'','value')+'</div>'+
+ field('evidence','Preuve observée ou référence',{type:'area',required:true})+
+ evaluationSelect('decision','Décision',value.decision||'',evaluationDecisions.map(d=>[d,d||'À décider']))+
+ field('action','Action de suivi (facultative)',{type:'area'})+'<div class="grid">'+field('actionOwner','Responsable de l’action')+field('actionDue','Échéance de l’action',{type:'date'})+'</div>',
+ form=>{
+  const next={id:current?.id||uid(),...Object.fromEntries(Object.keys(observationFields).map(key=>[key,String(form.get(key)||'').trim()]))};
+  evaluationSave(sessionId,list=>list.map(x=>x.id!==rowId?x:{...x,results:current?x.results.map(o=>o.id===resultId?next:o):[...x.results,next]}));
+ },current?()=>evaluationSave(sessionId,list=>list.map(x=>x.id!==rowId?x:{...x,results:x.results.filter(o=>o.id!==resultId)})):null);
+}
+function prefillBrillantEvaluation(sessionId){
+ const session=data.sessions.find(s=>s.id===sessionId);if(!session||session.evaluationPlan?.length||!/formateurs internes/i.test(session.title))return;
+ const context=evaluationContext(session);
+ if(!context.base)throw Error('Renseignez d’abord la date de fin de session dans Planification.');
+ const seed={objective:context.objective.slice(0,1600)||'Concevoir, animer et évaluer une courte formation interne.',baseline:'',results:[]};
+ evaluationSave(sessionId,()=>[
+  {...seed,id:uid(),kind:'learning',metric:'score',criterion:'Animer et évaluer une mini-séance sur une activité métier',target:'14',due:context.base,method:'Mise en situation de 15 minutes ; conserver la grille notée sur 20.',owner:'Formateur'},
+  ...['Objectif expliqué','Mise en pratique encadrée','Acquis vérifiés'].map(criterion=>({...seed,id:uid(),kind:'transfer',metric:'yesno',criterion,target:'oui',due:evaluationPlusDays(context.base,60),method:'Observation d’une séance interne ; noter un exemple concret observé au poste.',owner:'Manager / observateur désigné'}))
+ ]);render();
+}
+function printEvaluationPlan(sessionId){
+ const session=data.sessions.find(s=>s.id===sessionId);if(!session?.evaluationPlan?.length)return;
+ const block=(label,value)=>'<p><strong>'+label+' :</strong> '+esc(value||'—')+'</p>';
+ const records=session.evaluationPlan.map(row=>'<section><h2>'+evaluationKinds[row.kind]+' · '+esc(row.criterion)+'</h2>'+
+ block('Objectif',row.objective)+block('Cible',evaluationTarget(row))+block('Responsable et échéance',row.owner+' · '+row.due)+block('Méthode / preuve attendue',row.method)+(row.baseline?block('Point de départ',row.baseline):'')+
+ (!row.results.length?'<p>À évaluer</p>':row.results.map(o=>'<article><h3>'+esc(o.subject||'Groupe')+' · '+esc(o.date)+'</h3>'+block('Résultat',evaluationObserved(row,o)+' · '+evaluationOutcome(row,o))+block('Preuve',o.evidence)+block('Décision',o.decision||'À décider')+(o.action?block('Action',o.action+' · '+o.actionOwner+' · '+o.actionDue):'')+'</article>').join(''))+'</section>').join('');
+ const frame=document.createElement('iframe');frame.className='planning-print-frame';frame.title='Bilan d’évaluation';
+ frame.onload=()=>{const win=frame.contentWindow;win.addEventListener('afterprint',()=>frame.remove(),{once:true});win.focus();win.print()};
+ frame.srcdoc='<!doctype html><html lang="fr"><meta charset="utf-8"><title>Bilan d’évaluation</title><style>@page{size:A4;margin:16mm}body{font:11pt system-ui;color:#173352}h1{margin-bottom:0}h2{font-size:14pt;border-bottom:1px solid #cfcfcf;break-after:avoid}h3,p{margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere}article{break-inside:avoid;margin-top:10px;padding-left:10px;border-left:2px solid #286943}</style><h1>Bilan d’évaluation</h1>'+block('Session',session.title)+block('Dates',sessionDateLabel(session))+block('Entreprise',data.profile?.company)+records+'</html>';
+ document.body.append(frame);
+}
+
+
+const KEY='atelier-formation-data-v1';let data=empty(), page='home', storageError=false;
 try {const saved=localStorage.getItem(KEY);if(saved){const next=JSON.parse(saved);validate(next);data=next}} catch {storageError=true}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>crypto.randomUUID();
@@ -8121,13 +8270,14 @@ function render(){
  }else if(page==='files'){
  html+='<div class="grid"><div class="card"><h2>Transférer les données</h2><p>L’archive ZIP contient le profil, les fiches RH, les enregistrements et les pièces jointes. Importez-la dans Guide Responsable formation sur l’autre appareil.</p><div class="actions"><button class="primary" data-action="zip">Exporter les données en ZIP</button><button data-action="import">Importer un ZIP</button></div></div><div class="card"><h2>Importer un programme existant</h2><p>Ajoutez des formations depuis un fichier Excel (.xlsx) ou CSV. Associez les colonnes et vérifiez l’aperçu.</p><button data-action="program">Importer un programme</button></div><div class="card"><h2>Travailler dans un tableur</h2><p>Exportez les rapports en Excel ou HTML interactif. Les anciens CSV peuvent être réimportés.</p><select id="csvKey" aria-label="Type de données">'+keys.map(k=>'<option value="'+k+'">'+cfg[k].label+'</option>').join('')+'</select><div class="actions" style="margin-top:10px"><button data-action="report">Exporter les données</button><button data-action="csvimport">Importer un CSV</button></div></div></div>';
  }else if(page==='share'){
- html+='<div class="grid"><div class="card"><h2>Partager le téléchargement</h2><p>Le QR code ouvre la page de téléchargement.</p><canvas id="qr" role="img" aria-label="QR code du lien de téléchargement"></canvas><div class="actions"><a class="button" href="'+RELEASE+'" target="_blank" rel="noopener">Ouvrir le lien</a><button data-action="qr">Télécharger le QR</button></div></div><div class="card"><h2>Mise à jour manuelle</h2><p>Version locale 0.17.15. Vérifiez les nouveautés avant de confirmer le téléchargement.</p><button class="primary" data-action="check-update">Vérifier les mises à jour</button></div></div>';
+ html+='<div class="grid"><div class="card"><h2>Partager le téléchargement</h2><p>Le QR code ouvre la page de téléchargement.</p><canvas id="qr" role="img" aria-label="QR code du lien de téléchargement"></canvas><div class="actions"><a class="button" href="'+RELEASE+'" target="_blank" rel="noopener">Ouvrir le lien</a><button data-action="qr">Télécharger le QR</button></div></div><div class="card"><h2>Mise à jour</h2><p>Version locale '+APP_VERSION+'. Dans Chrome ou Edge, choisissez votre fichier HTML pour le mettre à jour sur place.</p><button class="primary" data-action="check-update">Vérifier les mises à jour</button></div></div>';
  }else{
  if(page==='needs')html+=diagnosticLegend()+surveyCards();
+ if(page==='reviews')html+=evaluationPlanView();
  if(page==='docs')html+='<div class="card"><h2>Préparer le dossier par dispositif</h2><p>La fiche de préparation reprend automatiquement les coordonnées de votre profil. Rattachez les justificatifs à chaque session. Utilisez les modèles officiels pour constituer le dossier et vérifiez la procédure applicable avant dépôt.</p><div class="actions"><button class="primary" data-action="dossier">Préparer la fiche de dossier</button><a class="button" target="_blank" rel="noopener" href="'+FORMS+'">Formulaires officiels CNFCPP</a><a class="button" target="_blank" rel="noopener" href="https://malek.cnfcpp.tn/">Plateforme MALEK</a></div><ul>'+routes.map((r,i)=>'<li>'+r+' · '+['Bilan pédagogique et financier, programme et présence','Demande de financement, fiche entreprise, fiche action et mémoire de règlement','Projet collectif, plan collectif, participation et mémoire de règlement'][i]+'</li>').join('')+'</ul></div>';
- html+='<div class="card"><div class="row"><h2>'+cfg[page].label+'</h2><div class="actions">'+(page==='sessions'?'<button data-action="program">Importer le planning</button><button data-action="plan-export">Exporter le planning</button><button data-action="plan-approve">Valider les formations</button>':'')+'<button class="primary" data-new="'+page+'">Ajouter</button></div></div>'+table(page)+'</div>';
+ html+='<div class="card"><div class="row"><h2>'+(page==='reviews'?'Historique à chaud / à froid':cfg[page].label)+'</h2><div class="actions">'+(page==='sessions'?'<button data-action="program">Importer le planning</button><button data-action="plan-export">Exporter le planning</button><button data-action="plan-approve">Valider les formations</button>':'')+'<button class="primary" data-new="'+page+'">Ajouter</button></div></div>'+table(page)+'</div>';
  }
- $('view').innerHTML=html;if($('training-payroll'))$('training-payroll').onsubmit=saveTrainingPayroll;fitTables($('view'));previousPage=page;if(page==='profile')$('profile-form').onsubmit=saveProfile;if(page==='share')qr($('qr'),RELEASE);
+ $('view').innerHTML=html;if($('evaluation-session'))$('evaluation-session').onchange=event=>{activeEvaluationSession=event.target.value;render();$('evaluation-session')?.focus()};if($('training-payroll'))$('training-payroll').onsubmit=saveTrainingPayroll;fitTables($('view'));previousPage=page;if(page==='profile')$('profile-form').onsubmit=saveProfile;if(page==='share')qr($('qr'),RELEASE);
 }
 function fieldHtml([key,label,type],r,collection){const value=r[key]??'', required=key==='title'||['session','score'].includes(key)||(key==='employee'&&collection==='follow'&&!r.id);
  const options=type==='employees'?hrRows('employees').map(person=>[person.id,person.name+' · '+person.number]):Array.isArray(type)?type.map(v=>[v,key==='fundingCategory'?fundingCategories[v][0]:v]):keys.includes(type)?data[type].filter(v=>collection!=='follow'||type!=='sessions'||v.providerState==='validated'||v.id===r.session).map(v=>[v.id,v.title]):null;
@@ -8223,6 +8373,7 @@ function validate(next){
  validatePlanningState(next);validateTrainingWorkflow(next);
  validateHr(next);
  validateSurveys(next);
+ validateEvaluationPlans(next);
 }
 const decode=b64=>Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
 function exportZip(){
@@ -8419,6 +8570,11 @@ document.addEventListener('click',event=>{
    }
   }
  }
+ if(b.dataset.evalAdd)editEvaluationCriterion(b.dataset.evalAdd);
+ if(b.dataset.evalEdit)editEvaluationCriterion(b.dataset.evalSession,b.dataset.evalEdit);
+ if(b.dataset.evalResult)editEvaluationResult(b.dataset.evalSession,b.dataset.evalResult,b.dataset.evalObservation);
+ if(b.dataset.evalBrillant)prefillBrillantEvaluation(b.dataset.evalBrillant);
+ if(b.dataset.evalPrint)printEvaluationPlan(b.dataset.evalPrint);
  if(b.dataset.new)edit(b.dataset.new);
  if(b.dataset.edit)edit(page,b.dataset.edit);
  if(b.dataset.planNeed)planFromNeed(b.dataset.planNeed);
