@@ -1,6 +1,14 @@
 {
-  "version": "0.18.0",
+  "version": "0.18.1",
   "releases": [
+    {
+      "version": "0.18.1",
+      "notes": [
+        "Un seul espace Profil : responsable formation et entreprise.",
+        "Logo, organigramme, personnel et matrice des compétences dans le profil de l’entreprise.",
+        "Glisser-déposer les documents de référence et importer la liste du personnel avec aperçu."
+      ]
+    },
     {
       "version": "0.18.0",
       "notes": [
@@ -165,8 +173,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.0",
-    "size": 2393764,
-    "sha256": "df4114ec6fbc90f0b3c8e20e93ff27607ac9606d745213866e446f0e9954bad3"
+    "version": "0.18.1",
+    "size": 2396991,
+    "sha256": "26e4ae92cadb85764e5704a024dfc5704aff6b13f290e41af7b3ab2f8c944632"
   }
 }

@@ -54,6 +54,8 @@ table td button,table th button{max-width:100%;min-width:0;white-space:normal;ov
 .plan-table .flag-link{display:block;width:100%;min-width:0;font-size:inherit;line-height:inherit}
 .plan-table td[data-col=cost] .plan-cell-text{white-space:nowrap;text-overflow:ellipsis;display:block}
 .plan-table td[data-col=groups] button{padding:3px 4px;font-size:inherit}
+</style><style>
+.profile-switch{display:flex;flex-wrap:wrap;gap:.6rem;margin:.25rem 0 1.15rem}.profile-switch button[aria-pressed=true]{background:#173352;color:#fff;border-color:#173352}.profile-user-fields{max-width:42rem}.profile-drop{border:1px dashed #739889;background:#f2f8f3;padding:.75rem;margin:.7rem 0;border-radius:.65rem}.profile-drop.is-dragover{outline:2px solid #17634f;background:#d9eee1}.profile-logo{display:block;object-fit:contain;max-height:7rem;max-width:min(16rem,100%);margin:.5rem 0}.profile-drop small{display:block}
 </style><!-- Caveat font license
 Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 
@@ -4117,7 +4119,7 @@ var qrcode = function() {
 'use strict';
 const RELEASE='https://dominos-dbs.com/guide-responsable-formation/';
 
-const APP_VERSION='0.18.0';
+const APP_VERSION='0.18.1';
 const versionPattern=/^\d{1,6}\.\d{1,6}\.\d{1,6}$/;
 function compareVersions(a,b){
  const first=a.split('.').map(Number),second=b.split('.').map(Number);
@@ -4497,7 +4499,7 @@ function profilePage(){
 async function saveProfile(event){
  event.preventDefault();
  const form=new FormData(event.currentTarget);
- const profile=Object.fromEntries(profileFields.map(([key])=>[key,String(form.get(key)||'').trim()]));
+ const profile={...data.profile,...Object.fromEntries(profileFields.filter(([key])=>form.has(key)).map(([key])=>[key,String(form.get(key)||'').trim()]))};
  const button=event.submitter;
  button.disabled=true;
  try{
@@ -4512,7 +4514,8 @@ async function saveProfile(event){
  companyProfile={name:file.name,type:extension==='pdf'?'application/pdf':'text/plain',encoded:btoa(fflate.strFromU8(bytes,true))};
  if(extension==='txt'&&!profile.companySummary)profile.companySummary=new TextDecoder().decode(bytes).trim().slice(0,10000);
  }
- const next={...data,profile,companyProfile};validate(next);save(next);render();notice('Profil enregistré.');
+ const profileAssets={...data.profileAssets};const logo=form.get('companyLogo');if(form.has('removeCompanyLogo'))delete profileAssets.logo;if(logo?.size)profileAssets.logo=await readProfileFile(logo,'logo');
+ const next={...data,profile,companyProfile,profileAssets};validate(next);save(next);render();notice('Profil enregistré.');
  }
  catch(e){notice(e.message)}finally{button.disabled=false}
 }
@@ -5708,7 +5711,7 @@ function surveyReport(id){
 }
 
 
-const tabs={home:'Vue d’ensemble',...Object.fromEntries(Object.entries(cfg).flatMap(([k,v])=>k==='sessions'?[[k,v.label],['purchase','Achats'],['specifications','Cahier des charges']]:[[k,v.label]])),people:'Collaborateurs',org:'Organigramme',profile:'Profil',files:'Import et export',share:'Partage et mise à jour'};
+const tabs={home:'Vue d’ensemble',...Object.fromEntries(Object.entries(cfg).flatMap(([k,v])=>k==='sessions'?[[k,v.label],['purchase','Achats'],['specifications','Cahier des charges']]:[[k,v.label]])),profile:'Profil',files:'Import et export',share:'Partage et mise à jour'};
 const keys=Object.keys(cfg);
 const empty=()=>Object.fromEntries(keys.map(k=>[k,[]]));
 
@@ -8192,7 +8195,117 @@ function printEvaluationPlan(sessionId){
 }
 
 
-const KEY='atelier-formation-data-v1';let data=empty(), page='home', storageError=false;
+let profileBranch='user', companyTab='identity';
+const companySections={identity:'Identité et logo',org:'Organigramme',people:'Liste du personnel',skills:'Matrice des compétences'};
+const profileFileTypes={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',pdf:'application/pdf',txt:'text/plain',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',csv:'text/csv'};
+const profileFileRules={logo:['png','jpg','jpeg','webp'],org:['pdf','png','jpg','jpeg','webp'],skills:['xlsx','csv','pdf']};
+const profileLimit=key=>key==='logo'?524288:1048576;
+const profileExt=name=>String(name||'').split('.').pop().toLowerCase();
+function profileFileValid(file,key){
+ if(!file||typeof file.name!=='string'||!file.name||file.name.length>255||!profileFileRules[key].includes(profileExt(file.name))||file.type!==profileFileTypes[profileExt(file.name)]||typeof file.encoded!=='string'||!file.encoded||file.encoded.length>Math.ceil(profileLimit(key)/3)*4||file.encoded.length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(file.encoded))return false;
+ const head=atob(file.encoded.slice(0,16));
+ if(key!=='logo')return true;
+ return file.type==='image/png'?head.startsWith('\x89PNG\r\n\x1a\n'):file.type==='image/jpeg'?head.startsWith('\xff\xd8\xff'):head.startsWith('RIFF')&&head.slice(8,12)==='WEBP';
+}
+async function readProfileFile(file,key){
+ if(!file.size||file.size>profileLimit(key))throw Error('Fichier vide ou trop volumineux.');
+ const value={name:file.name,type:profileFileTypes[profileExt(file.name)],encoded:btoa(fflate.strFromU8(new Uint8Array(await file.arrayBuffer()),true))};
+ if(!profileFileValid(value,key))throw Error('Format de fichier non accepté.');
+ return value;
+}
+function validateProfileWorkspace(next){
+ if(next.profileAssets!==undefined&&(!next.profileAssets||Array.isArray(next.profileAssets)||typeof next.profileAssets!=='object'||Object.entries(next.profileAssets).some(([key,file])=>!Object.hasOwn(profileFileRules,key)||!profileFileValid(file,key))))throw Error('Pièce du profil invalide.');
+ if(next.skillMatrix===undefined)return;
+ if(!Array.isArray(next.skillMatrix)||next.skillMatrix.length>5000)throw Error('Matrice des compétences invalide.');
+ const ids=new Set(), pairs=new Set(), validLevel=s=>typeof s==='string'&&/^[0-4]$/.test(s);
+ for(const row of next.skillMatrix){
+  if(!row||!evaluationIdValid(row.id)||ids.has(row.id)||!evaluationIdValid(row.employee)||typeof row.skill!=='string'||!row.skill.trim()||row.skill.length>160||!(row.current===''||validLevel(row.current))||!validLevel(row.target)||typeof row.note!=='string'||row.note.length>500)throw Error('Compétence invalide : précisez le collaborateur, la compétence et le niveau attendu.');
+  const key=row.employee+'|'+row.skill.trim().toLocaleLowerCase('fr').replace(/\s+/g,' ');
+  if(pairs.has(key))throw Error('Cette compétence existe déjà pour ce collaborateur.');
+  ids.add(row.id);pairs.add(key);
+ }
+}
+function profileDrop(key,label,accept,help,{name='',multiple=false}={}){
+ return '<div class="profile-drop" data-profile-drop="'+key+'"><label><strong>'+label+'</strong><input type="file" '+(name?'name="'+name+'" ':'')+'accept="'+accept+'"></label><small>'+help+'</small></div>';
+}
+function companyReference(key){
+ const f=data.profileAssets?.[key], skill=key==='skills';
+ return '<div class="card"><h3>Document de référence</h3><p>Le fichier est conservé avec le profil. Il ne remplace pas les données modifiables ci-dessous.</p>'+
+ (f?'<p>'+companyProfileLink(f)+' <button data-profile-remove="'+key+'">Retirer le document</button></p>':'')+
+ profileDrop(key,skill?'Joindre la matrice existante':'Joindre l’organigramme existant',profileFileRules[key].map(ext=>'.'+ext).join(','),'Cliquez ou déposez un fichier (1 Mio max.).')+'</div>';
+}
+function splitProfileForm(company){
+ const profile=data.profile||{},file=data.companyProfile,logo=data.profileAssets?.logo;
+ const groups=company?[profileGroups[1],{title:'SMIG de l’entreprise',fields:smigFields},{title:'Stratégie de formation',fields:[['trainingStrategy','Stratégie et projets','area']]}]:[profileGroups[0]];
+ return '<form id="profile-form"><div class="'+(company?'grid profile-grid':'profile-user-fields')+'">'+groups.map(group=>'<fieldset class="card"><legend>'+group.title+'</legend>'+group.fields.map(([key,label,type])=>profileInput(key,label,type,profile[key])).join('')+'</fieldset>').join('')+
+ (company?'<fieldset class="card"><legend>Logo et présentation</legend>'+
+ (logo?'<img class="profile-logo" src="data:'+esc(logo.type)+';base64,'+esc(logo.encoded)+'" alt="Logo de l’entreprise"><label class="inline-check"><input name="removeCompanyLogo" type="checkbox">Retirer le logo</label>':'')+
+ profileDrop('logo','Logo de l’entreprise','.png,.jpg,.jpeg,.webp','Cliquez ou déposez une image (512 Kio max.).',{name:'companyLogo'})+
+ profileInput(...companySummaryField,profile.companySummary)+profileDrop('company','Présentation (PDF ou texte)','.pdf,.txt','Cliquez ou déposez le document (1 Mio max.).',{name:'companyFile'})+
+ (file?'<p>'+companyProfileLink(file)+'</p><label class="inline-check"><input name="removeCompanyFile" type="checkbox">Retirer le fichier</label>':'')+'</fieldset>':'')+
+ '</div><button class="primary">Enregistrer '+(company?'le profil de l’entreprise':'mon profil')+'</button></form>';
+}
+function profileSwitch(items,current,attr,label){
+ return '<div class="profile-switch" role="group" aria-label="'+label+'">'+Object.entries(items).map(([key,text])=>'<button type="button" '+attr+'="'+key+'" aria-pressed="'+(key===current)+'">'+text+'</button>').join('')+'</div>';
+}
+function profileWorkspace(){
+ const header=profileSwitch({user:'Mon profil',company:'Profil de l’entreprise'},profileBranch,'data-profile-branch','Profils');
+ if(profileBranch==='user')return header+'<h2>Mon profil</h2><p>Vos coordonnées de responsable formation, reprises dans le dossier CNFCPP.</p>'+splitProfileForm(false);
+ const nav=profileSwitch(companySections,companyTab,'data-company-tab','Rubriques de l’entreprise');
+ const details={identity:()=>splitProfileForm(true),org:()=>companyReference('org')+orgPage(),people:()=>'<div class="card">'+profileDrop('people','Déposer une liste du personnel','.xlsx,.csv,.mdb,.accdb','Vous vérifierez les colonnes et les matricules avant l’import.')+'</div>'+peoplePage(),skills:()=>skillsMatrixPage()+companyReference('skills')};
+ return header+nav+'<h2>'+companySections[companyTab]+'</h2>'+details[companyTab]();
+}
+function levelLabel(level){
+ return ({'':'Non évalué','0':'0 · Non maîtrisé','1':'1 · Notions','2':'2 · Avec aide','3':'3 · Autonome','4':'4 · Référent'})[level]||'—';
+}
+function skillsMatrixPage(){
+ const rows=data.skillMatrix||[], employees=hrRows('employees');
+ return '<div class="card"><p>Comparez la maîtrise actuelle au niveau attendu, sans confondre un niveau 0 avec une compétence non évaluée.</p>'+
+ (employees.length?'<button class="primary" data-skill-new>Ajouter une compétence</button>':'<p>Ajoutez d’abord un collaborateur.</p><button data-company-tab="people">Ouvrir la liste du personnel</button>')+
+ (rows.length?'<div class="scroll"><table><thead><tr><th>Collaborateur</th><th>Compétence</th><th>Actuel</th><th>Attendu</th><th>Écart</th><th>Action</th></tr></thead><tbody>'+
+ rows.map(row=>'<tr><td>'+esc(hrBy('employees',row.employee)?.name||'Fiche retirée')+'</td><td>'+esc(row.skill)+'</td><td>'+levelLabel(row.current)+'</td><td>'+levelLabel(row.target)+'</td><td>'+(row.current===''?'À évaluer':Math.max(0,Number(row.target)-Number(row.current))||'Cible atteinte')+'</td><td><button data-skill-edit="'+esc(row.id)+'">Ouvrir</button></td></tr>').join('')+
+ '</tbody></table></div>':'<p>Aucune compétence saisie.</p>')+'</div>';
+}
+function editSkillMatrix(id){
+ const list=data.skillMatrix||[], row=list.find(x=>x.id===id)||{}, choices=['','0','1','2','3','4'].map(n=>[n,levelLabel(n)]);
+ const employees=hrRows('employees').map(p=>[p.id,p.name+' · '+p.number]);
+ if(row.employee&&!employees.some(([key])=>key===row.employee))employees.push([row.employee,'Fiche retirée']);
+ if(!employees.length)return;
+ evaluationForm(row.id?'Modifier la compétence':'Ajouter une compétence',
+ evaluationSelect('employee','Collaborateur',row.employee||'',[['','Sélectionner'],...employees],true)+evaluationInput('skill','Compétence',row.skill||'',{required:true,max:160})+
+ '<div class="grid">'+evaluationSelect('current','Niveau actuel',row.current||'',choices)+evaluationSelect('target','Niveau attendu',row.target||'3',choices.slice(1),true)+'</div>'+
+ evaluationInput('note','Preuve ou action prévue',row.note||'',{type:'area',max:500}),
+ form=>{
+  const item={id:row.id||uid(),...Object.fromEntries(['employee','skill','current','target','note'].map(k=>[k,String(form.get(k)||'').trim()]))};
+  const next={...data,skillMatrix:row.id?list.map(x=>x.id===row.id?item:x):[...list,item]};validate(next);save(next);
+ },row.id?()=>{const next={...data,skillMatrix:list.filter(x=>x.id!==row.id)};validate(next);save(next)}:null);
+}
+function bindProfileDrop(){
+ for(const zone of $('view').querySelectorAll('[data-profile-drop]')){
+  const input=zone.querySelector('input'), key=zone.dataset.profileDrop;
+  const apply=async file=>{
+   if(!file)return;
+   try{
+    if(key==='people'){await openPeopleImport(file);return}
+    const value=await readProfileFile(file,key);
+    const next={...data,profileAssets:{...data.profileAssets,[key]:value}};validate(next);save(next);render();notice('Document joint au profil.');
+   }catch(error){notice(error.message)}
+  };
+  if(!input.name)input.onchange=()=>apply(input.files[0]);
+  zone.ondragover=event=>{event.preventDefault();zone.classList.add('is-dragover')};
+  zone.ondragleave=()=>zone.classList.remove('is-dragover');
+  zone.ondrop=event=>{
+   event.preventDefault();zone.classList.remove('is-dragover');
+   if(event.dataTransfer.files.length!==1){notice('Déposez un fichier à la fois.');return}
+   if(input.name){const dt=new DataTransfer();dt.items.add(event.dataTransfer.files[0]);input.files=dt.files;notice('Fichier sélectionné. Enregistrez le profil pour le conserver.')}
+   else void apply(event.dataTransfer.files[0]);
+  };
+ }
+}
+
+
+const KEY='atelier-formation-data-v1';
+let data=empty(), page='home', storageError=false;
 try {const saved=localStorage.getItem(KEY);if(saved){const next=JSON.parse(saved);validate(next);data=next}} catch {storageError=true}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>crypto.randomUUID();
@@ -8247,6 +8360,8 @@ function dismissLandscapeTip(){
 }
 
 function render(){
+ if(page==='people'||page==='org'){companyTab=page;profileBranch='company';page='profile';}
+
  $('workspace-badge').textContent=savedWorkspace?'Données de démonstration':'Données sur cet appareil';
  $('demo-button').textContent=savedWorkspace?'Quitter la démo':'Mode démo';
  $('demo-button').setAttribute('aria-pressed',String(!!savedWorkspace));
@@ -8266,7 +8381,7 @@ function render(){
  }else if(page==='org'){
  html+=orgPage();
  }else if(page==='profile'){
- html+=profilePage();
+ html+=profileWorkspace();
  }else if(page==='files'){
  html+='<div class="grid"><div class="card"><h2>Transférer les données</h2><p>L’archive ZIP contient le profil, les fiches RH, les enregistrements et les pièces jointes. Importez-la dans Guide Responsable formation sur l’autre appareil.</p><div class="actions"><button class="primary" data-action="zip">Exporter les données en ZIP</button><button data-action="import">Importer un ZIP</button></div></div><div class="card"><h2>Importer un programme existant</h2><p>Ajoutez des formations depuis un fichier Excel (.xlsx) ou CSV. Associez les colonnes et vérifiez l’aperçu.</p><button data-action="program">Importer un programme</button></div><div class="card"><h2>Travailler dans un tableur</h2><p>Exportez les rapports en Excel ou HTML interactif. Les anciens CSV peuvent être réimportés.</p><select id="csvKey" aria-label="Type de données">'+keys.map(k=>'<option value="'+k+'">'+cfg[k].label+'</option>').join('')+'</select><div class="actions" style="margin-top:10px"><button data-action="report">Exporter les données</button><button data-action="csvimport">Importer un CSV</button></div></div></div>';
  }else if(page==='share'){
@@ -8277,7 +8392,7 @@ function render(){
  if(page==='docs')html+='<div class="card"><h2>Préparer le dossier par dispositif</h2><p>La fiche de préparation reprend automatiquement les coordonnées de votre profil. Rattachez les justificatifs à chaque session. Utilisez les modèles officiels pour constituer le dossier et vérifiez la procédure applicable avant dépôt.</p><div class="actions"><button class="primary" data-action="dossier">Préparer la fiche de dossier</button><a class="button" target="_blank" rel="noopener" href="'+FORMS+'">Formulaires officiels CNFCPP</a><a class="button" target="_blank" rel="noopener" href="https://malek.cnfcpp.tn/">Plateforme MALEK</a></div><ul>'+routes.map((r,i)=>'<li>'+r+' · '+['Bilan pédagogique et financier, programme et présence','Demande de financement, fiche entreprise, fiche action et mémoire de règlement','Projet collectif, plan collectif, participation et mémoire de règlement'][i]+'</li>').join('')+'</ul></div>';
  html+='<div class="card"><div class="row"><h2>'+(page==='reviews'?'Historique à chaud / à froid':cfg[page].label)+'</h2><div class="actions">'+(page==='sessions'?'<button data-action="program">Importer le planning</button><button data-action="plan-export">Exporter le planning</button><button data-action="plan-approve">Valider les formations</button>':'')+'<button class="primary" data-new="'+page+'">Ajouter</button></div></div>'+table(page)+'</div>';
  }
- $('view').innerHTML=html;if($('evaluation-session'))$('evaluation-session').onchange=event=>{activeEvaluationSession=event.target.value;render();$('evaluation-session')?.focus()};if($('training-payroll'))$('training-payroll').onsubmit=saveTrainingPayroll;fitTables($('view'));previousPage=page;if(page==='profile')$('profile-form').onsubmit=saveProfile;if(page==='share')qr($('qr'),RELEASE);
+ $('view').innerHTML=html;if($('evaluation-session'))$('evaluation-session').onchange=event=>{activeEvaluationSession=event.target.value;render();$('evaluation-session')?.focus()};if($('training-payroll'))$('training-payroll').onsubmit=saveTrainingPayroll;fitTables($('view'));previousPage=page;if(page==='profile'){if($('profile-form'))$('profile-form').onsubmit=saveProfile;bindProfileDrop();}if(page==='share')qr($('qr'),RELEASE);
 }
 function fieldHtml([key,label,type],r,collection){const value=r[key]??'', required=key==='title'||['session','score'].includes(key)||(key==='employee'&&collection==='follow'&&!r.id);
  const options=type==='employees'?hrRows('employees').map(person=>[person.id,person.name+' · '+person.number]):Array.isArray(type)?type.map(v=>[v,key==='fundingCategory'?fundingCategories[v][0]:v]):keys.includes(type)?data[type].filter(v=>collection!=='follow'||type!=='sessions'||v.providerState==='validated'||v.id===r.session).map(v=>[v.id,v.title]):null;
@@ -8374,6 +8489,7 @@ function validate(next){
  validateHr(next);
  validateSurveys(next);
  validateEvaluationPlans(next);
+ validateProfileWorkspace(next);
 }
 const decode=b64=>Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
 function exportZip(){
@@ -8570,6 +8686,10 @@ document.addEventListener('click',event=>{
    }
   }
  }
+ if(b.dataset.profileBranch){profileBranch=b.dataset.profileBranch;page='profile';render();$('view').querySelector('[data-profile-branch][aria-pressed=true]')?.focus();}
+ if(b.dataset.companyTab){companyTab=b.dataset.companyTab;profileBranch='company';page='profile';render();$('view').querySelector('[data-company-tab][aria-pressed=true]')?.focus();}
+ if(b.dataset.profileRemove&&confirm('Retirer ce document du profil ?')){const profileAssets={...data.profileAssets};delete profileAssets[b.dataset.profileRemove];const next={...data,profileAssets};validate(next);save(next);render();}
+ if(b.hasAttribute('data-skill-new')||b.dataset.skillEdit)editSkillMatrix(b.dataset.skillEdit);
  if(b.dataset.evalAdd)editEvaluationCriterion(b.dataset.evalAdd);
  if(b.dataset.evalEdit)editEvaluationCriterion(b.dataset.evalSession,b.dataset.evalEdit);
  if(b.dataset.evalResult)editEvaluationResult(b.dataset.evalSession,b.dataset.evalResult,b.dataset.evalObservation);
