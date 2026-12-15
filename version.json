@@ -1,6 +1,12 @@
 {
-  "version": "0.18.1",
+  "version": "0.18.2",
   "releases": [
+    {
+      "version": "0.18.2",
+      "notes": [
+        "Actualisation des deux illustrations de la salle de formation dans la vue d’ensemble."
+      ]
+    },
     {
       "version": "0.18.1",
       "notes": [
@@ -173,8 +179,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.1",
-    "size": 2396991,
-    "sha256": "26e4ae92cadb85764e5704a024dfc5704aff6b13f290e41af7b3ab2f8c944632"
+    "version": "0.18.2",
+    "size": 2522356,
+    "sha256": "237fc3856b758898adc379fce1d33b19c8edfaed344a850cf4553ebf6aff9102"
   }
 }
