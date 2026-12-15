@@ -1,6 +1,12 @@
 {
-  "version": "0.18.5",
+  "version": "0.18.6",
   "releases": [
+    {
+      "version": "0.18.6",
+      "notes": [
+        "Retouche du visage et du teint du troisième formateur."
+      ]
+    },
     {
       "version": "0.18.5",
       "notes": [
@@ -197,8 +203,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.5",
-    "size": 2702380,
-    "sha256": "c023d249cd916ca4150f4eb6bccda1f0a45b3a290727bedbadf8834b33a07074"
+    "version": "0.18.6",
+    "size": 2701820,
+    "sha256": "fb901d2ed8a6a73fd12c164c06b628e6708a62279e8307733c00b2421e6ebb70"
   }
 }
