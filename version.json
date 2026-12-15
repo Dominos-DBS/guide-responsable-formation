@@ -1,6 +1,12 @@
 {
-  "version": "0.18.3",
+  "version": "0.18.4",
   "releases": [
+    {
+      "version": "0.18.4",
+      "notes": [
+        "Une troisième variante de la salle de formation, avec un nouveau formateur."
+      ]
+    },
     {
       "version": "0.18.3",
       "notes": [
@@ -185,8 +191,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.3",
-    "size": 2467760,
-    "sha256": "d0c8ccc15cfb508d1d01637841af16f32835b67757e0c3fb1a72c7921bd8e8ba"
+    "version": "0.18.4",
+    "size": 2715266,
+    "sha256": "6fbd36da0acda7a46fe3ed76373132536727b9f5d8b456ba67aabd4ba187e741"
   }
 }
