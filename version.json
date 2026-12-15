@@ -1,6 +1,15 @@
 {
-  "version": "0.18.6",
+  "version": "0.18.7",
   "releases": [
+    {
+      "version": "0.18.7",
+      "notes": [
+        "Ajout de l’évaluation de satisfaction participant et formateur, disponible hors connexion dans Évaluation.",
+        "Ajout de la grille d’observation pendant la session : présence, salle, moyens, supports et évaluation formative.",
+        "Les deux fiches reprennent les sessions validées. La grille permet de mettre à jour les présences et de préparer une notification par destinataire.",
+        "Archivage local, relances, critères et indicateurs justifiés. Récapitulatifs Excel, PDF et HTML en français, anglais et arabe."
+      ]
+    },
     {
       "version": "0.18.6",
       "notes": [
@@ -203,8 +212,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.6",
-    "size": 2701820,
-    "sha256": "fb901d2ed8a6a73fd12c164c06b628e6708a62279e8307733c00b2421e6ebb70"
+    "version": "0.18.7",
+    "size": 3019643,
+    "sha256": "b813b306e2ab610f1eb5004a24f6a83d60219c3815f4a707100e59b796137bf0"
   }
 }
