@@ -1,6 +1,14 @@
 {
-  "version": "0.18.7",
+  "version": "0.18.8",
   "releases": [
+    {
+      "version": "0.18.8",
+      "notes": [
+        "Méthode MRP à cinq niveaux : taux d’appréciation et score moyen séparés, calcul visible et réponses isolées signalées.",
+        "Cinq cas pratiques pour tester les recommandations, les avis partagés et les données manquantes.",
+        "Interface des évaluations allégée et adaptée aux petits écrans. Les réponses existantes restent distinctes."
+      ]
+    },
     {
       "version": "0.18.7",
       "notes": [
@@ -212,8 +220,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.7",
-    "size": 3019643,
-    "sha256": "b813b306e2ab610f1eb5004a24f6a83d60219c3815f4a707100e59b796137bf0"
+    "version": "0.18.8",
+    "size": 3077326,
+    "sha256": "8c4003a670774b2f6f7f8fbb51867e9e1804b37a2527715683827ab48aad3164"
   }
 }
