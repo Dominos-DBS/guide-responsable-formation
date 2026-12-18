@@ -1,0 +1,435 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><title>Évaluation de transfert des acquis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,Arial,sans-serif;background:#eef5f3;color:#172d31}main{width:min(100% - 24px,780px);margin:1.2rem auto 3rem}.hero{background:linear-gradient(135deg,#103a42,#176959);color:#fff;padding:clamp(1rem,4vw,2rem);border-radius:20px}.hero h1{font-size:clamp(1.65rem,5vw,2.5rem);margin:.5rem 0}.hero p{margin:.4rem 0}.lang,.tabs,.actions{display:flex;flex-wrap:wrap;gap:.55rem}.lang button,.tabs button,button{min-height:46px;background:#fff;border:1px solid #9ab7b2;border-radius:11px;padding:.58rem .9rem;font:inherit;font-weight:650;color:#173d43;cursor:pointer}.hero button[aria-pressed=true],.tabs button[aria-pressed=true],button.primary{background:#09604d;color:#fff;border-color:#09604d}.hero button[aria-pressed=true]{background:#b9f2df;color:#153d37}.meta{font-size:.85rem;color:#e2ffef}.theme-top{margin-block:1rem;padding:.72rem 1rem;border:1px solid #b3cbc2;border-inline-start:4px solid #09715a;border-radius:14px;background:#fff}.theme-top .ctrl{margin:0}.ref-card h2{margin-bottom:.2rem}.ref-item{border:1px solid #b3cbc2;border-radius:12px;margin:.6rem 0;min-inline-size:0;padding:.55rem .7rem}.ref-item legend{font-weight:700}.tabs{margin-block:1rem;display:grid;grid-template-columns:1.35fr 1fr 1fr;align-items:center}.tabs button{width:100%;text-align:center;min-width:0;overflow-wrap:anywhere}.tabs button[data-role=m]{min-height:60px;font-size:1.08rem;font-weight:750;padding:.7rem .9rem;border-width:2px}.tabs button[data-role=m][aria-pressed=false]{border-color:#09604d}@media(max-width:580px){.tabs{grid-template-columns:1fr 1fr}.tabs button[data-role=m]{grid-column:1 / -1}}.track{position:sticky;z-index:1;top:0;background:#eef5f3;padding:.7rem 0;box-shadow:0 5px 7px #1b3c3a0a}.track progress{display:block;width:100%;height:.55rem;margin-top:.3rem;accent-color:#09715a}.chapters{display:flex;gap:.45rem;flex-wrap:wrap;font-size:.84rem;margin-top:.45rem}.chapters a{color:#155046;text-decoration:none;border:1px solid #adc8c1;background:white;border-radius:30px;padding:.22rem .55rem}.chapters a.done{background:#d6f3e4}.card{background:#fff;margin:0 0 .9rem;border:1px solid #c8dbd6;border-radius:16px;padding:clamp(.8rem,3vw,1.35rem);scroll-margin-top:155px}.card h2{font-size:1.2rem;margin:.1rem 0 .75rem}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.65rem}.ctrl{display:block;margin:.48rem 0;font-weight:650}.ctrl small{display:block;font-weight:400;color:#455b60}input:not([type=checkbox],[type=radio]),select,textarea{display:block;width:100%;min-height:46px;border:1px solid #869fa1;border-radius:9px;background:white;color:inherit;font:inherit;padding:.55rem;margin-top:.2rem}textarea{resize:vertical;min-height:72px}.q{border:0;border-inline-start:3px solid #d3e4df;margin:.8rem 0;padding:.45rem .55rem;min-inline-size:0}.q.done{border-inline-start-color:#178466;background:#effaf5}.q legend{font-weight:700;padding:0 .2rem}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));gap:.4rem}.choice{border:1px solid #a5beb9;min-height:48px;border-radius:10px;display:flex;align-items:center;gap:.45rem;padding:.4rem .5rem;cursor:pointer}.choice:has(input:checked){background:#dcf5e9;border-color:#18775d}.choice input{accent-color:#09715a;flex:none}.hint{font-size:.9rem;color:#3f5d61}.status{border-radius:12px;background:#e9f7ef;padding:.7rem .9rem;margin:.6rem 0}.status[data-state=wait]{background:#fff2d9}.status[data-state=review]{background:#fdece7}.radar{text-align:center;max-width:380px;margin:auto}.radar svg{width:min(100%,280px);height:auto}.axis{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;font-size:.85rem}.axis span{border-radius:8px;background:#eef5f3;padding:.25rem .5rem}.actions .reset{margin-inline-start:auto}.message{min-height:1.5rem}.print-only{display:none}[hidden]{display:none!important}:focus-visible{outline:3px solid #bd5d1b;outline-offset:3px} @media print{body{background:white}main{width:100%;margin:0}.hero{color:#000;background:white;padding:0}.meta{color:#333}.lang,.tabs,.track,form,.actions,.message,.screen-only{display:none!important}.print-only{display:block}.print-only div{break-inside:avoid}.print-only p{white-space:pre-wrap;margin-top:.15rem}.print-only h2{margin-bottom:.25rem}}
+</style></head><body><main>
+<header class="hero"><div class="lang" aria-label="Language"><button type="button" data-lang="fr">Français</button><button type="button" data-lang="en">English</button><button type="button" data-lang="ar">العربية</button></div><p class="meta">DBS · GF-EVAL-02 · V0.6</p><h1 id="title"></h1><p id="intro"></p><p id="mode-note" class="meta"></p></header>
+<div class="theme-top" id="theme-slot"></div><section class="card ref-card" id="ref-slot"></section><nav class="tabs" id="tabs"></nav><div class="track"><strong id="pct"></strong><progress id="progress" max="100" value="0"></progress><nav class="chapters" id="chapters"></nav></div>
+<form id="form"></form><section class="card screen-only"><h2 id="summary-title"></h2><p id="status" class="status" aria-live="polite"></p><div id="ref-summary" class="hint"></div><div id="radar" class="radar"></div><p id="privacy" class="hint"></p></section>
+<div class="actions"><button type="button" class="primary" id="finish"></button><button type="button" id="copy"></button><button type="button" id="print"></button><button type="button" class="reset" id="reset"></button></div><p id="message" class="message" role="status"></p><section id="printout" class="print-only"></section>
+</main><script>
+'use strict';
+let lang='fr', role='m';const states={common:{},p:{},m:{},r:{}};let done={p:false,m:false,r:false};const el=id=>document.getElementById(id);const L=(s)=>s[lang==='ar'?2:lang==='en'?1:0];const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t={
+title:['Évaluation de transfert des acquis','Training transfer evaluation','تقييم تطبيق مكتسبات التدريب'],
+intro:['Quelques semaines après la formation, qu’est-ce qui a changé au poste ?','A few weeks after training, what has changed on the job?','بعد مرور بضعة أسابيع على التدريب، ما الذي تغيّر في العمل؟'],
+p:['👤 Participant','👤 Participant','👤 المشارك'],m:['🧭 Responsable / pilote','🧭 Manager / process owner','🧭 المسؤول المباشر / مسؤول العملية'],
+pNote:['Décrivez ce que vous avez réellement utilisé depuis la formation.','Describe what you have actually used since the course.','صِف ما طبقته فعليًا منذ انتهاء التدريب.'],
+mNote:['Comparez les pratiques observées à une cible définie.','Compare observed work practices with a defined target.','قارِن الممارسات التي لاحظتها بهدف محدّد.'],
+sec1:['Session','Session','الدورة'],sec2:['Mise en pratique','Application at work','التطبيق في العمل'],sec3:['Effets et preuves','Results and evidence','النتائج والأدلة'],sec4:['Suivi et actions','Follow-up and actions','المتابعة والإجراءات'],
+summary:['Aperçu du bilan','Review preview','ملخّص التقييم'],noData:['Le bilan se précise au fil des réponses.','The review updates as you answer.','يُحدَّث الملخّص مع إجاباتك.'],
+privacy:['Version hors ligne : rien n’est envoyé ni conservé automatiquement. Gardez le fichier téléchargé dans un espace interne autorisé.','Offline version: nothing is sent or saved automatically. Keep downloaded responses in an approved internal location.','نسخة تعمل دون اتصال: لا تُرسل الإجابات ولا تُحفظ تلقائيًا. احتفظ بالملف المنزّل في مكان داخلي معتمد.'],
+finish:['Valider le bilan','Validate review','اعتماد التقييم'],copy:['Télécharger les réponses','Download responses','تنزيل الإجابات'],print:['Imprimer / PDF','Print / PDF','طباعة / PDF'],reset:['Réinitialiser cette vue','Reset this view','مسح إجابات هذا القسم'],
+resetAsk:['Effacer les réponses de cette vue ? Les données de session restent en place.','Clear answers in this view? Session details will be kept.','هل تريد مسح إجابات هذا القسم؟ ستبقى بيانات الدورة.'],
+validated:['Bilan validé localement. Téléchargez une copie pour le conserver.','Validated in this browser. Download a copy to keep it.','تم الاعتماد في هذا المتصفح. نزّل نسخة للاحتفاظ بها.'],
+err:['Complétez les champs signalés avant de valider.','Complete the highlighted fields before validating.','أكمل الحقول المحددة قبل الاعتماد.'],
+draft:['Copie téléchargée. Les réponses non validées sont marquées comme brouillon.','Copy downloaded. Unvalidated answers are marked as a draft.','تم تنزيل النسخة. ستظهر الإجابات غير المعتمدة كمسودة.'],
+target:['Cible atteinte','Target met','تحقق الهدف'],partial:['Cible partiellement atteinte','Target partly met','تحقق الهدف جزئيًا'],notMet:['Cible non atteinte','Target not met','لم يتحقق الهدف'],
+pending:['Non évalué : prévoir une occasion de pratique ou une observation datée.','Not assessed: schedule a practice opportunity or dated observation.','لم يُقيّم بعد: حدّد فرصة للتطبيق أو موعدًا للملاحظة.'],
+unproven:['Conclusion non étayée : documenter la cible, le résultat observé et la preuve avant de conclure.','Evidence missing: document the target, result and evidence before drawing a conclusion.','الاستنتاج غير مدعوم: وثّق الهدف والنتيجة الملحوظة والدليل قبل الاستنتاج.'],
+pApplied:['Application déclarée. À corroborer par un exemple ou une observation au poste.','Application reported. Check it against an example or a workplace observation.','أُفيد بحدوث تطبيق. تحقّق منه بمثال أو بملاحظة في مكان العمل.'],
+pNo:['Application non déclarée malgré une occasion. Vérifiez les freins avant de décider d’un complément.','No use reported despite an opportunity. Check the barriers before deciding on further training.','لم يُذكر أي تطبيق رغم توفر الفرصة. تحقّق من العقبات قبل اقتراح تدريب إضافي.'],
+maintain:['Documenter la pratique et vérifier qu’elle se maintient.','Document the practice and check that it continues.','وثّق الممارسة وتحقّق من استمرارها.'],
+remedy:['Lever le frein constaté, puis vérifier la même cible à la date prévue.','Address the identified barrier, then reassess against the same target on the planned date.','عالج العائق ثم أعِد التقييم وفق الهدف نفسه في التاريخ المحدّد.'],
+radarNote:['Indicateurs descriptifs, sans note globale. Un axe non observé n’est pas noté zéro.','Descriptive indicators, not an overall score. An unobserved axis is not scored as zero.','مؤشرات وصفية وليست درجة كلية. المحور غير الملحوظ لا يُحتسب صفرًا.'],
+dateErr:['La date de fin doit être postérieure ou égale à la date de début ; l’évaluation ne peut pas précéder la fin.','End cannot precede start, and the review cannot precede the end date.','لا يجوز أن يسبق تاريخ النهاية البداية، ولا أن يسبق التقييم تاريخ النهاية.']
+};
+const o=(v,fr,en,ar)=>[v,[fr,en,ar]], yes=o('yes','Oui','Yes','نعم'), no=o('no','Non','No','لا'), unknown=o('unknown','Pas encore / non observé','Not yet / not observed','ليس بعد / لم يُلاحظ'), partial=o('partial','En partie','Partly','جزئيًا');
+const f=(key,fr,en,ar,type='text',req=false,more={})=>({key,label:[fr,en,ar],type,req,...more});
+const choices=(key,fr,en,ar,opts,req=true,more={})=>f(key,fr,en,ar,'radio',req,{opts,...more});
+const used=[
+ o('1','Jamais','Never','أبدًا'),o('2','Une fois','Once','مرة واحدة'),o('3','Occasionnellement','Occasionally','أحيانًا'),o('4','Régulièrement','Regularly','بانتظام')];
+const impact=[
+ o('1','Aucune amélioration','No improvement','لا تحسّن'),o('2','Faible','Small','ضعيف'),o('3','Visible','Noticeable','ملحوظ'),o('4','Nette','Clear','واضح'),unknown];
+const bands=[o('1','0 à < 25 %','0 to <25%','أقل من 25٪'),o('2','25 à < 50 %','25 to <50%','25٪ إلى أقل من 50٪'),o('3','50 à < 75 %','50 to <75%','50٪ إلى أقل من 75٪'),o('4','75 à 100 %','75 to 100%','75٪ إلى 100٪'),unknown];
+const barriers=[
+ o('noTime','Temps de pratique insuffisant','Too little practice time','وقت تطبيق غير كافٍ'),
+ o('access','Outils ou accès manquants','Tools or access missing','نقص الأدوات أو الصلاحيات'),
+ o('support','Appui insuffisant','Not enough support','دعم غير كافٍ'),
+ o('level','Niveau ou contenu mal adapté','Level or content did not fit','المستوى أو المحتوى غير ملائم'),
+ o('timing','Formation trop tôt ou trop tard','Training too early or late','توقيت التدريب مبكر أو متأخر'),
+ o('role','Activité ou poste différent','Duties or role changed','تغيّر المهام أو الوظيفة'),
+ o('notRelevant','Contenu peu lié au travail','Content not relevant to the job','المحتوى قليل الصلة بالعمل'),
+ o('opportunity','Occasion pas encore disponible','Chance to apply it not yet available','لم تتوفر فرصة التطبيق بعد'),
+ o('habits','Difficulté à changer les pratiques','Difficulty changing habits','صعوبة تغيير الممارسات'),
+ o('other','Autre','Other','أخرى')];
+const opportunity=(fr,en,ar)=>choices('opportunity',fr,en,ar,[yes,partial,no,unknown]);
+const followChoices=[o('none','Aucune action pour l’instant','No action for now','لا إجراء حاليًا'),o('practice','Prévoir une mise en pratique','Schedule practice','برمجة تطبيق عملي'),o('coach','Accompagnement au poste','On-the-job coaching','مرافقة في مكان العمل'),o('tools','Fournir des outils ou des accès','Provide tools or access','توفير أدوات أو صلاحيات'),o('refresh','Complément / répétition ciblée','Targeted refresher','تدريب تكميلي موجّه'),o('alignment','Revoir l’adéquation poste / formation','Review job–training fit','مراجعة ملاءمة التدريب للوظيفة')];
+const ifVal=(k,...vs)=>s=>vs.includes(s[k]);const ifUsed=s=>['yes','partial'].includes(s.opportunity);
+const barrierFields=[
+ f('barriers','Quels freins ont été rencontrés ?','What barriers were encountered?','ما العقبات التي ظهرت؟','check',false,{opts:barriers}),
+ f('barrierOther','Précisez l’autre frein','Describe the other barrier','وضّح العائق الآخر','area',true,{when:s=>s.barriers?.includes('other')})
+];
+const shared=[
+ f('theme','Thème de la formation','Training topic','موضوع التدريب','text',true),
+ f('session','Référence / lot de session','Session reference / batch','مرجع الدورة / الدفعة'),
+ f('participant','Nom ou identifiant du participant','Participant name or ID','اسم المشارك أو معرّفه','text',true),
+ f('department','Service / département','Department','القسم'),
+ f('start','Début de la formation','Training start date','بداية التدريب','date',true),
+ f('end','Fin de la formation','Training end date','نهاية التدريب','date',true),
+ f('date','Date de l’évaluation','Review date','تاريخ التقييم','date',true),
+];
+const model={p:[
+ [opportunity('Avez-vous eu l’occasion de mettre en pratique les acquis ?','Have you had an opportunity to use what you learned?','هل أُتيحت لك فرصة لتطبيق ما تعلمته؟'),
+ choices('frequency','À quelle fréquence avez-vous utilisé les acquis ?','How often have you used what you learned?','كم مرة استخدمت ما تعلمته؟',used,true,{when:ifUsed}),
+ f('example','Quelle compétence avez-vous utilisée, et dans quelle situation ?','What skill did you use, and in which situation?','ما المهارة التي استخدمتها وفي أي موقف؟','area',true,{when:s=>ifUsed(s)&&['2','3','4'].includes(s.frequency)}),
+ ...barrierFields],
+ [choices('impact','Quelle amélioration constatez-vous dans votre travail ?','What improvement have you noticed in your work?','ما التحسّن الذي لاحظته في عملك؟',impact,true,{when:s=>ifUsed(s)&&['2','3','4'].includes(s.frequency)}),
+ f('evidence','Quel changement concret ou indicateur avez-vous observé ?','What concrete change or measure have you observed?','ما التغيّر الملموس أو المؤشر الذي لاحظته؟','area',false,{when:s=>ifUsed(s)&&['2','3','4'].includes(s.frequency)}),
+ choices('usefulness','Quelle part des apports est utile à votre poste actuel ou futur ?','How much of the training is useful for your current or future role?','ما نسبة محتوى التدريب المفيد لعملك الحالي أو المستقبلي؟',bands)],
+ [choices('debrief','Avez-vous fait un point avec votre responsable ?','Have you had a follow-up discussion with your manager?','هل ناقشت النتائج مع مسؤولك؟',[yes,no,unknown]),
+ choices('support','Quel accompagnement avez-vous reçu pour appliquer les acquis ?','How much support have you received to put the learning into practice?','ما مقدار الدعم الذي تلقّيته لتطبيق ما تعلمته؟',[o('1','Aucun','None','لا يوجد'),o('2','Limité','Limited','محدود'),o('3','Adapté','Adequate','مناسب'),o('4','Très utile','Very helpful','مفيد جدًا'),unknown]),
+ choices('action','Quelle suite serait la plus utile ?','Which next step would help most?','ما الإجراء التالي الأكثر فائدة؟',followChoices),
+ f('idea','Que faudrait-il changer dans la formation ou dans le suivi ?','What should change in the training or follow-up?','ما الذي ينبغي تغييره في التدريب أو في المتابعة؟','area')]],
+ m:[
+ [f('reviewer','Nom du vérificateur','Reviewer’s name','اسم المقيّم','text',true),
+ choices('reviewerRole','Vérification réalisée par','Reviewed by','التحقّق من قِبل',[o('manager','Responsable hiérarchique','Line manager','المسؤول المباشر'),o('process','Pilote de processus','Process owner','مسؤول العملية'),o('both','Les deux','Both','كلاهما')]),
+ f('coReviewer','Nom du second vérificateur','Second reviewer’s name','اسم المقيّم الثاني','text',true,{when:ifVal('reviewerRole','both')}),
+ opportunity('Y a-t-il eu une occasion réelle de mise en pratique ?','Was there a real opportunity to apply the learning?','هل توفرت فرصة فعلية لتطبيق ما تم تعلمه؟'),
+ choices('frequency','À quelle fréquence la pratique a-t-elle été observée ?','How often was the practice observed?','كم مرة لوحظ التطبيق؟',[...used,unknown],true,{when:ifUsed}),
+ ...barrierFields],
+ [f('target','Critère et résultat attendu','Criterion and expected result','المعيار والنتيجة المتوقعة','area',true,{when:ifUsed}),
+ f('observed','Résultat réellement observé','Actual observed result','النتيجة الملحوظة فعليًا','area',true,{when:s=>ifUsed(s)&&s.frequency&&s.frequency!=='unknown'}),
+ f('evidence','Preuve et date : observation, production ou indicateur','Evidence and date: observation, work sample or measure','الدليل وتاريخه: ملاحظة أو عينة عمل أو مؤشر','area',true,{when:s=>ifUsed(s)&&s.frequency&&s.frequency!=='unknown'}),
+ choices('outcome','Le résultat observé atteint-il la cible ?','Does the observed result meet the target?','هل بلغت النتيجة الملحوظة الهدف؟',[o('met','Atteinte','Met','تحقق'),o('part','En partie','Partly met','تحقق جزئيًا'),o('miss','Non atteinte','Not met','لم يتحقق'),unknown],true,{when:s=>ifUsed(s)&&s.frequency&&s.frequency!=='unknown'}),
+ f('effect','Effet sur le travail (si mesuré) : point de départ → résultat','Effect on work (if measured): baseline → result','الأثر على العمل (إن قِيس): الوضع الأولي ← النتيجة','area',false,{when:ifUsed})],
+ [choices('debrief','Un entretien de suivi a-t-il eu lieu ?','Has a follow-up discussion taken place?','هل جرى لقاء للمتابعة؟',[yes,no,unknown]),
+ choices('action','Action retenue','Agreed next step','الإجراء المعتمد',followChoices),
+ f('actionDetails','Précisez l’action et le résultat attendu','Describe the action and expected result','حدّد الإجراء والنتيجة المتوقعة','area',true,{when:s=>!!s.action&&s.action!=='none'}),
+ f('owner','Responsable de l’action','Action owner','المسؤول عن الإجراء','text',true,{when:s=>!!s.action&&s.action!=='none'}),
+ f('due','Date de revérification','Recheck date','تاريخ إعادة التحقق','date',true,{when:s=>!!s.action&&s.action!=='none'}),
+ f('remarks','Note de validation ou autre élément utile','Review note or other relevant detail','ملاحظة اعتماد أو تفاصيل مفيدة أخرى','area')]]
+};
+Object.assign(t,{
+sec2:['🧠 Savoir','🧠 Know how','🧠 المعرفة والمهارة'],
+sec3:['🛠️ Pouvoir','🛠️ Have the means','🛠️ القدرة ووسائل التطبيق'],
+sec4:['🎯 Vouloir','🎯 Be willing','🎯 الرغبة في التطبيق'],
+decision:['Bilan et suite','Review and next step','الملخّص والخطوة التالية'],
+privacy:['Les réponses restent dans cette page. Téléchargez-les ou enregistrez un PDF, puis transmettez la copie au responsable formation par votre canal interne. Aucun envoi automatique.','Responses stay on this page. Download them or save a PDF, then send the copy to your training lead through your internal channel. Nothing is submitted automatically.','تبقى الإجابات في هذه الصفحة. نزّلها أو احفظها بصيغة PDF، ثم أرسل النسخة إلى مسؤول التدريب عبر قناتكم الداخلية. لا يتم الإرسال تلقائيًا.'],
+progress:['Progression','Progress','التقدّم'],
+});
+const scale=[o('1','Pas du tout','Not at all','أبدًا'),o('2','Avec aide / rarement','With help / rarely','بمساعدة / نادرًا'),o('3','En grande partie','Mostly','إلى حدّ كبير'),o('4','En autonomie / régulièrement','Independently / regularly','باستقلالية / بانتظام'),unknown];
+const appShare=f('appliedShare','Part estimée des compétences déjà appliquées (0 à 100 %, facultatif)','Estimated share of skills used so far (0–100%, optional)','النسبة التقديرية للمهارات المطبّقة (من 0 إلى 100٪، اختياري)','percent',false,{when:s=>s.opportunity==='partial'&&['2','3','4'].includes(s.frequency)});
+const P=model.p,M=model.m;
+const flow={
+ p:[
+ [choices('skill','Pourriez-vous réaliser seul la tâche apprise ?','Could you carry out the task you learned without help?','هل تستطيع تنفيذ المهمة التي تعلّمتها دون مساعدة؟',[o('1','Non, pas encore','No, not yet','لا، ليس بعد'),o('2','Avec un accompagnement','With coaching','بمرافقة'),o('3','Avec un rappel ponctuel','With an occasional reminder','مع تذكير من حين لآخر'),o('4','Oui, en autonomie','Yes, independently','نعم، باستقلالية'),unknown]),P[0].find(x=>x.key==='example'),P[1][0],P[1][1]],
+ [...P[0].slice(0,2),appShare,...barrierFields,P[2][1]],
+ [P[1][2],choices('intent','Si les conditions le permettent, comptez-vous utiliser ces acquis dans les prochaines semaines ?','If conditions allow, do you intend to use these skills in the coming weeks?','إذا توفرت الظروف المناسبة، هل تنوي استخدام هذه المهارات خلال الأسابيع القادمة؟',[o('1','Non','No','لا'),o('2','Probablement pas','Probably not','على الأرجح لا'),o('3','Probablement oui','Probably yes','على الأرجح نعم'),o('4','Oui, c’est prévu','Yes, I have a plan','نعم، لديّ خطة'),unknown]),P[2][0]],
+ P[2].slice(2)],
+ m:[
+ [choices('skill','Quel niveau d’autonomie avez-vous réellement observé ?','What level of independence did you actually observe?','ما مستوى الاستقلالية الذي لاحظته فعليًا؟',[o('1','Tâche non réussie','Could not complete the task','لم ينجز المهمة'),o('2','Avec accompagnement','With coaching','بمرافقة'),o('3','Avec un rappel ponctuel','With an occasional reminder','مع تذكير من حين لآخر'),o('4','En autonomie','Independently','باستقلالية'),unknown],true,{when:s=>ifUsed(s)&&['2','3','4'].includes(s.frequency)}),...M[1]],
+ [M[0].find(x=>x.key==='opportunity'),M[0].find(x=>x.key==='frequency'),appShare,...barrierFields],
+ [M[2][0],choices('commitment','Un prochain usage des acquis a-t-il été convenu avec le participant ?','Has the participant agreed to a next opportunity to use the skills?','هل اتُفق مع المشارك على فرصة قادمة لتطبيق المهارات؟',[yes,partial,no,unknown]),f('commitmentNote','Quel engagement concret a été convenu, ou quel frein a été exprimé ?','What was agreed, or what barrier did the participant raise?','ما الالتزام المحدّد الذي جرى الاتفاق عليه، أو ما العائق الذي ذكره المشارك؟','area')],
+ M[2].slice(1)]
+};
+Object.assign(t,{
+ p:['👤 Apprenant','👤 Learner','👤 المتدرّب'],
+ m:['🧭 Responsable hiérarchique','🧭 Line manager','🧭 المسؤول المباشر'],
+ r:['🎯 Déclencheur du besoin','🎯 Training requester','🎯 صاحب طلب التدريب'],
+ pNote:['Ce que vous savez faire, ce que vous avez pu appliquer et ce que vous comptez poursuivre.','What you can do, what you were able to apply, and what you plan to keep using.','ما تتقنه، وما أُتيح لك تطبيقه، وما تنوي مواصلة استخدامه.'],
+ mNote:['Évaluez la pratique au poste à partir de faits observés, pas de la motivation supposée.','Assess workplace practice from observed facts, not presumed motivation.','قيّم التطبيق في العمل استنادًا إلى ما لاحظته، لا إلى دوافع مفترضة.'],
+ rNote:['Revenez au besoin initial : l’écart a-t-il diminué et que faut-il décider ?','Return to the original need: has the gap narrowed, and what should happen next?','ارجع إلى الاحتياج الأصلي: هل تقلّصت الفجوة وما القرار المناسب؟'],
+ rPending:['Effet sur le besoin initial à vérifier : il manque une mesure ou du recul.','Impact on the original need is not yet verified: more evidence or time is needed.','لم يُتحقّق بعد من الأثر على الاحتياج الأصلي: يلزم دليل أو وقت إضافي.'],
+ rMet:['Besoin couvert selon les éléments saisis. Vérifiez que le résultat se maintient.','The evidence entered indicates the need was met. Check that the result holds.','تشير الأدلة المدخلة إلى تلبية الاحتياج. تحقّق من استمرار النتيجة.'],
+ rPart:['Besoin partiellement couvert. Traitez l’écart restant et fixez une nouvelle vérification.','The need was partly met. Address the remaining gap and set a recheck date.','تمت تلبية الاحتياج جزئيًا. عالج الفجوة المتبقية وحدّد موعدًا لإعادة التحقّق.'],
+ rMiss:['Besoin non couvert selon les éléments saisis. Vérifiez si le frein relève de la formation ou des conditions de travail.','The evidence entered indicates the need was not met. Check whether the issue lies with training or workplace conditions.','تشير الأدلة المدخلة إلى عدم تلبية الاحتياج. تحقّق مما إذا كان العائق يتعلق بالتدريب أم بظروف العمل.']
+});
+const roles=['m','p','r'],roleName={p:'learner',m:'line_manager',r:'training_requester'};
+const application=choices('application','Dans quelle mesure avez-vous appliqué les acquis ?','How much of the learning have you applied?','إلى أي مدى طبقت ما تعلمته؟',[o('1','Pas du tout','Not at all','لم أطبّق شيئًا'),o('2','En partie','Partly','جزئيًا'),o('3','En grande partie','Mostly','إلى حدّ كبير'),o('4','Sur tout le périmètre prévu','Across the intended scope','على كامل النطاق المحدّد')],true,{when:ifUsed});
+const applicationEvidence=f('example','Donnez un exemple : tâche réalisée et changement constaté, s’il y en a un.','Give one example: the task and any change you noticed.','اذكر مثالًا: المهمة التي نفّذتها وأي تغيّر لاحظته.','area',true,{when:s=>ifUsed(s)&&['2','3','4'].includes(s.application)});
+flow.p[0]=[flow.p[0][0]];
+flow.p[1]=[flow.p[1][0],application,{...appShare,when:s=>ifUsed(s)&&s.application==='2'}, {...P[0][1],opts:used.slice(1),when:s=>ifUsed(s)&&['2','3','4'].includes(s.application)},applicationEvidence,...barrierFields,
+ f('supportExample','Quel appui avez-vous reçu ou qu’est-ce qui vous a manqué ?','What support did you get, or what was missing?','ما الدعم الذي تلقيته، أو ما الذي كان ينقصك؟','area')];
+flow.p[2]=[P[1][2],flow.p[2][1]];
+flow.p[3]=[P[2][2],{...P[2][3],label:['Précisez la suite ou l’amélioration souhaitée.','Describe the next step or improvement you would like.','وضّح الخطوة التالية أو التحسين الذي تقترحه.']}];
+flow.m[0]=[{...flow.m[0][0],when:undefined},
+ {...M[1][0],when:undefined,label:['Quel comportement ou niveau de performance était attendu au poste ?','What behaviour or performance was expected on the job?','ما السلوك أو مستوى الأداء المتوقع في العمل؟']}];
+const seen=s=>ifUsed(s)&&s.frequency&&s.frequency!=='unknown';
+flow.m[1]=[...flow.m[1].slice(0,2),...barrierFields,f('supportExample','Qu’avez-vous mis en place pour faciliter le transfert ?','What did you put in place to support transfer?','ما الذي وفّرته لتسهيل التطبيق في العمل؟','area')];
+flow.m[2]=[flow.m[2][1],flow.m[2][2]];
+flow.m[3]=[f('evidence','Résultat observé, source et date : indiquez ce qui démontre l’écart ou l’atteinte de la cible.','Observed result, source and date: give the evidence for meeting or missing the target.','النتيجة الملحوظة ومصدرها وتاريخها: اذكر الدليل على تحقق الهدف أو عدم تحققه.','area',true,{when:seen}),M[1][3],...flow.m[3]];
+const rAction=choices('action','Quelle décision retenez-vous ?','What is your decision?','ما القرار الذي ستتخذه؟',[
+ o('none','Clore le suivi','Close the review','إغلاق المتابعة'),
+ o('practice','Observer davantage avant de conclure','Observe more before concluding','مزيد من الملاحظة قبل الاستنتاج'),
+ o('tools','Agir sur les conditions de travail','Address workplace conditions','تحسين ظروف العمل'),
+ o('refresh','Adapter ou compléter la formation','Adapt or supplement the training','تعديل التدريب أو استكماله'),
+ o('alignment','Revoir le besoin ou la solution choisie','Revisit the need or chosen approach','مراجعة الاحتياج أو الحل المختار')]);
+const rNext=s=>s.action&&s.action!=='none';
+flow.r=[
+ [f('initialNeed','Quel écart a déclenché la demande ? Décrivez la situation de départ.','What gap led to the request? Describe the starting point.','ما الفجوة التي أدّت إلى طلب التدريب؟ صف الوضع الأولي.','area',true),
+ f('expectedChange','Quel changement concret était attendu ? Indiquez le critère ou la cible.','What specific change was expected? Name the criterion or target.','ما التغيّر الملموس المتوقع؟ حدّد المعيار أو الهدف.','area',true)],
+ [choices('conditions','Les conditions prévues pour appliquer les acquis ont-elles été réunies ?','Were the planned conditions for using the skills in place?','هل توفرت الشروط المخطّط لها لتطبيق المهارات؟',[yes,partial,no,unknown]),
+ f('remainingBarrier','Qu’est-ce qui a facilité ou freiné le transfert : moyens, temps, organisation ?','What helped or blocked transfer: resources, time, or how work was organised?','ما الذي سهّل التطبيق أو أعاقه: الوسائل أو الوقت أو تنظيم العمل؟','area')],
+ [choices('sponsorCommitment','Les personnes concernées ont-elles convenu de maintenir la nouvelle pratique ?','Have the people involved agreed to sustain the new practice?','هل اتفق المعنيون على مواصلة الممارسة الجديدة؟',[yes,partial,no,unknown]),
+ f('nextCommitment','Quel engagement reste à obtenir, et auprès de qui ?','What commitment is still needed, and from whom?','ما الالتزام المطلوب بعد، ومن الجهة المعنية؟','area',false,{when:ifVal('sponsorCommitment','partial','no')})],
+ [choices('needOutcome','Au vu des résultats, le besoin initial est-il couvert ?','Based on the results, has the original need been met?','استنادًا إلى النتائج، هل تمّت تلبية الاحتياج الأصلي؟',[
+ o('met','Couvert','Met','تمت تلبيته'),o('part','En partie','Partly met','تمت تلبيته جزئيًا'),o('miss','Non couvert','Not met','لم تتم تلبيته'),unknown]),
+ f('needEvidence','Quel résultat comparé au point de départ ou à la cible justifie ce bilan ? Précisez la source et la date.','What result, compared with the baseline or target, supports this assessment? Add the source and date.','ما النتيجة مقارنةً بالوضع الأولي أو الهدف التي تدعم هذا التقييم؟ أضف المصدر والتاريخ.','area',true,{when:ifVal('needOutcome','met','part','miss')}),
+ rAction,...M[2].filter(d=>['actionDetails','owner','due'].includes(d.key)).map(d=>({...d,when:rNext}))]];
+const respondent=f('requester','Nom du déclencheur du besoin','Training requester’s name','اسم صاحب طلب التدريب','text',true);
+
+function sharpen(role,chapter,key,label){
+ const field=flow[role][chapter].find(f=>f.key===key);
+ if(!field)throw Error('Missing '+role+' '+key);
+ flow[role][chapter]=flow[role][chapter].map(f=>f===field?{...field,label}:f);
+}
+sharpen('p',0,'skill',['Si vous deviez refaire la tâche apprise au travail demain, quel niveau d’aide vous faudrait-il ?','If you had to repeat the task at work tomorrow, how much help would you need?','لو أعدت تنفيذ المهمة في العمل غدًا، فما مقدار المساعدة التي ستحتاجها؟']);
+sharpen('p',1,'example',['Décrivez votre dernière mise en pratique : quelle tâche, quel geste appris, et qu’est-ce qui a changé ?','Describe your most recent use of the training: what task, what new technique, and what changed?','صِف آخر تطبيق للتدريب: ما المهمة، وما الطريقة الجديدة، وما الذي تغيّر؟']);
+sharpen('p',2,'intent',['Sur une prochaine tâche du même type, comptez-vous réutiliser cette méthode ?','On your next similar task, do you plan to use this method again?','هل تنوي إعادة استخدام هذه الطريقة في المهمة المماثلة القادمة؟']);
+sharpen('m',0,'skill',['Sur la dernière tâche observée, quel niveau d’aide a été nécessaire ?','On the last task you observed, how much help did the learner need?','في آخر مهمة لاحظتها، ما مقدار المساعدة التي احتاجها المتدرّب؟']);
+sharpen('m',1,'supportExample',['Quel moyen concret avez-vous donné pour faciliter la pratique : créneau, matériel ou accompagnement ?','What practical support did you provide: time, equipment, or coaching?','ما الدعم العملي الذي وفّرته للتطبيق: وقت أو معدات أو مرافقة؟']);
+sharpen('m',2,'commitment',['Avec l’apprenant, avez-vous convenu de la prochaine tâche sur laquelle réutiliser les acquis ?','Have you and the learner agreed on the next task where they will use what they learned?','هل اتفقت مع المتدرّب على المهمة المقبلة التي سيطبّق فيها ما تعلمه؟']);
+sharpen('r',0,'expectedChange',['Quel résultat opérationnel devait changer, et à quel niveau ou à quelle échéance ?','Which operational result needed to change, and by how much or by when?','ما النتيجة التشغيلية المطلوب تغييرها، وإلى أي مستوى أو في أي أجل؟']);
+sharpen('r',1,'conditions',['L’équipe a-t-elle reçu le temps, les moyens et l’appui prévus pour appliquer les acquis ?','Did the team get the planned time, resources and support to apply the learning?','هل حصل الفريق على الوقت والوسائل والدعم المخطّط لها لتطبيق المهارات؟']);
+sharpen('r',2,'sponsorCommitment',['Le service concerné s’est-il engagé à maintenir la nouvelle pratique ?','Has the responsible department committed to keeping the new practice in use?','هل التزم القسم المعني بمواصلة العمل بالممارسة الجديدة؟']);
+Object.assign(t,{
+ refTitle:['Objectifs et critères de réussite','Objectives and success criteria','الأهداف ومعايير النجاح'],
+ refHint:['Reprenez la cible fixée avant la formation. Exemple : utiliser la méthode des 5 pourquoi ; critère : analyse documentée ; cible : 3 dossiers conformes en 30 jours.','Use the target agreed before training. Example: use the Five Whys method; criterion: documented analysis; target: 3 compliant cases within 30 days.','استعمل الهدف المتفق عليه قبل التدريب. مثال: تطبيق طريقة «لماذا» خمس مرات؛ المعيار: تحليل موثّق؛ الهدف: 3 ملفات مطابقة خلال 30 يومًا.'],
+ refObjective:['Objectif au poste','Objective on the job','الهدف في العمل'],
+ refCriterion:['Critère / indicateur à observer','Criterion / indicator to observe','المعيار أو المؤشر المطلوب ملاحظته'],
+ refTarget:['Cible attendue (seuil, résultat ou délai)','Expected target (threshold, result or deadline)','الهدف المتوقع (الحد أو النتيجة أو الأجل)'],
+ refSelect:['Objectif évalué dans ce bilan','Objective assessed in this review','الهدف المُقيَّم في هذا التقرير'],
+ refChoose:['Choisir un objectif','Choose an objective','اختر هدفًا'],
+ refAdd:['Ajouter un objectif','Add an objective','إضافة هدف'],
+ refRemove:['Retirer','Remove','إزالة'],
+ refMakeLink:['Créer un lien prérempli','Create a prefilled link','إنشاء رابط معبّأ مسبقًا'],
+ refCopyLink:['Copier le lien','Copy link','نسخ الرابط'],
+ refLink:['Lien prérempli à partager','Prefilled link to share','الرابط المعبّأ للمشاركة'],
+ refLinkHelp:['Le lien reprend le thème, les objectifs, la référence et les dates de session renseignées. Il n’inclut ni les noms ni les réponses. N’y saisissez pas d’informations confidentielles.','The link includes the topic, objectives, and any session reference and dates entered above. It excludes names and answers. Do not enter confidential information in the shared fields.','يتضمن الرابط موضوع التدريب وأهدافه ومرجع الدورة وتواريخها إن أُدخلت، ولا يتضمن الأسماء أو الإجابات. لا تكتب معلومات سرية في الحقول المشتركة.'],
+ refCopied:['Lien copié.','Link copied.','تم نسخ الرابط.'],
+ refUse:['Comparez vos observations à cette cible','Compare your observations with this target','قارِن ملاحظاتك بهذا الهدف'],
+ refMissing:['Renseignez l’objectif, le critère et la cible avant de conclure.','Set the objective, criterion and target before drawing a conclusion.','حدّد الهدف والمعيار والنتيجة المتوقعة قبل استخلاص الخلاصة.'],
+ refConfirmRemove:['Retirer cet objectif du référentiel ?','Remove this objective from the review criteria?','هل تريد إزالة هذا الهدف من معايير التقييم؟'],
+ refSwitch:['Changer d’objectif ? Les réponses des trois rôles seront effacées, mais la session et les objectifs seront conservés.','Switch objectives? Answers for all three roles will be cleared, but the session and objectives will be kept.','هل تريد تغيير الهدف؟ ستُمسح إجابات الأدوار الثلاثة، وتبقى بيانات الدورة والأهداف.']
+});
+const setupKeys=['theme','session','start','end'];
+const setupField=d=>setupKeys.includes(d.key);
+const slotFor=d=>setupField(d)?'theme-slot':'form';
+function cleanDate(v){
+ if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return '';
+ const date=new Date(v+'T00:00:00Z');
+ return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===v?v:'';
+}
+function sessionDefaults(v){
+ const ref=typeof v?.session==='string'?v.session.trim().slice(0,160):'';
+ const start=cleanDate(v?.start),end=cleanDate(v?.end);
+ return {session:ref,start,end:start&&end&&end<start?'':end};
+}
+const refKeys=['objective','criterion','target'], refLabels={objective:'refObjective',criterion:'refCriterion',target:'refTarget'};
+const freshRef=()=>({objective:'',criterion:'',target:''});
+let refs=[freshRef()],selectedRef=0;
+function cleanRef(o){return Object.fromEntries(refKeys.map(k=>[k,typeof o?.[k]==='string'?o[k].trim().slice(0,160):'']))}
+function completeRef(o){return !!o&&refKeys.every(k=>o[k].trim())}
+function readPrefill(hash){
+ if(!hash||hash.length>15000)return null;
+ try{
+  const s=new URLSearchParams(hash.replace(/^#/,''));const v=JSON.parse(s.get('session')||'null');
+  if(!v||v.v!==1||typeof v.theme!=='string'||!Array.isArray(v.objectives)||!v.objectives.length||v.objectives.length>4)return null;
+  const objectives=v.objectives.map(cleanRef),theme=v.theme.trim().slice(0,160);
+  return theme&&objectives.every(completeRef)?{theme,objectives,details:sessionDefaults(v.details)}:null;
+ }catch{return null}
+}
+function initRef(){
+ const p=readPrefill(location.hash);
+ if(p){Object.assign(states.common,p.details,{theme:p.theme});refs=p.objectives;selectedRef=refs.length===1?0:-1}
+}
+function objectiveLink(){
+ const u=new URL(location.href), params=new URLSearchParams();
+ params.set('session',JSON.stringify({v:1,theme:states.common.theme.trim(),details:sessionDefaults(states.common),objectives:refs.map(cleanRef)}));
+ u.search='';u.hash=params.toString();return u.href;
+}
+function refSelectionValid(){return refs.every(completeRef)&&completeRef(refs[selectedRef])}
+function refLabel(i){return L(t.refObjective)+' '+(i+1)}
+function renderRefs(){
+ el('ref-slot').innerHTML='<h2>'+esc(L(t.refTitle))+'</h2><p class="hint">'+esc(L(t.refHint))+'</p>'+
+ refs.map((o,i)=>'<fieldset class="ref-item"><legend>'+esc(refLabel(i))+'</legend><div class="fields">'+
+ refKeys.map(k=>'<label class="ctrl">'+esc(L(t[refLabels[k]]))+' *<input type="text" name="ref-'+i+'-'+k+'" maxlength="160" form="form" required data-ref-index="'+i+'" data-ref-key="'+k+'" value="'+esc(o[k])+'"></label>').join('')+
+ '</div>'+(refs.length>1?'<button type="button" data-ref-remove="'+i+'" aria-label="'+esc(L(t.refRemove)+' '+refLabel(i))+'">'+esc(L(t.refRemove))+'</button>':'')+'</fieldset>').join('')+
+ '<div class="actions">'+(refs.length<4?'<button id="ref-add" type="button">'+esc(L(t.refAdd))+'</button>':'')+
+ '<button id="ref-share" type="button">'+esc(L(t.refMakeLink))+'</button></div><p class="hint">'+esc(L(t.refLinkHelp))+'</p><div id="ref-share-output"></div>'+
+ (refs.length>1?'<label class="ctrl">'+esc(L(t.refSelect))+' *<select name="ref-selection" id="ref-selection" form="form" required></select></label>':'');
+ updateRefSelect();
+}
+function updateRefSelect(){
+ const pick=el('ref-selection');if(!pick)return;
+ pick.innerHTML='<option value="">'+esc(L(t.refChoose))+'</option>'+refs.map((o,i)=>'<option value="'+i+'">'+esc(o.objective||refLabel(i))+'</option>').join('');
+ pick.value=selectedRef>=0?String(selectedRef):'';
+}
+function refSummaryHtml(){
+ const o=refs[selectedRef];if(!completeRef(o))return '<p class="hint">'+esc(L(t.refMissing))+'</p>';
+ return '<p><strong>'+esc(L(t.refUse))+'</strong><br>'+esc(o.objective)+'<br>'+esc(L(t.refCriterion))+': '+esc(o.criterion)+'<br>'+esc(L(t.refTarget))+': '+esc(o.target)+'</p>';
+}
+function hasRoleAnswers(){return roles.some(r=>Object.values(states[r]).some(v=>Array.isArray(v)?v.length:String(v??'').trim()));}
+function clearRoleAnswers(){for(const r of roles)states[r]={};}
+function invalidateRef(){
+ done={p:false,m:false,r:false};
+ el('message').textContent='';const out=el('ref-share-output');if(out)out.innerHTML='';
+}
+function refCheck(show=true){
+ const n=refs.findIndex(o=>!completeRef(o));
+ if(n>=0&&show)el('ref-slot').querySelector('[data-ref-index="'+n+'"][data-ref-key="'+refKeys.find(k=>!refs[n][k].trim())+'"]')?.focus();
+ return n<0;
+}
+function sharePrefilled(){
+ if(!states.common.theme?.trim()){el('theme-slot').querySelector('input').focus();el('message').textContent=L(t.err);return}
+ if(!refCheck()){el('message').textContent=L(t.refMissing);return}
+ const {start,end}=states.common;if(start&&end&&end<start){el('message').textContent=L(t.dateErr);el('theme-slot').querySelector('[name=end]').focus();return}
+ const u=objectiveLink();el('ref-share-output').innerHTML='<label class="ctrl">'+esc(L(t.refLink))+'<input type="url" id="ref-url" readonly value="'+esc(u)+'"></label><button id="ref-copy-link" type="button">'+esc(L(t.refCopyLink))+'</button>';
+ el('ref-url').focus();el('ref-url').select();
+}
+function referenceExport(){return {objectives:refs.map(cleanRef).filter(o=>refKeys.some(k=>o[k])),assessedObjective:completeRef(refs[selectedRef])?cleanRef(refs[selectedRef]):null}}
+
+flow.m[0]=flow.m[0].filter(d=>d.key!=='target');
+flow.r[0]=flow.r[0].filter(d=>d.key!=='expectedChange');
+function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+states.common.date=today();initRef();
+function chapters(){return [role==='m'?[...shared,M[0][0]]:role==='r'?[...shared,respondent]:shared,...flow[role]]}
+const sections=['sec1','sec2','sec3','sec4','decision'];
+const visible=d=>!d.when||d.when(states[role]);const vals=d=>states[shared.includes(d)?'common':role];const isFilled=d=>{const v=vals(d)[d.key];return Array.isArray(v)?!!v.length:String(v??'').trim()!==''};
+function field(d){
+ const k=d.key, v=vals(d)[k], title=L(d.label)+(d.req?' *':''), bind=' data-key="'+k+'" data-common="'+shared.includes(d)+'"'+(setupField(d)?' form="form"':'');
+ if(d.opts)return '<fieldset class="q" data-wrap="'+k+'"><legend>'+esc(title)+'</legend><div class="choices">'+d.opts.map(([id,n])=>'<label class="choice"><input type="'+(d.type==='check'?'checkbox':'radio')+'" name="'+k+'" value="'+id+'"'+bind+(d.req?' required':'')+((Array.isArray(v)?v.includes(id):v===id)?' checked':'')+'><span>'+esc(L(n))+'</span></label>').join('')+'</div></fieldset>';
+ return '<label class="ctrl" data-wrap="'+k+'">'+esc(title)+(d.type==='area'?'<textarea name="'+k+'" maxlength="1200"'+bind+(d.req?' required':'')+'>'+esc(v)+'</textarea>':'<input name="'+k+'" type="'+(d.type==='percent'?'number':d.type)+'"'+(d.type==='percent'?' min="0" max="100" step="1"':' maxlength="160"')+bind+(d.req?' required':'')+' value="'+esc(v)+'">')+'</label>';
+}
+function updateVisible(){for(const d of chapters().flat()){
+ const wrap=el(slotFor(d)).querySelector('[data-wrap="'+d.key+'"]');wrap.hidden=!visible(d);wrap.classList.toggle('done',isFilled(d));
+ wrap.querySelectorAll('input,textarea').forEach(x=>x.disabled=wrap.hidden);
+}}
+function currentSummary(){
+ const s=states[role];
+ if(role==='r'){
+  if(!s.needOutcome)return ['idle',L(t.noData)];
+  if(s.needOutcome==='unknown')return ['wait',L(t.rPending)];
+  if(!completeRef(refs[selectedRef]))return ['wait',L(t.refMissing)];
+  if(!String(s.needEvidence??'').trim())return ['wait',L(t.unproven)];
+  return [s.needOutcome==='met'?'good':'review',L({met:t.rMet,part:t.rPart,miss:t.rMiss}[s.needOutcome])];
+ }
+ if(!s.opportunity)return ['idle',L(t.noData)];
+ if(!ifUsed(s)||role==='m'&&(!s.frequency||s.frequency==='unknown'||s.outcome==='unknown'))return ['wait',L(t.pending)];
+ if(role==='p')return !s.application?['idle',L(t.noData)]:s.application==='1'?['review',L(t.pNo)]:['good',L(t.pApplied)];
+ if(s.frequency==='1'&&s.outcome==='met')return ['wait',L(t.unproven)];
+ if(!s.outcome)return ['idle',L(t.noData)];
+ if(!completeRef(refs[selectedRef]))return ['wait',L(t.refMissing)];
+ if(!String(s.evidence??'').trim())return ['wait',L(t.unproven)];
+ return s.outcome==='met'?['good',L(t.target)+'. '+L(t.maintain)]:['review',L(s.outcome==='part'?t.partial:t.notMet)+'. '+L(t.remedy)];
+}
+function roleAxes(s){
+ const n=x=>/^[1-4]$/.test(x??'')?Number(x):null;
+ return [role==='m'&&!((ifUsed(s)&&['2','3','4'].includes(s.frequency)))?null:n(s.skill),
+ ({yes:4,partial:2,no:1})[s.opportunity]??null,
+ role==='p'?n(s.intent):({yes:4,partial:2,no:1})[s.commitment]??null];
+}
+function radar(){
+ const scores=roleAxes(states[role]), label=['sec2','sec3','sec4'].map(k=>L(t[k]));
+ const pt=(i,n)=>[120+Math.sin(i*2*Math.PI/3)*n*23,112-Math.cos(i*2*Math.PI/3)*n*23];
+ const points=n=>[0,1,2].map(i=>pt(i,n).join(',')).join(' ');
+ const quality=Math.min(...scores.filter(x=>x!==null));
+ const color=quality===1?'#a94628':quality===2?'#886315':'#13765a';
+ el('radar').hidden=role==='r';if(role==='r')return;
+ el('radar').innerHTML='<svg viewBox="0 0 240 185" aria-hidden="true">'+[1,2,3,4].map(n=>'<polygon points="'+points(n)+'" fill="none" stroke="#b0c9c4"/>').join('')+[0,1,2].map(i=>'<line x1="120" y1="112" x2="'+pt(i,4)[0]+'" y2="'+pt(i,4)[1]+'" stroke="#b0c9c4"/>').join('')+(scores.every(n=>n!==null)?'<polygon points="'+scores.map((n,i)=>pt(i,n).join(',')).join(' ')+'" fill="'+color+'" fill-opacity=".18" stroke="'+color+'" stroke-width="3"/>':'')+scores.map((n,i)=>n===null?'':'<circle cx="'+pt(i,n)[0]+'" cy="'+pt(i,n)[1]+'" r="5" fill="'+color+'"/>').join('')+'</svg><div class="axis">'+scores.map((n,i)=>'<span>'+esc(label[i])+' · '+(n===null?'—':n+'/4')+'</span>').join('')+'</div><p class="hint">'+esc(L(t.radarNote))+'</p>';
+}
+function refresh(){
+ updateVisible();const chaptersList=chapters();
+ const required=chaptersList.flat().filter(x=>x.req&&visible(x));
+ const refTotal=refs.length*refKeys.length+(refs.length>1?1:0), refCount=refs.reduce((n,o)=>n+refKeys.filter(k=>o[k].trim()).length,0)+(refs.length>1&&selectedRef>=0?1:0);
+ const fraction=(required.filter(isFilled).length+refCount)/(required.length+refTotal);
+ el('progress').value=Math.round(100*fraction);
+ el('progress').setAttribute('aria-label',L(t.progress));
+ el('pct').textContent=L(t.progress)+' · '+new Intl.NumberFormat(lang,{style:'percent'}).format(fraction);
+ el('chapters').innerHTML=chaptersList.slice(1,4).map((ds,i)=>'<a '+(ds.filter(x=>x.req&&visible(x)).every(isFilled)?'class="done" ':'')+'href="#chapter-'+(i+1)+'">'+esc(L(t[sections[i+1]]))+'</a>').join('');
+ const [state,msg]=currentSummary();el('status').textContent=msg;el('status').dataset.state=state;
+ el('ref-summary').innerHTML=refSummaryHtml();radar();el('finish').textContent=done[role]?'✓ '+L(t.finish):L(t.finish);
+}
+function render(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=L(t.title);
+ const texts={title:'title',intro:'intro','mode-note':role+'Note','summary-title':'summary',privacy:'privacy',copy:'copy',print:'print',reset:'reset'};
+ for(const [id,key] of Object.entries(texts))el(id).textContent=L(t[key]);
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ el('tabs').innerHTML=roles.map(r=>'<button type="button" data-role="'+r+'" aria-pressed="'+(role===r)+'">'+esc(L(t[r]))+'</button>').join('');
+ el('theme-slot').innerHTML=field(shared[0])+'<div class="fields">'+shared.filter(d=>setupField(d)&&d.key!=='theme').map(field).join('')+'</div>';renderRefs();
+ el('form').innerHTML=chapters().map((list,i)=>'<section class="card" id="chapter-'+i+'"><h2>'+esc(L(t[sections[i]]))+'</h2><div'+(i===0?' class="fields"':'')+'>'+list.filter(x=>!setupField(x)).map(field).join('')+'</div></section>').join('');
+ el('message').textContent='';refresh();
+}
+function handleInput(e){
+ const x=e.target,k=x.dataset.key;if(!k)return;
+ const dst=states[x.dataset.common==='true'?'common':role];
+ if(x.type==='checkbox'){let set=new Set(dst[k]??[]);x.checked?set.add(x.value):set.delete(x.value);dst[k]=[...set]}else dst[k]=x.value;
+ if(x.dataset.common==='true'){done={p:false,m:false,r:false};if(setupKeys.includes(k))invalidateRef()}else done[role]=false;
+ ['start','end','date'].forEach(key=>el('form').elements.namedItem(key)?.setCustomValidity(''));
+ el('message').textContent='';refresh();
+}
+el('form').addEventListener('input',handleInput);el('theme-slot').addEventListener('input',handleInput);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lang){lang=b.dataset.lang;render()}if(b.dataset.role){role=b.dataset.role;render();el('tabs').querySelector('[aria-pressed=true]').focus()}
+});
+
+el('ref-slot').addEventListener('input',e=>{
+ const x=e.target;const key=x.dataset.refKey;if(!refKeys.includes(key))return;
+ refs[Number(x.dataset.refIndex)][key]=x.value;
+ invalidateRef();if(key==='objective')updateRefSelect();refresh();
+});
+el('ref-slot').addEventListener('change',e=>{
+ if(e.target.id!=='ref-selection')return;
+ const next=e.target.value===''?-1:Number(e.target.value);if(next===selectedRef)return;
+ if(hasRoleAnswers()&&!confirm(L(t.refSwitch))){updateRefSelect();return;}
+ clearRoleAnswers();selectedRef=next;invalidateRef();render();el('ref-selection')?.focus();
+});
+el('ref-slot').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='ref-add'&&refs.length<4){refs.push(freshRef());invalidateRef();renderRefs();refresh();el('ref-slot').querySelector('[data-ref-index="'+(refs.length-1)+'"]')?.focus()}
+ if(b.dataset.refRemove!==undefined&&refs.length>1&&confirm(L(t.refConfirmRemove))){
+  const i=Number(b.dataset.refRemove);if(i===selectedRef&&hasRoleAnswers()){if(!confirm(L(t.refSwitch)))return;clearRoleAnswers();}
+  refs.splice(i,1);selectedRef=refs.length===1?0:i===selectedRef?-1:i<selectedRef?selectedRef-1:selectedRef;
+  invalidateRef();renderRefs();refresh();el('ref-add')?.focus();
+ }
+ if(b.id==='ref-share')sharePrefilled();
+ if(b.id==='ref-copy-link'){
+  const input=el('ref-url');try{await navigator.clipboard.writeText(input.value);el('message').textContent=L(t.refCopied)}catch{input.focus();input.select()}
+ }
+});
+el('chapters').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const c=el(a.getAttribute('href').slice(1));if(!c)return;e.preventDefault();c.scrollIntoView({block:'start'});});
+el('form').addEventListener('submit',e=>e.preventDefault());
+
+function validate(){
+ const x=states.common;
+ if(x.start&&x.end&&x.end<x.start)el('form').elements.namedItem('end').setCustomValidity(L(t.dateErr));
+ if(x.end&&x.date&&x.date<x.end)el('form').elements.namedItem('date').setCustomValidity(L(t.dateErr));
+ if(!el('form').reportValidity() || chapters().flat().some(x=>x.req&&visible(x)&&!isFilled(x))){
+  el('message').textContent=L(t.err);const d=chapters().flat().find(x=>x.req&&visible(x)&&!isFilled(x));if(d)el(slotFor(d)).querySelector('[data-wrap="'+d.key+'"] input,[data-wrap="'+d.key+'"] textarea')?.focus();return false;
+ }
+ if(!refCheck()||!refSelectionValid()){el('message').textContent=L(t.refMissing);return false;}
+ if(role==='m'&&ifUsed(states.m)&&states.m.frequency==='1'&&states.m.outcome==='met'){el('message').textContent=L(['Une cible de transfert ne peut pas être atteinte sans mise en pratique observée.','A transfer target cannot be met without observed application.','لا يمكن اعتبار هدف التطبيق محققًا دون ملاحظة التطبيق.']);return false;}
+ if(role!=='p'&&states[role].action!=='none'&&states[role].due<states.common.date){
+ const due=el('form').elements.namedItem('due');due.setCustomValidity(L(['La revérification ne peut pas précéder l’évaluation.','The recheck cannot precede the evaluation.','لا يجوز أن يسبق التحقق اللاحق تاريخ التقييم.']));due.reportValidity();return false;
+ }
+ return true;
+}
+el('form').addEventListener('input',()=>el('form').elements.namedItem('due')?.setCustomValidity(''));
+el('finish').onclick=()=>{if(validate()){done[role]=true;refresh();el('message').textContent=L(t.validated)}};
+const chosen=d=>{const v=vals(d)[d.key];const read=x=>d.opts?(d.opts.find(o=>o[0]===x)?L(d.opts.find(o=>o[0]===x)[1]):''):String(x??'');return Array.isArray(v)?v.map(read).join(' · '):read(v)};
+function preparePrint(){
+ el('printout').innerHTML='<h2>'+esc(L(t[role]))+' · '+esc(L(done[role]?['Validé','Validated','معتمد']:['Brouillon','Draft','مسودة']))+'</h2><p>'+esc(currentSummary()[1])+'</p>'+refSummaryHtml()+chapters().map((ds,i)=>'<h3>'+esc(L(t[sections[i]]))+'</h3>'+ds.filter(d=>visible(d)&&isFilled(d)).map(d=>'<div><strong>'+esc(L(d.label))+'</strong><p>'+esc(chosen(d))+'</p></div>').join('')).join('');
+}
+el('print').onclick=()=>{preparePrint();window.print()};window.addEventListener('beforeprint',preparePrint);
+el('copy').onclick=()=>{
+ const sectionsData=chapters().map((ds,i)=>({chapter:sections[i],label:L(t[sections[i]]),answers:ds.filter(d=>visible(d)&&isFilled(d)).map(d=>({key:d.key,label:L(d.label),value:vals(d)[d.key],display:chosen(d)}))}));
+ const obj={form:'GF-EVAL-02',version:'0.6',lang,role:roleName[role],state:done[role]?'validated':'draft',summary:currentSummary()[1],reference:referenceExport(),sections:sectionsData};
+ const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Evaluation-transfert-des-acquis-'+obj.role+'-'+(states.common.date||today())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);el('message').textContent=L(t.draft);
+};
+el('reset').onclick=()=>{if(confirm(L(t.resetAsk))){states[role]={};done[role]=false;render()}};
+render();
+</script><style>.guide-transfer-embedded #ref-share,.guide-transfer-embedded #ref-share-output{display:none!important}</style><script>
+if(parent!==window){
+ document.documentElement.classList.add('guide-transfer-embedded');
+ window.addEventListener('message',event=>{
+  if(event.source!==parent||event.data?.type!=='dsf-transfer-context')return;
+  const x=event.data;
+  if(typeof x.theme==='string')states.common.theme=x.theme.trim().slice(0,160);
+  Object.assign(states.common,sessionDefaults(x.details));
+  const incoming=Array.isArray(x.objectives)?x.objectives.slice(0,4).map(cleanRef).filter(completeRef):[];
+  if(incoming.length){refs=incoming;selectedRef=refs.length===1?0:-1}
+  render();
+ },{once:false});
+}
+</script></body></html>

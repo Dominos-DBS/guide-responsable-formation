@@ -1,6 +1,12 @@
 {
-  "version": "0.18.14",
+  "version": "0.18.15",
   "releases": [
+    {
+      "version": "0.18.15",
+      "notes": [
+        "Le lien public et le QR de la fiche de transfert utilisent maintenant le domaine DBS. Les anciens QR restent valides."
+      ]
+    },
     {
       "version": "0.18.14",
       "notes": [
@@ -259,8 +265,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.14",
-    "size": 3114823,
-    "sha256": "9e4d427c8394de0216a7f8974269ed10afd74e89a080c490f20f662ca08b840e"
+    "version": "0.18.15",
+    "size": 3114854,
+    "sha256": "13200722cb82ea327aa151c03a5304441810ebb3c6e98ce6885c10fc9503fc0f"
   }
 }
