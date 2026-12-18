@@ -1,6 +1,12 @@
 {
-  "version": "0.18.21",
+  "version": "0.18.22",
   "releases": [
+    {
+      "version": "0.18.22",
+      "notes": [
+        "Dossier CNFCPP : analyse locale du contenu PDF et reconnaissance de texte sur scans, avec indices par page et validation manuelle."
+      ]
+    },
     {
       "version": "0.18.21",
       "notes": [
@@ -301,8 +307,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.21",
-    "size": 3163333,
-    "sha256": "6256356be9adc59a69a553971e1cf0443f86fb05cee3e3f63b454ccb8327c58f"
+    "version": "0.18.22",
+    "size": 6811706,
+    "sha256": "bb2e800006e1144db1a4673688e9fabff1e46aa80af89bd93b22306300fd925c"
   }
 }
