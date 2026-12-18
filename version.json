@@ -1,6 +1,12 @@
 {
-  "version": "0.18.17",
+  "version": "0.18.18",
   "releases": [
+    {
+      "version": "0.18.18",
+      "notes": [
+        "La fiche de suivi prend le nom Checklist. Les mentions de moment de passation sont retirées des cartes Évaluations."
+      ]
+    },
     {
       "version": "0.18.17",
       "notes": [
@@ -277,8 +283,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.17",
-    "size": 3142891,
-    "sha256": "ced0cc865dd47ef297252bf0cc107cafd855990b3f7d96f113766529b6b17628"
+    "version": "0.18.18",
+    "size": 3142656,
+    "sha256": "96dfebc61ec9cb08399865074c3cc0cae5c0d5ff3860490eca3da8cb3c014d9b"
   }
 }
