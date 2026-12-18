@@ -1,6 +1,12 @@
 {
-  "version": "0.9.0",
+  "version": "0.9.1",
   "releases": [
+    {
+      "version": "0.9.1",
+      "notes": [
+        "Les cinq anciens cas pratiques sont intégrés aux parcours de démonstration, des besoins et de la planification au transfert et à l’impact."
+      ]
+    },
     {
       "version": "0.9.0",
       "notes": [
@@ -344,8 +350,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.9.0",
-    "size": 6847052,
-    "sha256": "7a1ef83246714688a6a4eeba2e919a8711e1071a9a6a6407a808f9bb2938f1fd"
+    "version": "0.9.1",
+    "size": 6854455,
+    "sha256": "870ff4a1b84ec38762ae90f7d946540607a3a398a6a29c92caa165011c8ce2c3"
   }
 }
