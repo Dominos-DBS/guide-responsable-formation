@@ -1,6 +1,13 @@
 {
-  "version": "0.18.13",
+  "version": "0.18.14",
   "releases": [
+    {
+      "version": "0.18.14",
+      "notes": [
+        "Fiche de transfert des acquis intégrée : rôles Apprenant, Responsable hiérarchique et Déclencheur du besoin, préremplissage et partage QR.",
+        "Avant de générer le QR, choisissez la fiche DBS ou ajoutez un lien de réponse HTTPS propre à cette catégorie."
+      ]
+    },
     {
       "version": "0.18.13",
       "notes": [
@@ -252,8 +259,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.13",
-    "size": 3022121,
-    "sha256": "998b8fc985ed3a8973c4fe7253e6a9b81a1c805ec68382f387b437f855f77a66"
+    "version": "0.18.14",
+    "size": 3114823,
+    "sha256": "9e4d427c8394de0216a7f8974269ed10afd74e89a080c490f20f662ca08b840e"
   }
 }
