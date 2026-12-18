@@ -1,6 +1,12 @@
 {
-  "version": "0.18.22",
+  "version": "0.18.23",
   "releases": [
+    {
+      "version": "0.18.23",
+      "notes": [
+        "Deux vues : Formulaires et Résultats. Récapitulatifs annuels ou par session, analyse puis recommandations à confirmer ou modifier."
+      ]
+    },
     {
       "version": "0.18.22",
       "notes": [
@@ -307,8 +313,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.22",
-    "size": 6811706,
-    "sha256": "bb2e800006e1144db1a4673688e9fabff1e46aa80af89bd93b22306300fd925c"
+    "version": "0.18.23",
+    "size": 6825046,
+    "sha256": "b85c807063452dfa45dfe69a05f6713853e3f0f62426652b06d3334f80b39cff"
   }
 }
