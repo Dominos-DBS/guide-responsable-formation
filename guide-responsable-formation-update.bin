@@ -152,7 +152,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
-<body><aside><div><strong>Guide Responsable formation</strong><small>Formation continue · Tunisie</small></div><style>.guide-eval-tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin:10px 0 14px;border-bottom:1px solid #d2e1db;padding-bottom:8px}.guide-eval-tabs button{min-height:44px;font-weight:700}.guide-eval-tabs button[aria-current=page]{background:#245e55;color:#fff;border-color:#245e55}.guide-eval-cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}.guide-eval-card{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}.guide-eval-card h2,.guide-eval-card p{margin:0}.guide-eval-card button{margin-top:auto;min-height:44px}.guide-eval-kicker{font-size:.88rem;font-weight:700;color:#3d6159}.guide-eval-state{display:inline-block;background:#eaf3ec;color:#173d37;padding:2px 8px;border-radius:1rem;font-size:.87rem}.guide-eval-details{margin:.8rem 0}.guide-eval-details>summary{cursor:pointer;font-weight:700}.guide-eval-actions li{margin:.35rem 0}</style><style>.guide-eval-collection{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+<style>.impact-status{display:flex;flex-wrap:wrap;gap:.55rem;margin-block:1rem}.impact-status span{padding:.45rem .75rem;border:1px solid #a8c6be;border-radius:.55rem}.impact-simple details,.impact-extra,.impact-item details{margin-block:.7rem;padding:.55rem .75rem;border:1px solid #bfd0cd;border-radius:.55rem}.impact-simple summary,.impact-extra summary,.impact-item summary{cursor:pointer;line-height:1.5;padding:.25rem 0;font-weight:650}.impact-measures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}.impact-item .impact-remove{background:transparent;text-decoration:underline;border:0;font-size:.85rem;padding-inline:0}.impact-save{position:sticky;bottom:-1px;z-index:2;background:#fff;padding:.65rem 0;border-top:1px solid #d0dfdb;margin-top:1rem}.impact-save .primary,.impact-simple button{min-height:44px}.impact-save p:empty{display:none}@media(max-width:560px){.impact-measures{grid-template-columns:1fr}.impact-save .primary{width:100%}}</style><body><aside><div><strong>Guide Responsable formation</strong><small>Formation continue · Tunisie</small></div><style>.guide-eval-tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin:10px 0 14px;border-bottom:1px solid #d2e1db;padding-bottom:8px}.guide-eval-tabs button{min-height:44px;font-weight:700}.guide-eval-tabs button[aria-current=page]{background:#245e55;color:#fff;border-color:#245e55}.guide-eval-cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}.guide-eval-card{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}.guide-eval-card h2,.guide-eval-card p{margin:0}.guide-eval-card button{margin-top:auto;min-height:44px}.guide-eval-kicker{font-size:.88rem;font-weight:700;color:#3d6159}.guide-eval-state{display:inline-block;background:#eaf3ec;color:#173d37;padding:2px 8px;border-radius:1rem;font-size:.87rem}.guide-eval-details{margin:.8rem 0}.guide-eval-details>summary{cursor:pointer;font-weight:700}.guide-eval-actions li{margin:.35rem 0}</style><style>.guide-eval-collection{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .guide-eval-collection h2,.guide-eval-collection p{margin:0}
 .guide-eval-collection button{min-height:44px}
 .guide-eval-card button{width:100%;white-space:normal}
@@ -4145,7 +4145,7 @@ var qrcode = function() {
 'use strict';
 const RELEASE='https://dominos-dbs.com/guide-responsable-formation/';
 
-const APP_VERSION='0.18.8';
+const APP_VERSION='0.18.9';
 const versionPattern=/^\d{1,6}\.\d{1,6}\.\d{1,6}$/;
 function compareVersions(a,b){
  const first=a.split('.').map(Number),second=b.split('.').map(Number);
@@ -5869,7 +5869,7 @@ function withDemoEvaluationJourney(workspace){
     result(roster[2].title,transferDate,'non','Observation fictive : rappel nécessaire au point de contrôle.','Planifier un accompagnement et une nouvelle observation.')]),
   criterion('transfer','score',impactDate,'80','Mesurer la part des séquences au poste conformes.',
    'Impact opérationnel : au moins 80 % de séquences conformes',
-   'Séquences conformes ÷ séquences observées × 100. Contrôle sur 10 séquences à J+75.',
+   'Séquences conformes ÷ séquences observées × 100. Contrôle sur 10 séquences à J+75. Voir séparément le bilan Impact et ROI pour le calcul financier.',
    'C’est un indicateur opérationnel à suivre, sans attribuer toute l’évolution à la seule formation.',
    'Point de départ fictif : 50 % (5/10).',
    [result('Atelier · groupe',impactDate,'80','Bilan fictif : 8 séquences conformes sur 10, contre 5 sur 10 au départ.')])
@@ -9064,7 +9064,7 @@ function openSatisfaction(opener,resume=null,initialMode='participant'){
  dialog.showModal();show(resume?.kind==='formateur'?'formateur':initialMode,'fr');
 }
 function evaluationPlanView(){
- const intro='<div class="card"><h2>Plan d’évaluation</h2><p>Préparez les critères avant la formation, puis saisissez les preuves d’acquisition et d’application au poste.</p>';
+ const intro='<div class="card"><h2>Plan d’évaluation</h2><p>Avant la session, fixez l’objectif observable, le critère, la méthode ou la preuve, la cible, le responsable et l’échéance.</p><details><summary>Qui évalue quoi, et quand ?</summary><ul><li><strong>Avant :</strong> le responsable formation et le service valident le besoin ; le formateur vérifie les prérequis.</li><li><strong>Pendant :</strong> le responsable formation régule les conditions de réalisation ; le formateur ajuste l’apprentissage à partir des exercices et du retour des participants.</li><li><strong>En fin de session :</strong> le responsable formation recueille la satisfaction (N1) ; le formateur vérifie les acquis (N2) sur une mise en situation ou une autre preuve.</li><li><strong>Au poste (N3) :</strong> le manager observe le transfert ; distinguez absence d’occasion et difficulté à appliquer.</li><li><strong>Après (N4) :</strong> le service mesure les résultats avec des données comparables ; l’impact n’est pas une note de satisfaction ni un score de transfert.</li></ul><p>Les seuils des exemples ne sont pas universels : fixez-les selon l’objectif et les risques.</p></details>';
  if(!data.sessions.length)return intro+'<p>Créez une session dans Planification pour démarrer.</p><button data-page="sessions">Ouvrir la planification</button></div>';
  const session=data.sessions.find(row=>row.id===guideEvaluationSessionId);
  if(!session)return intro+'<p>Choisissez une session en haut pour créer ou consulter ses critères.</p></div>';
@@ -9324,8 +9324,98 @@ function dismissLandscapeTip(){
  updateLandscapeTip();
 }
 
+
+const impactText={
+ fr:['Impact et ROI','Session','Indicateur','Dimension','Unité','Avant','Cible','Après','Évolution','Conclusion','Preuve et justification','Individu','Équipe','Organisation','À mesurer','Cible atteinte','Cible non atteinte','Coûts complets','Gains bruts observés','Part attribuable (%)','Gains attribuables','Bénéfice net','ROI (%)','Hypothèses / autres facteurs','Non calculable','Les constats déclarés ne prouvent pas à eux seuls l’effet de la formation. Comparez des périodes et des populations comparables.','Action recommandée','Compléter les mesures manquantes.','Examiner les écarts et fixer une action avec un responsable et une échéance.','Vérifier que le résultat se maintient.','Périodes comparées','Responsable et échéance','Ne pas cumuler des gains qui se recouvrent. Un résultat non monétisable reste un résultat.','Objectif de résultat','Sens favorable','Hausse','Baisse'],
+ en:['Impact and ROI','Session','Indicator','Dimension','Unit','Baseline','Target','Actual','Change','Conclusion','Evidence and rationale','Individual','Team','Organisation','Not yet measured','Target met','Target missed','Total costs','Observed gross gains','Attributable share (%)','Attributable gains','Net benefit','ROI (%)','Assumptions / other factors','Not calculable','Self-reported observations alone do not establish the training effect. Compare equivalent periods and populations.','Recommended action','Complete the missing measurements.','Investigate gaps and assign an action, owner and due date.','Check that the results are sustained.','Comparison periods','Owner and due date','Do not double-count overlapping gains. Non-monetary outcomes still count.','Outcome objective','Desired direction','Increase','Decrease'],
+ ar:['الأثر والعائد على الاستثمار','الدورة','المؤشر','البعد','الوحدة','قبل','الهدف','بعد','التغيّر','النتيجة','الدليل والتبرير','الفرد','الفريق','المؤسسة','لم يُقَس بعد','تحقّق الهدف','لم يتحقّق الهدف','التكلفة الكاملة','المكاسب الإجمالية المرصودة','النسبة المنسوبة للتدريب (%)','المكاسب المنسوبة للتدريب','صافي المنفعة','العائد على الاستثمار (%)','الافتراضات والعوامل الأخرى','لا يمكن حسابه','لا تكفي الإفادات وحدها لإثبات أثر التدريب. قارن فترات ومجموعات متماثلة.','الإجراء المقترح','استكمل القياسات الناقصة.','حلّل الفجوات وحدد إجراءً ومسؤولاً وموعداً.','تحقّق من استدامة النتائج.','فترات المقارنة','المسؤول والموعد','لا تحتسب المكاسب المتداخلة مرتين. النتائج غير المالية مهمة أيضاً.','هدف النتائج','الاتجاه المطلوب','ارتفاع','انخفاض']
+};
+const impactBlank=()=>({period:'',owner:'',currency:'TND',cost:'',gains:'',share:'',basis:'',rows:[]});
+function impactFields(){return {objective:250,title:120,unit:32,before:20,target:20,after:20,evidence:650}}
+function impactNum(v){return typeof v==='string'&&/^-?\d{1,10}(?:\.\d{1,4})?$/.test(v)?Number(v):null;}
+function impactValidate(m){
+ if(!m||!Array.isArray(m.rows)||m.rows.length>30||!['TND','EUR','USD'].includes(m.currency))throw Error('Bilan d’impact invalide.');
+ const check=(o,fields)=>Object.keys(fields).every(k=>typeof o?.[k]==='string'&&o[k].length<=fields[k]);
+ if(!check(m,{period:250,owner:160,cost:20,gains:20,share:20,basis:900})||['cost','gains','share'].some(k=>m[k]!==''&&(impactNum(m[k])===null||(k!=='gains'&&impactNum(m[k])<0)))||(impactNum(m.share)??0)>100)throw Error('Vérifiez les montants et la part attribuable (0 à 100 %).');
+ for(const row of m.rows)if(!check(row,impactFields())||!row.title.trim()||!['individual','team','org'].includes(row.dimension)||!['up','down'].includes(row.direction)||['before','target','after'].some(k=>row[k]!==''&&impactNum(row[k])===null))throw Error('Vérifiez les indicateurs et leurs valeurs numériques.');
+}
+function impactResult(r){const a=impactNum(r.after),b=impactNum(r.before),t=impactNum(r.target);return {delta:a===null||b===null?null:a-b,status:a===null||t===null?14:(r.direction==='down'?a<=t:a>=t)?15:16};}
+function impactMath(m){const c=impactNum(m.cost),g=impactNum(m.gains),s=impactNum(m.share);const attrib=g===null||s===null||!m.basis.trim()?null:g*s/100;const net=attrib===null||c===null?null:attrib-c;return {attrib,net,roi:net===null||c<=0?null:net/c*100};}
+function impactData(s){
+ if(s.impactAssessment)return s.impactAssessment;
+ if(savedWorkspace&&/^Démo · Formation des formateurs internes/.test(s.title||''))return {period:'10 observations avant et 10 à J+75 (démonstration)',owner:'Responsable formation / production · bilan J+75',currency:'TND',cost:'1140',gains:'2400',share:'60',basis:'Données fictives. Hypothèse : une part du gain de temps est attribuable à la formation après prise en compte de la nouvelle fiche de poste.',rows:[
+ {objective:'Renforcer l’autonomie des nouveaux formateurs',title:'Démonstrations menées sans aide',dimension:'individual',direction:'up',unit:'%',before:'40',target:'75',after:'80',evidence:'Grilles fictives : 4/10 avant, 8/10 après.'},
+ {objective:'Partager les pratiques au sein de l’équipe',title:'Séquences avec temps de pratique',dimension:'team',direction:'up',unit:'%',before:'50',target:'80',after:'70',evidence:'Observations fictives : prévoir un accompagnement des formateurs.'},
+ {objective:'Réduire le temps de qualification au poste',title:'Temps médian de qualification',dimension:'org',direction:'down',unit:'h',before:'8',target:'6',after:'',evidence:'Situation de départ fictive ; résultat à mesurer.'}]};
+ return impactBlank();
+}
+function impactPacket(s,lang){
+ const t=impactText[lang],m=impactData(s),f=impactMath(m);
+ const fmt=(x,suffix='')=>x===null?t[24]:new Intl.NumberFormat(lang,{maximumFractionDigits:3}).format(x)+suffix;
+ const money=' '+m.currency;
+ const summary=[[t[1],s.title],[t[30],m.period],[t[31],m.owner],[t[17],fmt(impactNum(m.cost),money)],[t[18],fmt(impactNum(m.gains),money)],[t[19],fmt(impactNum(m.share),' %')],[t[20],fmt(f.attrib,money)],[t[21],fmt(f.net,money)],[t[22],fmt(f.roi,' %')],[t[23],m.basis],[t[26],!m.rows.length||m.rows.some(r=>impactResult(r).status===14)?t[27]+(m.rows.some(r=>impactResult(r).status===16)?' '+t[28]:''):m.rows.some(r=>impactResult(r).status===16)?t[28]:t[29]]];
+ const headings=[t[33],t[2],t[3],t[4],t[34],...t.slice(5,11)];
+ const rows=m.rows.map(r=>{const v=impactResult(r);return [r.objective,r.title,t[{individual:11,team:12,org:13}[r.dimension]],r.unit,t[r.direction==='up'?35:36],impactNum(r.before),impactNum(r.target),impactNum(r.after),v.delta===null?null:Number(v.delta.toFixed(4)),t[v.status],r.evidence]});
+ return {t,summary,headings,rows};
+}
+function impactTables(p){
+ const td=v=>'<td>'+esc(v??'—')+'</td>';
+ return '<table><tbody>'+p.summary.map(([k,v])=>'<tr><th scope="row">'+esc(k)+'</th>'+td(v||'—')+'</tr>').join('')+'</tbody></table><div style="overflow:auto"><table><thead><tr>'+p.headings.map(k=>'<th scope="col">'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+p.rows.map(row=>'<tr>'+row.map(td).join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function impactView(s){
+ if(!s)return '<section class="card"><h2>Bilan d’impact</h2><p><strong>Commencez par choisir une session validée</strong> dans la liste « Session à évaluer », juste au-dessus.</p><p>Vous pourrez noter ce qui a changé au travail. Le calcul financier est facultatif.</p></section>';
+ const p=impactPacket(s,'fr');
+ const m=impactData(s), has=m.rows.length>0, counts=[15,16,14].map(k=>m.rows.filter(r=>impactResult(r).status===k).length);
+ return '<section class="card impact-simple"><h2>Bilan d’impact</h2><p><strong>1.</strong> Choisir une session · <strong>2.</strong> Noter ce qui a changé · <strong>3.</strong> Partager le bilan</p><p>Commencez par un seul indicateur utile, par exemple le temps pour réaliser une tâche. Vous pouvez enregistrer avant d’avoir le résultat final.</p>'+
+ '<div class="actions"><button class="primary" data-action="impact-edit">'+(has?'Modifier le bilan':'Commencer le bilan')+'</button></div>'+
+ (has?'<div class="impact-status" aria-label="État des indicateurs"><span><strong>'+counts[0]+'</strong> cibles atteintes</span><span><strong>'+counts[1]+'</strong> cibles non atteintes</span><span><strong>'+counts[2]+'</strong> à mesurer</span></div><p><strong>Prochaine étape :</strong> '+esc(p.summary.at(-1)[1])+'</p><details><summary>Voir le détail des mesures et du calcul</summary><p>'+p.t[25]+'</p>'+impactTables(p)+'</details>':'<p>Aucun indicateur renseigné pour cette session.</p>')+
+ (has?'<details><summary>Partager ou exporter le bilan</summary><div class="actions"><label>Langue <select id="impact-lang"><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option></select></label>'+['xlsx','html','pdf'].map(f=>'<button data-action="impact-'+f+'">'+(f==='xlsx'?'Excel':f.toUpperCase())+'</button>').join('')+'</div></details>':'')+'</section>';
+}
+function impactEdit(s){
+ if(!s)return;
+ const m=impactData(s), t=impactText.fr;
+ const input=(k,label,value,max,area=false)=>evaluationInput(k,esc(label),value,{max,type:area?'area':'text'});
+ const row=(r,i)=>'<fieldset class="card impact-item" data-impact-row><legend>Indicateur '+(i+1)+'</legend>'+
+ input('title','Qu’est-ce qui a changé ? (ex. temps de traitement)',r.title,120)+
+ '<div class="impact-measures">'+input('before','Avant',r.before,20)+input('target','Résultat attendu',r.target,20)+input('after','Résultat observé',r.after,20)+'</div>'+
+ '<details><summary>Préciser la mesure ou ajouter une preuve</summary><div class="grid">'+input('objective','Objectif lié à cet indicateur',r.objective,250)+evaluationSelect('dimension','À quel niveau ?',r.dimension,[['individual',t[11]],['team',t[12]],['org',t[13]]])+input('unit','Unité (ex. min, %, pièces)',r.unit,32)+evaluationSelect('direction','Quel changement est souhaité ?',r.direction,[['up','Une hausse'],['down','Une baisse']])+'</div>'+input('evidence','Source, observation ou explication',r.evidence,650,true)+'</details>'+
+ '<button type="button" class="impact-remove" data-impact-remove>Retirer cet indicateur</button></fieldset>';
+ const blank={objective:'',title:'',dimension:'org',unit:'',direction:'up',before:'',target:'',after:'',evidence:''};
+ const d=workflowDialog('Bilan d’impact · '+s.title,'<form id="impact-form"><p>Nommez une mesure, puis renseignez les chiffres disponibles. Laissez vide ce qui reste à mesurer.</p><div id="impact-rows">'+(m.rows.length?m.rows:[blank]).map(row).join('')+'</div><button type="button" id="impact-add">Ajouter un indicateur</button>'+
+ '<details class="impact-extra"><summary>Périodes comparées et responsable (facultatif)</summary><div class="grid">'+input('period',t[30],m.period,250)+input('owner',t[31],m.owner,160)+'</div></details>'+
+ '<details class="impact-extra"><summary>Calcul financier / ROI (facultatif)</summary><div class="grid">'+evaluationSelect('currency','Devise',m.currency,[['TND','TND'],['EUR','EUR'],['USD','USD']])+input('cost',t[17],m.cost,20)+input('gains',t[18],m.gains,20)+input('share',t[19],m.share,20)+'</div>'+input('basis',t[23],m.basis,900,true)+'<p>Pour calculer le ROI, expliquez quelle part des gains vient de la formation. Évitez de compter deux fois les mêmes gains.</p></details>'+
+ '<div class="impact-save" role="group" aria-label="Enregistrement">'+evaluationError('')+'<button class="primary">Enregistrer le bilan</button></div></form>');
+ const box=d.querySelector('#impact-rows'),form=d.querySelector('#impact-form');
+ d.querySelector('#impact-add').onclick=()=>{if(box.children.length<30){box.insertAdjacentHTML('beforeend',row(blank,box.children.length));box.lastElementChild.querySelector('[name=title]').focus()}};
+ box.onclick=e=>{if(e.target.matches('[data-impact-remove]')){e.target.closest('fieldset').remove();renumber();d.querySelector('#impact-add').focus();}};
+ function renumber(){[...box.children].forEach((n,i)=>{n.querySelector('legend').textContent='Indicateur '+(i+1)});}
+ const val=(node,k)=>node.querySelector('[name="'+k+'"]').value.trim();
+ const num=(node,k)=>val(node,k).replace(',','.');
+ form.onsubmit=e=>{e.preventDefault();try{
+  const state={period:val(form,'period'),owner:val(form,'owner'),currency:val(form,'currency'),cost:num(form,'cost'),gains:num(form,'gains'),share:num(form,'share'),basis:val(form,'basis'),rows:[...box.children].map(n=>Object.fromEntries([...Object.keys(impactFields()),'dimension','direction'].map(k=>[k,['before','target','after'].includes(k)?num(n,k):val(n,k)]))).filter(r=>Object.keys(impactFields()).some(k=>r[k]!==''))};
+  const unnamed=state.rows.findIndex(r=>!r.title);if(unnamed>=0)throw Error('Donnez un nom à chaque indicateur renseigné.');
+  if(!state.rows.length&&!m.rows.length&&!state.period&&!state.owner&&!state.cost&&!state.gains&&!state.share&&!state.basis)throw Error('Ajoutez au moins le nom d’un indicateur pour commencer.');
+  impactValidate(state);saveSessionWorkflow(s.id,{impactAssessment:state});d.close();render();notice('Bilan d’impact enregistré.');
+ }catch(e){workflowError(e)}};
+}
+async function impactExport(s,format){
+ if(!s)return;
+ const lang=$('impact-lang')?.value||'fr',p=impactPacket(s,lang),name='Bilan-impact_'+archiveLot(s)+'_'+lang;
+ if(format==='xlsx'){
+  const wb=new ExcelJS.Workbook();for(const [title,heading,rows] of [[p.t[0],[p.t[2],p.t[9]],p.summary],[p.t[2],p.headings,p.rows]]){
+   const ws=wb.addWorksheet(title.slice(0,31),{views:[{rightToLeft:lang==='ar',state:'frozen',ySplit:1}]});
+   ws.columns=heading.map(()=>({width:27}));ws.addRow(heading).font={bold:true};
+   for(const row of rows)ws.addRow(row).alignment={vertical:'top',wrapText:true};
+  }
+  download(await wb.xlsx.writeBuffer(),name+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');return;
+ }
+ const h='<!doctype html><html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+p.t[0]+'</title><style>@page{size:A4 landscape;margin:12mm}body{font:14px system-ui;color:#193d38;padding:16px}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #b8d3cd;padding:.45rem;text-align:start;overflow-wrap:anywhere}th{background:#e6f6f2}tr{break-inside:avoid}</style><h1>'+p.t[0]+'</h1><p>'+p.t[25]+'</p>'+impactTables(p)+'<p>'+p.t[32]+'</p></html>';
+ if(format==='html'){download(new TextEncoder().encode(h),name+'.html','text/html;charset=utf-8');return;}
+ const frame=document.createElement('iframe');frame.className='planning-print-frame';frame.title=p.t[0];frame.onload=()=>{const win=frame.contentWindow;win.addEventListener('afterprint',()=>frame.remove(),{once:true});win.focus();win.print()};frame.srcdoc=h;document.body.append(frame);
+}
+
 let guideEvalTab='forms';
-const guideEvalTabs=[['forms','Fiches'],['results','Résultats'],['plan','Plan']];
+const guideEvalTabs=[['forms','Fiches'],['results','Résultats'],['plan','Plan'],['impact','Impact et ROI']];
 function guideEvalTabBar(){
  return '<nav class="guide-eval-tabs" aria-label="Rubriques des évaluations">'+guideEvalTabs.map(([key,label])=>
   '<button type="button" data-guide-eval-tab="'+key+'" aria-current="'+(guideEvalTab===key?'page':'false')+'">'+label+'</button>').join('')+'</nav>';
@@ -9345,7 +9435,7 @@ function guideEvalForms(){
 function guideEvalPage(){
  const s=guideEvaluationSelected();
  return guideEvaluationPicker()+guideEvalTabBar()+
- (guideEvalTab==='forms'?guideEvalForms():guideEvalTab==='plan'?evaluationPlanView():
+ (guideEvalTab==='forms'?guideEvalForms():guideEvalTab==='plan'?evaluationPlanView():guideEvalTab==='impact'?impactView(s):
  (guideEvaluationSessionId&&!s&&archiveView==='session'?'<section class="card"><h2>Résultats et actions</h2><p>Cette session n’est pas validée. Aucune fiche ne peut lui être rattachée pour le moment.</p><button data-action="archive-all">Voir le tableau de suivi global</button></section>':archivePanel()+(s&&archiveView==='session'?mrpPanel(s):'')));
 }
 
@@ -9489,6 +9579,7 @@ function validate(next){
  validateHr(next);
  validateSurveys(next);
  validateEvaluationPlans(next);
+ for(const row of next.sessions)if(row.impactAssessment!==undefined)impactValidate(row.impactAssessment);
  validateGuideEvaluationArchive(next);
  validateMrp(next);
  validateProfileWorkspace(next);
@@ -9734,6 +9825,8 @@ document.addEventListener('click',event=>{
   if(entry){guideEvaluationSessionId=chosen.id;if(entry.kind==='observation')openSessionObservation(b,entry);else if(entry.kind==='formateur')openSatisfaction(b,entry);}
  }
  if(b.dataset.guideEvalTab&&guideEvalTabs.some(([id])=>id===b.dataset.guideEvalTab)){guideEvalTab=b.dataset.guideEvalTab;render();document.querySelector('.guide-eval-tabs [aria-current=page]')?.focus();}
+ if(b.dataset.action==='impact-edit')impactEdit(guideEvaluationSelected());
+ if(['impact-xlsx','impact-html','impact-pdf'].includes(b.dataset.action))impactExport(guideEvaluationSelected(),b.dataset.action.slice(7)).catch(e=>notice(e.message));
  if(b.dataset.action==='mrp-edit'||b.dataset.action==='mrp-example')mrpOpen(b.dataset.action==='mrp-edit');
  if(b.dataset.action==='archive-current'){archiveView='session';render();}
  if(b.dataset.action==='archive-all'){archiveView='all';render();}

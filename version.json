@@ -1,6 +1,14 @@
 {
-  "version": "0.18.8",
+  "version": "0.18.9",
   "releases": [
+    {
+      "version": "0.18.9",
+      "notes": [
+        "Bilan d’impact par session : démarrez avec un indicateur, puis ajoutez les preuves et le ROI si nécessaire.",
+        "Comparez les résultats aux cibles et exportez le bilan en Excel, HTML ou PDF, en français, anglais ou arabe.",
+        "Le Guide est également accessible dans le navigateur depuis le site DBS."
+      ]
+    },
     {
       "version": "0.18.8",
       "notes": [
@@ -220,8 +228,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.8",
-    "size": 3077326,
-    "sha256": "8c4003a670774b2f6f7f8fbb51867e9e1804b37a2527715683827ab48aad3164"
+    "version": "0.18.9",
+    "size": 3095043,
+    "sha256": "c746d73e38d6f29af229d912ebac8df16e8aa198ec01a4f3da759e8d65d7d896"
   }
 }
