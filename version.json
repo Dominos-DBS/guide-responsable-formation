@@ -1,6 +1,12 @@
 {
-  "version": "0.18.9",
+  "version": "0.18.10",
   "releases": [
+    {
+      "version": "0.18.10",
+      "notes": [
+        "Édition DBS officielle : code de distribution compact, sans modification des fonctions ni des données."
+      ]
+    },
     {
       "version": "0.18.9",
       "notes": [
@@ -228,8 +234,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.9",
-    "size": 3095043,
-    "sha256": "c746d73e38d6f29af229d912ebac8df16e8aa198ec01a4f3da759e8d65d7d896"
+    "version": "0.18.10",
+    "size": 3010795,
+    "sha256": "990adc1260c8240dddc433b4bc745a1c62bf90b4fffc09d334ad88e871878982"
   }
 }
