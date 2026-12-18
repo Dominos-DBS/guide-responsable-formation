@@ -1,6 +1,12 @@
 {
-  "version": "0.18.23",
+  "version": "0.18.24",
   "releases": [
+    {
+      "version": "0.18.24",
+      "notes": [
+        "Bascule Fiches / formulaires et Résultats / analyses et décisions. En mode démo, Évaluations ouvre directement une session dont le bilan est renseigné."
+      ]
+    },
     {
       "version": "0.18.23",
       "notes": [
@@ -313,8 +319,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.23",
-    "size": 6825046,
-    "sha256": "b85c807063452dfa45dfe69a05f6713853e3f0f62426652b06d3334f80b39cff"
+    "version": "0.18.24",
+    "size": 6825434,
+    "sha256": "5311389b51fdd4ad4cd72bff8b246144661e2a6b4f231d60d8e1511669e2fbca"
   }
 }
