@@ -1,6 +1,12 @@
 {
-  "version": "0.18.20",
+  "version": "0.18.21",
   "releases": [
+    {
+      "version": "0.18.21",
+      "notes": [
+        "Sessions réalisées uniquement dans Évaluations. Échéances par type, couleur et notifications dans le Guide. La checklist en séance reste accessible depuis Suivi et réalisation."
+      ]
+    },
     {
       "version": "0.18.20",
       "notes": [
@@ -295,8 +301,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.20",
-    "size": 3156910,
-    "sha256": "4814a43415e531ff4f64024ebc694bd9029e73d2a562e762f222f71ca9944855"
+    "version": "0.18.21",
+    "size": 3163333,
+    "sha256": "6256356be9adc59a69a553971e1cf0443f86fb05cee3e3f63b454ccb8327c58f"
   }
 }
