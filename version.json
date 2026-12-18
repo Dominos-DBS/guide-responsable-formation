@@ -1,6 +1,12 @@
 {
-  "version": "0.18.12",
+  "version": "0.18.13",
   "releases": [
+    {
+      "version": "0.18.13",
+      "notes": [
+        "Évaluations : un seul formulaire de satisfaction (participant ou formateur). Chaque fiche propose un lien, un QR et un import PDF ou scan avec validation manuelle."
+      ]
+    },
     {
       "version": "0.18.12",
       "notes": [
@@ -246,8 +252,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.12",
-    "size": 3011382,
-    "sha256": "fe74aae66bee155b3074d746f6ae5b334eb40965da9c5e983c7709d391537dec"
+    "version": "0.18.13",
+    "size": 3022121,
+    "sha256": "998b8fc985ed3a8973c4fe7253e6a9b81a1c805ec68382f387b437f855f77a66"
   }
 }

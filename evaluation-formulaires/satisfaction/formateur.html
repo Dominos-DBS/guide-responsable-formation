@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Évaluation de satisfaction</title>
+<style>
+[hidden]{display:none!important}
+.language{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.language button{padding:4px 10px;border-color:#a5d4cd;color:#fff;background:transparent;font-size:.86rem}.language button[aria-pressed=true]{background:#fff;color:#103c40}.docmeta{display:flex;flex-wrap:wrap;gap:4px 15px;margin:8px 0 0;padding:8px 0 0;border-top:1px solid #a5d4cd;font-size:.83rem}.docmeta span{white-space:nowrap}.rating-symbol{display:block;font-size:1.25rem;margin-bottom:2px}.ratings label.low{--tone:#7c263c;--wash:#fcecf0}.ratings label.mid{--tone:#704605;--wash:#fff3d4}.ratings label.high{--tone:#105b49;--wash:#e3f6eb}.ratings label{color:var(--tone)!important;background:var(--wash)!important;min-height:58px}.ratings label:has(input:checked){box-shadow:inset 0 0 0 2px var(--tone);border-color:var(--tone)!important}.ratings label:has(input:focus-visible){outline:2px solid #187f7b;outline-offset:2px}
+@media print{.language{display:none}.docmeta{border-top-color:#999}.ratings label{min-height:0;background:#fff!important;color:#111!important;box-shadow:none}.rating-symbol{display:none}}
+
+:root{color-scheme:light;--ink:#152d35;--muted:#4c6570;--line:#cadbdc;--teal:#075d58;--pale:#e5f4ef;--bg:#eff5f3}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--bg)}main{max-width:850px;margin:auto;padding:clamp(12px,4vw,38px)}[lang=ar]{display:block;font-size:.9em}.muted,[lang=ar]{color:var(--muted)}h1,h2,p{margin:0}h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:.35rem 0}h2{font-size:1.25rem}.hero{background:#103c40;color:#fff;border-radius:18px;padding:clamp(16px,4vw,28px)}.hero [lang=ar],.hero .muted{color:#d3e8e5}.eyebrow{font-size:.76rem;text-transform:uppercase;letter-spacing:.09em;font-weight:750}.hero p{margin-top:.6rem}.card{margin-top:14px;background:white;padding:clamp(13px,3vw,22px);border:1px solid var(--line);border-radius:15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.full{grid-column:1/-1}label{display:block;font-weight:650}input:not([type=radio]),textarea{display:block;width:100%;margin-top:5px;border:1px solid #819b9e;border-radius:8px;padding:9px 10px;font:inherit;color:inherit;background:#fff}textarea{resize:vertical}input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #187f7b;outline-offset:3px}progress{width:100%;height:.75rem;accent-color:var(--teal)}.headrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:5px}.counter{font-size:.87rem;color:var(--teal);font-weight:750}.tip{font-size:.91rem;margin:5px 0 9px}.questions{display:grid;gap:10px;margin-top:10px}fieldset{margin:0;min-width:0;border:1px solid var(--line);border-radius:10px;padding:7px 10px 10px}fieldset.answered{border-color:#69a597;background:#f8fcfb}legend{max-width:100%;padding:0 4px;font-weight:670}.ratings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.ratings label{display:flex;justify-content:center;gap:5px;align-items:center;text-align:center;font-size:.88rem;line-height:1.25;border:1px solid var(--line);border-radius:8px;padding:7px 3px;min-height:45px;cursor:pointer;background:white}.ratings label:has(input:checked){border-color:var(--teal);background:var(--pale);color:var(--teal)}input[type=radio]{margin:0;accent-color:var(--teal);flex:none}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px}button{font:inherit;font-weight:700;border:1px solid var(--teal);color:var(--teal);background:#fff;border-radius:9px;padding:10px 15px;cursor:pointer}.primary{background:var(--teal);color:white}.foot{font-size:.84rem}.counter[dir=rtl]{unicode-bidi:isolate}.card:focus-within{border-color:#8aaead}#status{color:var(--teal);font-weight:650;margin-top:6px}.print-value{display:none}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.ratings label{flex-wrap:wrap;font-size:.83rem}.actions button{flex:1}.hero [lang=ar]{text-align:start}}
+@page{size:A4;margin:12mm}
+@media print{body{background:#fff;font-size:10pt;color:#111}main{max-width:none;padding:0}.hero,.card{border:1px solid #aaa;border-radius:0;background:#fff;color:#111;padding:9px;margin:0 0 7px}.hero [lang=ar],.hero .muted{color:#333}h1{font-size:20pt}h2{font-size:12pt}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin-top:5px}.actions,.screen-only,progress,.counter,input:not([type=radio]),textarea{display:none!important}.print-value{display:block;min-height:1.15em;border-bottom:1px solid #aaa;white-space:pre-wrap;overflow-wrap:anywhere}.questions{gap:5px;margin-top:4px}fieldset,fieldset.answered{break-inside:avoid;border-color:#aaa;background:#fff;padding:3px 6px 5px}.ratings label,.ratings label:has(input:checked){border-color:#aaa;background:#fff;min-height:0;padding:3px;color:#111}.ratings label:has(input:checked){font-weight:850;border:2px solid #111}.ratings input{appearance:none;width:10px;height:10px;border:1px solid #111;border-radius:50%;display:grid;place-content:center}.ratings input:checked::after{content:'✓';font-size:9px;line-height:1}label,[lang=ar]{color:#222}}
+
+button,.language button{min-height:48px;touch-action:manipulation}.language button{padding:6px 12px}
+select{display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #819b9e;border-radius:8px;font:inherit;background:white;color:var(--ink)}
+input:not([type=radio]),textarea,select{font-size:16px;min-height:48px}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}.jump a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;background:var(--pale);border:1px solid #83aaa0;color:var(--teal);padding:5px;border-radius:8px;font-weight:650;text-decoration:none;font-size:.9rem}
+.compartment{padding:12px;border:1px solid #b2ceca;border-inline-start:5px solid var(--teal);background:#fff;border-radius:10px;scroll-margin-top:12px}.compartment h3{margin:0 0 12px;font-size:1.08rem}.compartment fieldset+fieldset{margin-top:11px}.compartment:nth-child(2){border-inline-start-color:#266087}.compartment:nth-child(3){border-inline-start-color:#775b88}.compartment:nth-child(4){border-inline-start-color:#87672c}
+.ratings{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.ratings label{position:relative;min-height:68px;padding:7px 6px;line-height:1.2}.ratings input{position:absolute;opacity:0;width:1px;height:1px}.ratings label:has(input:checked)::after{content:'✓';position:absolute;inset-inline-end:5px;top:2px;font-weight:900}.ratings label:hover{border-color:var(--tone)}
+.ratings label.very-low{--tone:#7c263c;--wash:#fcecf0}.ratings label.low{--tone:#864212;--wash:#fff0e2}.ratings label.good{--tone:#105c6b;--wash:#e4f5f8}.ratings label.high{--tone:#105b49;--wash:#e3f6eb}.clear-item{background:none;border:0;display:block;text-decoration:underline;color:#435e68;font-weight:500;font-size:.84rem;margin-inline-start:auto;padding:4px 8px;min-height:44px}
+@media(max-width:560px){.ratings{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ratings label{min-height:65px}.compartment{padding:9px}.actions button{flex:1 1 100%}}
+@media print{select,.clear-item{display:none!important}.ratings{grid-template-columns:repeat(4,minmax(0,1fr))}.ratings label{min-height:0;padding:4px}.compartment{border:0;border-top:1px solid #aaa;padding:6px 0;border-radius:0}.compartment h3{break-after:avoid;margin:0 0 6px}.compartment fieldset+fieldset{margin-top:4px}.ratings label:has(input:checked)::after{top:0}.ratings input{display:none!important}}
+
+.radar-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:center}.radar-plot{width:100%;max-width:480px;display:block;margin:auto;aspect-ratio:400/252;overflow:visible}.radar-grid{fill:none;stroke:#a9bdbe;stroke-width:1}.radar-data{fill:#07847e;fill-opacity:.2;stroke:#086660;stroke-width:2.5;stroke-linejoin:round}.radar-text{fill:#173a41;font:700 12px system-ui,sans-serif}.radar-ticks{fill:#425e65;font:10px system-ui,sans-serif}.radar-scores{list-style:none;padding:0;margin:0;display:grid;gap:5px}.radar-scores li{padding:6px 8px;border:1px solid var(--line);border-radius:8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 8px}.radar-scores b{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--teal)}#radar-summary{margin:5px 0 9px}.radar-point{fill:#086660;stroke:#fff;stroke-width:1.2}.radar-svg-label{unicode-bidi:isolate}body:has(#summary-info:not([data-ready="0"])) #radar{border-color:#69a597}
+@media(max-width:580px){.radar-layout{grid-template-columns:minmax(0,1fr);gap:4px}.radar-scores{grid-template-columns:repeat(2,minmax(0,1fr))}.radar-scores li{font-size:.88rem}}
+@media print{#radar{break-inside:avoid}#summary-info[data-ready="0"]{display:none}.radar-layout{grid-template-columns:1fr 1fr}.radar-plot{max-width:270px}.radar-grid{stroke:#66777b}.radar-data{fill:none;stroke:#173a41}}
+
+main{max-width:1090px}.sheet{min-width:0}
+#evaluation{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}
+.journey{--progress:0;margin-top:14px;position:sticky;top:12px;z-index:4;border:1px solid var(--line);border-radius:13px;background:#fff;padding:12px}
+.journey-head{display:flex;align-items:baseline;justify-content:space-between;gap:7px}.journey-head bdi{font-size:1.28rem;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+.journey-caption{display:flex;justify-content:space-between;gap:6px;font-size:.79rem;color:var(--muted);margin-bottom:6px}.journey-caption #journey-active{display:none}
+.journey ol{list-style:none;padding:0;margin:0;position:relative;display:grid;gap:2px}
+.journey ol::before,.journey ol::after{content:'';position:absolute;inset-inline-start:16px;top:23px;width:3px;border-radius:4px}
+.journey ol::before{bottom:23px;background:#d4e2df}.journey ol::after{bottom:23px;transform:scaleY(var(--progress));transform-origin:top;background:var(--teal)}
+.journey a{display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:0 7px;position:relative;z-index:1;min-height:48px;border:1px solid transparent;border-radius:8px;padding:3px;color:var(--ink);text-decoration:none;touch-action:manipulation}
+.journey a:focus-visible{outline:2px solid var(--teal)}.journey a[aria-current=step]{background:#eaf5f2;border-color:#71a79c}.journey a[data-state=partial] .bubble{background:#fff2cf;border-color:#9b711f}.journey a[data-state=done] .bubble{background:var(--teal);border-color:var(--teal);color:#fff}.journey a[data-state=done] .chapter-num{display:none}.journey a[data-state=done] .bubble::after{content:'✓'}
+.bubble{border:1px solid #9cb7b7;border-radius:50%;width:28px;height:28px;background:#fff;display:grid;place-items:center;grid-row:1/3;font-weight:780}
+.chapter-name{font-size:.91rem;font-weight:720;line-height:1.15}.chapter-status{font-size:.73rem;color:var(--muted);line-height:1.1}
+#journey-note{font-size:.8rem;margin-top:8px;color:var(--teal)}
+[aria-labelledby="session"],.compartment,#summary-info{scroll-margin-top:20px}
+@media(max-width:780px){#evaluation{display:block}.journey{top:0;padding:6px 8px;margin-top:8px;border-radius:10px}.journey-head bdi{font-size:1.04rem}.journey progress{display:block;height:.55rem;margin:2px 0 3px}.journey-caption{margin-bottom:2px}.journey-caption #journey-active{display:block;font-weight:700;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.journey ol{grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}.journey ol::before,.journey ol::after,#journey-note{display:none}.journey a{display:flex;align-items:center;justify-content:center;padding:1px;min-height:46px}.journey .chapter-name,.journey .chapter-status{display:none}.journey .bubble{width:29px;height:29px}[aria-labelledby="session"],.compartment,#summary-info{scroll-margin-top:112px}}
+@media print{#evaluation{display:block}.journey{display:none!important}}
+
+.hero{background:linear-gradient(120deg,#133a43,#126661);position:relative;border:1px solid #13565b}
+.eyebrow{display:flex;align-items:center;gap:.45em}.welcome-flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.welcome-flow span{display:inline-flex;align-items:center;min-height:30px;padding:4px 9px;border:1px solid #a4d5ce;border-radius:30px;color:#fff;background:#ffffff0d;font-size:.85rem}
+.start{display:inline-flex;align-items:center;min-height:46px;border-radius:9px;margin:12px 0 2px;padding:7px 15px;background:#e3f7e9;color:#12463d;text-decoration:none;font-weight:750}.start:hover,.start:focus-visible{background:#fff;outline:2px solid #d0efda;outline-offset:3px}
+.compartment h3{background:#ecf6f3;border-radius:7px;padding:7px 9px;color:#15494a}.compartment:nth-child(2) h3{background:#eaf4fb;color:#1f4c67}.compartment:nth-child(3) h3{background:#f3edf8;color:#583964}.compartment:nth-child(4) h3{background:#faf1df;color:#604520}
+fieldset.answered{box-shadow:inset 3px 0 0 #538e7f}[dir=rtl] fieldset.answered{box-shadow:inset -3px 0 0 #538e7f}
+@media print{.hero{background:#fff;border-color:#aaa}.start,.welcome-flow{display:none}.compartment h3{background:#fff!important;color:#111!important;padding:0}.compartment h3[tabindex]{outline:none}fieldset.answered{box-shadow:none!important}}
+
+body{background:linear-gradient(150deg,var(--scene,#eff5f3),#f7faf9 66%);background-attachment:fixed}
+body[data-active-tone=fresh]{--scene:#dbf4e7}body[data-active-tone=steady]{--scene:#dceef8}body[data-active-tone=dusty]{--scene:#f5ead5}body[data-active-tone=fragile]{--scene:#f2e4e1}
+[data-tone=fresh]{--thread:#126a4f;--chapter-wash:#e6f7ee;--plot-fill:#8cdbb8;--grid-line:#89b8a7}
+[data-tone=steady]{--thread:#255d7a;--chapter-wash:#e8f3f9;--plot-fill:#b0d6e8;--grid-line:#9ab6c7}
+[data-tone=dusty]{--thread:#84632e;--chapter-wash:#fbf2df;--plot-fill:#efd7ad;--grid-line:#bead90}
+[data-tone=fragile]{--thread:#7c4540;--chapter-wash:#f8ebe8;--plot-fill:#e6bebb;--grid-line:#baa09a}
+.compartment[data-tone]:not([data-tone=neutral]){border-inline-start-color:var(--thread);background:var(--chapter-wash)}
+.compartment[data-tone]:not([data-tone=neutral]) h3{background:#ffffff9a;color:var(--thread)}
+.journey a[data-state=done][data-tone]:not([data-tone=neutral]) .bubble{background:var(--thread);border-color:var(--thread)}
+#summary-info{background:var(--chapter-wash,#fff)}.radar-plot{aspect-ratio:414/267}
+.radar-grid{stroke:var(--grid-line,#a9bdbe)}.radar-data{stroke:var(--thread,#086660);fill:var(--plot-fill,#a5dccc);fill-opacity:.65;stroke-width:3}
+.radar-rib{fill:none;stroke:var(--thread,#086660);stroke-width:1;opacity:.65}.radar-point{fill:var(--thread,#086660)}
+.radar-dust{display:none;fill:var(--thread);opacity:.28}
+[data-tone=dusty] .radar-grid,[data-tone=dusty] .radar-data{stroke-dasharray:6 4}
+[data-tone=fragile] .radar-grid,[data-tone=fragile] .radar-data{stroke-dasharray:2.4 6}
+[data-tone=fragile] .radar-data{fill:url(#radar-weave);color:var(--thread);fill-opacity:.45;stroke-width:2}
+[data-tone=dusty] .radar-dust,[data-tone=fragile] .radar-dust{display:block}
+.rate-key{font-weight:730;color:var(--thread,#25474d);font-size:.85rem}.rate-key:empty{display:none}
+.not-applicable{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--muted);padding:0 8px;font-size:.87rem;border-radius:8px}
+.not-applicable:has(:checked){background:#e7edf0;outline:1px solid #899da5;color:#193a4c}
+.not-applicable input{margin:0}.compartment .clear-item{display:inline-flex;vertical-align:middle;margin-inline-start:4px}
+@media(max-width:360px){.journey a{padding:0;min-height:44px}.journey .bubble{width:24px;height:24px;font-size:.76rem}.journey ol{gap:0}}
+@media print{body{background:#fff}#summary-info,.compartment[data-tone]{background:#fff!important}.radar-dust{display:none!important}.not-applicable,.compartment .clear-item{min-height:0}.compartment .clear-item{display:none!important}}
+
+.web-key{display:flex;gap:5px;flex-wrap:wrap;padding:4px 0 8px;font-size:.8rem;color:#173a41}
+.web-key>span{display:inline-flex;align-items:center;gap:4px;border:1px solid #8da8a7;padding:3px 7px;border-radius:20px;background:#fff}
+.web-key>span.web-key-active{background:var(--chapter-wash);border:2px solid var(--thread);color:var(--thread);font-weight:800;padding:2px 6px}
+.web-key i{height:0;width:14px;border-top:3px solid var(--thread)}.web-key [data-tone=dusty] i{border-top-style:dashed}.web-key [data-tone=fragile] i{border-top-style:dotted}
+.radar-scores li{display:block;padding:0;border:0;background:none;min-width:0}
+.radar-scores button{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:3px 5px;width:100%;min-height:45px;padding:6px 8px;text-align:start;background:#fff;border-color:#8da8a7}
+.radar-scores button[aria-pressed=true]{background:var(--chapter-wash,#e7f4ef);border:2px solid var(--thread,#075d58);padding:5px 7px}
+.radar-scores b,.web-detail b{color:var(--thread,#075d58)}#web-tip,.web-detail{font-size:.88rem}
+#web-tip{margin-bottom:6px}.web-detail{border:1px solid var(--thread,#8da8a7);background:var(--chapter-wash,#fff);border-radius:8px;margin-top:7px;padding:8px}
+.web-hitboxes circle{fill:transparent;cursor:pointer}.web-hitboxes circle:hover{fill:#00817215}.web-hitboxes circle:active{fill:#00817225}
+#web-focus-line,#web-halo{stroke:#142e40;stroke-width:1.8;pointer-events:none}#web-halo{fill:none}
+#web-depth{fill:#0d394c;fill-opacity:.21;stroke:#0d394c;stroke-width:1.5;stroke-opacity:.09;transform:translate(2px,8px)}
+[data-tone=fresh] .radar-data{fill:url(#web-fresh);fill-opacity:.91;stroke:#06553d;stroke-width:4;stroke-dasharray:none}
+[data-tone=fresh] .radar-rib{stroke:white;stroke-width:1.55;opacity:.9}
+[data-tone=fresh] .radar-grid{stroke:#519583;stroke-width:1.25}
+[data-tone=steady] .radar-data{fill:url(#web-steady);fill-opacity:.76;stroke:#165676;stroke-width:3.4}
+[data-tone=dusty] .radar-data{fill:url(#web-dusty);fill-opacity:.56;stroke:#80531c;stroke-width:3;stroke-dasharray:11 6}
+[data-tone=dusty] .radar-dust{opacity:.48}
+[data-tone=fragile] .radar-grid{stroke-dasharray:3 11;opacity:.77}
+[data-tone=fragile] .radar-data{fill:url(#radar-weave);fill-opacity:.19;stroke:#843d39;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:3 8}
+[data-tone=fragile] .radar-point{fill:#fff;stroke:#843d39;stroke-width:2}
+[data-tone=fragile] .radar-dust{opacity:.6}
+@media(prefers-reduced-motion:no-preference){.radar-data,.radar-grid,#web-depth,.radar-dust{transition:fill-opacity .18s ease,stroke .18s ease,opacity .18s ease}}
+@media print{#web-tip,.web-detail,#web-focus-line,#web-halo,.web-hitboxes,#web-depth{display:none!important}.radar-scores button{min-height:0;padding:4px;font-size:9pt}.radar-data{fill:none!important}.web-key{padding:0 0 3px}}
+@media(max-width:405px){.journey ol{grid-template-columns:repeat(4,minmax(0,1fr))}.journey a{min-height:44px}[aria-labelledby="session"],.compartment,#summary-info{scroll-margin-top:153px}}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;padding:4px;background:#072c31;border-radius:12px}.mode a{display:grid;place-items:center;text-align:center;min-height:44px;padding:5px 8px;color:white;text-decoration:none;border:1px solid transparent;border-radius:9px;font-weight:700}.mode a[aria-current=page]{background:#fff;color:#103c40}.mode a:focus-visible{outline:2px solid #f6d28a;outline-offset:2px}[hidden]{display:none!important}</style>
+<style>@media screen and (max-width:640px){
+ *{box-sizing:border-box}
+ body{overflow-wrap:break-word}
+ main{width:100%;padding:8px!important}
+ button,select,input:not([type=radio]):not([type=checkbox]),textarea{font-size:16px!important;max-width:100%}
+ button,select,.button{min-height:44px}
+ input,select,textarea{min-width:0}
+ section,article,fieldset{min-width:0}
+ button,a,input,textarea,select{touch-action:manipulation}
+ .actions{gap:8px}
+ .actions button{white-space:normal}
+}
+
+@media screen and (max-width:640px){
+ .hero,.card,.compartment{padding:10px!important;margin-bottom:9px}
+ .hero h1{font-size:1.27rem;line-height:1.2}
+ .hero .welcome-flow,.hero #hero-intro,#preview-note,.hero .tip,.hero .docmeta{display:none!important}
+ .language button,.mode a{min-height:44px;display:inline-flex;align-items:center}
+ .journey{padding:5px 8px;margin-top:4px;top:0;z-index:3}
+ .journey ol{display:flex;overflow-x:auto;gap:2px;scrollbar-width:thin}
+ .journey li{flex:0 0 auto}
+ .journey a{width:44px;min-height:44px}
+ .journey progress{margin:2px 0}
+ [aria-labelledby=session],.compartment,#summary-info{scroll-margin-top:119px}
+ .ratings{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ratings label{font-size:.93rem;min-height:55px;display:flex;align-items:center;justify-content:center;text-align:center}
+ .rating-symbol{font-size:1.1rem;margin:0}
+ .not-applicable,.clear-item{min-height:44px}
+ .questions legend{line-height:1.32}
+ #guide-save-satisfaction .actions button{width:100%}
+}
+</style></head>
+<body><main>
+<header class="hero"><nav class="mode screen-only" aria-label="Point de vue"><a id="mode-participant" href="./index.html">👥 Participant</a><a id="mode-formateur" href="./formateur.html" aria-current="page">🎓 Formateur</a></nav><nav class="language screen-only" aria-label="Langue / Language / اللغة"><button type="button" lang="fr" data-lang="fr" aria-pressed="true">FR · Français</button><button type="button" lang="ar" data-lang="ar" aria-pressed="false">العربية</button><button type="button" lang="en" data-lang="en" aria-pressed="false">EN · English</button></nav><div class="eyebrow"><span aria-hidden="true">✨</span> <span id="hero-eyebrow">Bilan du formateur</span></div><h1>Évaluation de satisfaction</h1><span lang="ar" dir="rtl">تقييم الرضا عن التدريب</span><p id="hero-intro" class="muted screen-only">Faites le bilan de la session : notez ce que vous avez observé et ce que vous changeriez la prochaine fois.</p><div class="welcome-flow screen-only" aria-hidden="true"><span id="flow-0">🗂️ 6 chapitres</span><span id="flow-1">🙂 6 questions</span><span id="flow-2">🕸️ Bilan en un coup d’œil</span></div><a class="start screen-only" id="start" href="#session-info">Commencer ↓</a><div class="docmeta"><span><b id="ref-label">Réf.</b> : FORM-EVAL-01</span><span><b id="version-label">Version</b> : 1.9</span><span><b id="revision-label">Date de révision</b> : <time datetime="2026-12-15">15/12/2026</time></span></div></header>
+<form id="evaluation" autocomplete="off"><aside class="journey screen-only" id="journey" aria-labelledby="journey-title"><div class="journey-head"><strong id="journey-title">Progression</strong><bdi id="journey-percent">0 %</bdi></div><progress id="progress" aria-label="Questions répondues" max="6" value="0"></progress><div class="journey-caption"><span id="journey-count">0 / 6 réponses</span><span id="journey-active">Session</span></div><nav id="chapter-nav" aria-label="Chapitres"><ol><li><a href="#session-info" id="chapter-0" aria-label="Session" aria-current="step"><span class="bubble" aria-hidden="true"><span class="chapter-num">1</span></span><span class="chapter-name">Session</span><small class="chapter-status"></small></a></li><li><a href="#section-organisation" id="chapter-1" aria-label="Organisation"><span class="bubble" aria-hidden="true"><span class="chapter-num">2</span></span><span class="chapter-name">Organisation</span><small class="chapter-status"></small></a></li><li><a href="#section-objectifs_pratique" id="chapter-2" aria-label="Objectifs"><span class="bubble" aria-hidden="true"><span class="chapter-num">3</span></span><span class="chapter-name">Objectifs</span><small class="chapter-status"></small></a></li><li><a href="#section-animation" id="chapter-3" aria-label="Animation"><span class="bubble" aria-hidden="true"><span class="chapter-num">4</span></span><span class="chapter-name">Animation</span><small class="chapter-status"></small></a></li><li><a href="#section-supports" id="chapter-4" aria-label="Supports"><span class="bubble" aria-hidden="true"><span class="chapter-num">5</span></span><span class="chapter-name">Supports</span><small class="chapter-status"></small></a></li><li><a href="#section-utilite" id="chapter-5" aria-label="Utilité"><span class="bubble" aria-hidden="true"><span class="chapter-num">6</span></span><span class="chapter-name">Utilité</span><small class="chapter-status"></small></a></li><li><a href="#section-appreciation" id="chapter-6" aria-label="Appréciation"><span class="bubble" aria-hidden="true"><span class="chapter-num">7</span></span><span class="chapter-name">Appréciation</span><small class="chapter-status"></small></a></li><li><a href="#summary-info" id="chapter-7" aria-label="Bilan"><span class="bubble" aria-hidden="true"><span class="chapter-num">8</span></span><span class="chapter-name">Bilan</span><small class="chapter-status"></small></a></li></ol></nav><p id="journey-note">Une section à la fois.</p></aside><div class="sheet">
+<section class="card" id="session-info" aria-labelledby="session"><h2 id="session" tabindex="-1">Informations sur la session <span lang="ar" dir="rtl">معلومات الدورة</span></h2>
+<div class="grid">
+<label class="full" for="theme">Thème de la formation <span lang="ar" dir="rtl">موضوع التدريب</span><input id="theme" name="theme" type="text" dir="auto"><span class="print-value" data-for="theme"></span></label>
+<label for="session-date">Date(s) de formation <span lang="ar" dir="rtl">تاريخ التدريب</span><input id="session-date" name="session-date" type="text"><span class="print-value" data-for="session-date"></span></label>
+<label hidden for="participant">Participant(e) <span lang="ar" dir="rtl">المشارك(ة)</span><input id="participant" name="participant" type="text" dir="auto"><span class="print-value" data-for="participant"></span></label>
+<label for="provider">Organisme formateur <span lang="ar" dir="rtl">جهة التدريب</span><input id="provider" name="provider" type="text" dir="auto"><span class="print-value" data-for="provider"></span></label>
+<label for="trainer">Animateur / Animatrice <span lang="ar" dir="rtl">المدرّب(ة)</span><input id="trainer" name="trainer" type="text" dir="auto"><span class="print-value" data-for="trainer"></span></label>
+<label for="lot">Lot / Réf. session <span lang="ar" dir="rtl">رقم الدورة</span><input id="lot" name="lot" type="text" dir="auto"><span class="print-value" data-for="lot"></span></label><label for="place">Lieu de la formation <span lang="ar" dir="rtl">مكان التدريب</span><input id="place" name="place" type="text" dir="auto"><span class="print-value" data-for="place"></span></label>
+<label hidden for="role">Fonction (facultative)<input id="role" name="role" type="text" dir="auto"><span class="print-value" data-for="role" dir="auto"></span></label>
+<label hidden for="attendance">J’ai suivi la formation<select id="attendance" name="attendance"><option value=""></option><option value="total">Totalement</option><option value="partial">Partiellement</option></select><span class="print-value" data-for="attendance"></span></label>
+</div></section>
+<section class="card" aria-labelledby="feedback"><div class="headrow"><h2 id="feedback">Votre avis <span lang="ar" dir="rtl">رأيك</span></h2><output class="counter" id="count" aria-live="polite">0 / 6</output></div>
+<p class="tip muted screen-only">Choisissez une réponse par question. <span lang="ar" dir="rtl">اختر إجابة واحدة لكل سؤال.</span></p>
+
+<p id="preview-note" class="tip muted screen-only">Si les boutons ne réagissent pas dans l’aperçu, téléchargez le fichier et ouvrez-le dans votre navigateur.</p><div class="questions" id="questions"><section class="compartment" id="section-organisation" aria-labelledby="heading-organisation"><h3 id="heading-organisation" tabindex="-1">🗓️ 1. Prérequis</h3><fieldset id="item-1"><legend id="question-1">1. Le groupe avait les prérequis nécessaires pour commencer les activités prévues.</legend><div class="ratings"><label class="very-low"><input type="radio" name="q1" value="1"><span><span class="rating-symbol" aria-hidden="true">😞</span><span class="rating-word">Pas du tout d’accord</span></span></label><label class="low"><input type="radio" name="q1" value="2"><span><span class="rating-symbol" aria-hidden="true">🙁</span><span class="rating-word">Plutôt pas d’accord</span></span></label><label class="good"><input type="radio" name="q1" value="3"><span><span class="rating-symbol" aria-hidden="true">🙂</span><span class="rating-word">Plutôt d’accord</span></span></label><label class="high"><input type="radio" name="q1" value="4"><span><span class="rating-symbol" aria-hidden="true">😄</span><span class="rating-word">Tout à fait d’accord</span></span></label></div><label class="not-applicable"><input type="radio" name="q1" value="na"><span class="na-word">Non applicable</span></label><button type="button" class="clear-item screen-only" hidden>Effacer cette réponse</button></fieldset></section>
+<section class="compartment" id="section-objectifs_pratique" aria-labelledby="heading-objectifs_pratique"><h3 id="heading-objectifs_pratique" tabindex="-1">🎯 2. Objectifs couverts</h3><fieldset id="item-2"><legend id="question-2">2. J’ai pu traiter tous les objectifs essentiels dans le temps imparti.</legend><div class="ratings"><label class="very-low"><input type="radio" name="q2" value="1"><span><span class="rating-symbol" aria-hidden="true">😞</span><span class="rating-word">Pas du tout d’accord</span></span></label><label class="low"><input type="radio" name="q2" value="2"><span><span class="rating-symbol" aria-hidden="true">🙁</span><span class="rating-word">Plutôt pas d’accord</span></span></label><label class="good"><input type="radio" name="q2" value="3"><span><span class="rating-symbol" aria-hidden="true">🙂</span><span class="rating-word">Plutôt d’accord</span></span></label><label class="high"><input type="radio" name="q2" value="4"><span><span class="rating-symbol" aria-hidden="true">😄</span><span class="rating-word">Tout à fait d’accord</span></span></label></div><label class="not-applicable"><input type="radio" name="q2" value="na"><span class="na-word">Non applicable</span></label><button type="button" class="clear-item screen-only" hidden>Effacer cette réponse</button></fieldset></section>
+<section class="compartment" id="section-animation" aria-labelledby="heading-animation"><h3 id="heading-animation" tabindex="-1">💬 3. Participation</h3><fieldset id="item-3"><legend id="question-3">3. Chaque participant a eu l’occasion de s’exercer ou de contribuer à une activité.</legend><div class="ratings"><label class="very-low"><input type="radio" name="q3" value="1"><span><span class="rating-symbol" aria-hidden="true">😞</span><span class="rating-word">Pas du tout d’accord</span></span></label><label class="low"><input type="radio" name="q3" value="2"><span><span class="rating-symbol" aria-hidden="true">🙁</span><span class="rating-word">Plutôt pas d’accord</span></span></label><label class="good"><input type="radio" name="q3" value="3"><span><span class="rating-symbol" aria-hidden="true">🙂</span><span class="rating-word">Plutôt d’accord</span></span></label><label class="high"><input type="radio" name="q3" value="4"><span><span class="rating-symbol" aria-hidden="true">😄</span><span class="rating-word">Tout à fait d’accord</span></span></label></div><label class="not-applicable"><input type="radio" name="q3" value="na"><span class="na-word">Non applicable</span></label><button type="button" class="clear-item screen-only" hidden>Effacer cette réponse</button></fieldset></section>
+<section class="compartment" id="section-supports" aria-labelledby="heading-supports"><h3 id="heading-supports" tabindex="-1">📚 4. Moyens</h3><fieldset id="item-4"><legend id="question-4">4. Le matériel nécessaire aux activités pratiques était disponible au moment voulu.</legend><div class="ratings"><label class="very-low"><input type="radio" name="q4" value="1"><span><span class="rating-symbol" aria-hidden="true">😞</span><span class="rating-word">Pas du tout d’accord</span></span></label><label class="low"><input type="radio" name="q4" value="2"><span><span class="rating-symbol" aria-hidden="true">🙁</span><span class="rating-word">Plutôt pas d’accord</span></span></label><label class="good"><input type="radio" name="q4" value="3"><span><span class="rating-symbol" aria-hidden="true">🙂</span><span class="rating-word">Plutôt d’accord</span></span></label><label class="high"><input type="radio" name="q4" value="4"><span><span class="rating-symbol" aria-hidden="true">😄</span><span class="rating-word">Tout à fait d’accord</span></span></label></div><label class="not-applicable"><input type="radio" name="q4" value="na"><span class="na-word">Non applicable</span></label><button type="button" class="clear-item screen-only" hidden>Effacer cette réponse</button></fieldset></section>
+<section class="compartment" id="section-utilite" aria-labelledby="heading-utilite"><h3 id="heading-utilite" tabindex="-1">💡 5. Acquis observés</h3><fieldset id="item-5"><legend id="question-5">5. Lors de l’exercice de vérification, la plupart des participants ont réalisé la tâche clé sans mon aide.</legend><div class="ratings"><label class="very-low"><input type="radio" name="q5" value="1"><span><span class="rating-symbol" aria-hidden="true">😞</span><span class="rating-word">Pas du tout d’accord</span></span></label><label class="low"><input type="radio" name="q5" value="2"><span><span class="rating-symbol" aria-hidden="true">🙁</span><span class="rating-word">Plutôt pas d’accord</span></span></label><label class="good"><input type="radio" name="q5" value="3"><span><span class="rating-symbol" aria-hidden="true">🙂</span><span class="rating-word">Plutôt d’accord</span></span></label><label class="high"><input type="radio" name="q5" value="4"><span><span class="rating-symbol" aria-hidden="true">😄</span><span class="rating-word">Tout à fait d’accord</span></span></label></div><label class="not-applicable"><input type="radio" name="q5" value="na"><span class="na-word">Non applicable</span></label><button type="button" class="clear-item screen-only" hidden>Effacer cette réponse</button></fieldset>
+</section><section class="compartment" id="section-appreciation" aria-labelledby="heading-appreciation"><h3 id="heading-appreciation" tabindex="-1">⭐ 6. Application au poste</h3><fieldset id="item-6"><legend id="question-6">6. D’après les échanges, les participants disposent au poste des moyens nécessaires pour appliquer les acquis.</legend><div class="ratings"><label class="very-low"><input type="radio" name="q6" value="1"><span><span class="rating-symbol" aria-hidden="true">😞</span><span class="rating-word">Pas du tout d’accord</span></span></label><label class="low"><input type="radio" name="q6" value="2"><span><span class="rating-symbol" aria-hidden="true">🙁</span><span class="rating-word">Plutôt pas d’accord</span></span></label><label class="good"><input type="radio" name="q6" value="3"><span><span class="rating-symbol" aria-hidden="true">🙂</span><span class="rating-word">Plutôt d’accord</span></span></label><label class="high"><input type="radio" name="q6" value="4"><span><span class="rating-symbol" aria-hidden="true">😄</span><span class="rating-word">Tout à fait d’accord</span></span></label><label class="not-applicable"><input type="radio" name="q6" value="na"><span class="na-word">Non applicable</span></label></div><button type="button" class="clear-item screen-only" hidden>Effacer cette réponse</button></fieldset></section></div></section>
+<section class="card" id="summary-info" aria-labelledby="radar-title" data-ready="0">
+<h2 id="radar-title" tabindex="-1">Bilan du formateur</h2><p class="muted tip" id="radar-summary"></p><p class="rate-key" id="radar-tone-label"></p><div class="web-key" id="web-key"><span data-tone="fragile" id="web-key-0"><i aria-hidden="true"></i><span id="web-key-label-0">Très faible</span></span><span data-tone="dusty" id="web-key-1"><i aria-hidden="true"></i><span id="web-key-label-1">Faible</span></span><span data-tone="steady" id="web-key-2"><i aria-hidden="true"></i><span id="web-key-label-2">Bon</span></span><span data-tone="fresh" id="web-key-3"><i aria-hidden="true"></i><span id="web-key-label-3">Très bon</span></span></div>
+<div class="radar-layout">
+<svg class="radar-plot" viewBox="0 0 414 267" aria-hidden="true" focusable="false" direction="ltr">
+<defs>
+ <linearGradient id="web-fresh" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#c7f7db"/><stop offset=".43" stop-color="#52ca9a"/><stop offset="1" stop-color="#19906c"/></linearGradient>
+ <linearGradient id="web-steady" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#d4edf9"/><stop offset="1" stop-color="#75b8d8"/></linearGradient>
+ <linearGradient id="web-dusty" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#f5ead0"/><stop offset="1" stop-color="#d7ba80"/></linearGradient>
+ <pattern id="radar-weave" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".75" fill="currentColor"/></pattern></defs>
+<g class="radar-grid"><polygon points="207,107.25 228.435,119.625 228.435,144.375 207,156.75 185.565,144.375 185.565,119.625"/><polygon points="207,82.5 249.87,107.25 249.87,156.75 207,181.5 164.13,156.75 164.13,107.25"/><polygon points="207,57.75 271.305,94.875 271.305,169.125 207,206.25 142.695,169.125 142.695,94.875"/><polygon points="207,33 292.74,82.5 292.74,181.5 207,231 121.26,181.5 121.26,82.5"/><line x1="207" y1="132" x2="207" y2="33"/><line x1="207" y1="132" x2="292.74" y2="82.5"/><line x1="207" y1="132" x2="292.74" y2="181.5"/><line x1="207" y1="132" x2="207" y2="231"/><line x1="207" y1="132" x2="121.26" y2="181.5"/><line x1="207" y1="132" x2="121.26" y2="82.5"/></g>
+<g class="radar-ticks"><text x="212" y="110.25">1</text><text x="212" y="85.5">2</text><text x="212" y="60.75">3</text><text x="212" y="36">4</text></g>
+<g class="radar-dust"><circle cx="178" cy="112" r="2"/><circle cx="219" cy="170" r="1.25"/><circle cx="183" cy="165" r="1.25"/><circle cx="250" cy="141" r="2"/><circle cx="222" cy="91" r="1.25"/><circle cx="156" cy="146" r="1.25"/><circle cx="250" cy="104" r="2"/><circle cx="208" cy="187" r="1.25"/><circle cx="156" cy="94" r="1.25"/><circle cx="239" cy="178" r="2"/><circle cx="227" cy="129" r="1.25"/><circle cx="175" cy="187" r="1.25"/><circle cx="244" cy="154" r="2"/><circle cx="187" cy="80" r="1.25"/></g>
+<polygon id="web-depth" points="" visibility="hidden"/><polygon class="radar-data" id="radar-shape" points="" visibility="hidden"/><line id="web-focus-line" x1="207" y1="132" visibility="hidden"/><circle id="web-halo" r="10" visibility="hidden"/>
+<polyline class="radar-rib" id="radar-rib" points="" visibility="hidden"/>
+<circle class="radar-point" id="radar-point-0" r="4.5" visibility="hidden"/><circle class="radar-point" id="radar-point-1" r="4.5" visibility="hidden"/><circle class="radar-point" id="radar-point-2" r="4.5" visibility="hidden"/><circle class="radar-point" id="radar-point-3" r="4.5" visibility="hidden"/><circle class="radar-point" id="radar-point-4" r="4.5" visibility="hidden"/><circle class="radar-point" id="radar-point-5" r="4.5" visibility="hidden"/><g class="radar-text" text-anchor="middle"><text class="radar-svg-label" id="radar-axis-0" x="207" y="17"/><text class="radar-svg-label" id="radar-axis-1" x="351" y="77"/><text class="radar-svg-label" id="radar-axis-2" x="351" y="190"/><text class="radar-svg-label" id="radar-axis-3" x="207" y="250"/><text class="radar-svg-label" id="radar-axis-4" x="63" y="190"/><text class="radar-svg-label" id="radar-axis-5" x="63" y="77"/></g><g class="web-hitboxes"><circle cx="207" cy="33" r="33" data-web-axis="0"/><circle cx="292.74" cy="82.5" r="33" data-web-axis="1"/><circle cx="292.74" cy="181.5" r="33" data-web-axis="2"/><circle cx="207" cy="231" r="33" data-web-axis="3"/><circle cx="121.26" cy="181.5" r="33" data-web-axis="4"/><circle cx="121.26" cy="82.5" r="33" data-web-axis="5"/></g></svg>
+<div><p id="web-tip" class="muted">Touchez un axe pour voir sa note.</p><ul class="radar-scores"><li><button type="button" id="web-axis-0" aria-pressed="false" data-web-axis="0"><span id="radar-label-0"></span><b id="radar-value-0"></b></button></li><li><button type="button" id="web-axis-1" aria-pressed="false" data-web-axis="1"><span id="radar-label-1"></span><b id="radar-value-1"></b></button></li><li><button type="button" id="web-axis-2" aria-pressed="false" data-web-axis="2"><span id="radar-label-2"></span><b id="radar-value-2"></b></button></li><li><button type="button" id="web-axis-3" aria-pressed="false" data-web-axis="3"><span id="radar-label-3"></span><b id="radar-value-3"></b></button></li><li><button type="button" id="web-axis-4" aria-pressed="false" data-web-axis="4"><span id="radar-label-4"></span><b id="radar-value-4"></b></button></li><li><button type="button" id="web-axis-5" aria-pressed="false" data-web-axis="5"><span id="radar-label-5"></span><b id="radar-value-5"></b></button></li></ul><div class="web-detail" id="web-detail" role="status" hidden><b id="web-detail-title"></b><p id="web-detail-text"></p></div></div>
+</div></section>
+<section class="card" aria-labelledby="end"><h2 id="end">Commentaire et signature <span lang="ar" dir="rtl">الملاحظات والتوقيع</span></h2>
+<div class="grid">
+<label class="full" for="liked">Quel exercice ou résultat vous permet de juger les acquis du groupe ?<textarea id="liked" name="liked" rows="2" dir="auto"></textarea><span class="print-value" data-for="liked" dir="auto"></span></label><label hidden class="full" for="difficulty">Avez-vous rencontré des difficultés pendant la formation ?<select id="difficulty" name="difficulty"><option value="">Choisir…</option><option value="oui">Oui</option><option value="non">Non</option></select><span class="print-value" data-for="difficulty" dir="auto"></span></label><label hidden class="full" for="difficulty-detail">Si oui, lesquelles ?<textarea id="difficulty-detail" name="difficulty-detail" rows="2" dir="auto"></textarea><span class="print-value" data-for="difficulty-detail" dir="auto"></span></label><label hidden class="full" for="barrier">Pensez-vous rencontrer des difficultés pour appliquer les acquis dans votre travail ?<select id="barrier" name="barrier"><option value="">Choisir…</option><option value="oui">Oui</option><option value="non">Non</option></select><span class="print-value" data-for="barrier" dir="auto"></span></label><label hidden class="full" for="barrier-detail">Si oui, lesquelles ?<textarea id="barrier-detail" name="barrier-detail" rows="2" dir="auto"></textarea><span class="print-value" data-for="barrier-detail" dir="auto"></span></label><label class="full" for="comment">Quel écart reste à corriger et quelle action de suivi proposez-vous ? <span lang="ar" dir="rtl">ملاحظات عامة</span><textarea id="comment" name="comment" rows="3" dir="auto"></textarea><span class="print-value" data-for="comment" dir="auto"></span></label>
+<label for="signed-on">Date de l’évaluation <span lang="ar" dir="rtl">تاريخ التقييم</span><input id="signed-on" name="signed-on" type="date"><span class="print-value" data-for="signed-on"></span></label>
+<label for="signature">Signature du formateur <span lang="ar" dir="rtl">توقيع المدرّب</span><input id="signature" name="signature" type="text" dir="auto" placeholder="Nom saisi ou signature sur papier"><span class="print-value" data-for="signature" dir="auto"></span></label>
+</div></section>
+<section id="guide-save-satisfaction" class="card screen-only" hidden><h2 id="gs-title">Enregistrer dans Guide Formation</h2><span id="gs-roster-label" hidden></span><select id="gs-roster" hidden><option id="gs-empty" value=""></option></select><div class="actions"><span id="gs-save" hidden></span><button id="gs-draft" type="button" data-stage="draft">Enregistrer le brouillon</button><button id="gs-validate" class="primary" type="button" data-stage="valid">Valider le bilan du formateur</button></div><p id="gs-result" role="status"></p></section><div class="actions"><button class="primary" id="print" type="button">Imprimer / Enregistrer en PDF<span lang="ar" dir="rtl">طباعة / حفظ بصيغة PDF</span></button><button id="csv" type="button">Exporter la réponse en CSV</button><button id="clear" type="button">Effacer le formulaire<span lang="ar" dir="rtl">مسح النموذج</span></button></div>
+<p class="foot muted screen-only">Aucune donnée n’est envoyée ni enregistrée par ce formulaire. Pour garder une copie, imprimez-la ou choisissez « Enregistrer en PDF » dans la fenêtre d’impression.<span lang="ar" dir="rtl">لا يرسل هذا النموذج البيانات ولا يحفظها. للاحتفاظ بنسخة، اطبعها أو احفظها بصيغة PDF.</span></p>
+<p id="status" class="foot screen-only" role="status"></p></div></form></main>
+<script>
+'use strict';
+const groups=[["organisation","Prérequis","المتطلبات المسبقة","Prerequisites",[["prerequis_groupe","Le groupe avait les prérequis nécessaires pour commencer les activités prévues.","كانت لدى المجموعة المعارف والمهارات المسبقة اللازمة للبدء في الأنشطة المخططة.","The group had the prerequisites needed to start the planned activities."]]],["objectifs_pratique","Objectifs couverts","تغطية الأهداف","Coverage",[["objectifs_couverts","J’ai pu traiter tous les objectifs essentiels dans le temps imparti.","تمكّنت من تناول جميع الأهداف الأساسية في الوقت المتاح.","I covered all essential objectives in the time available."]]],["animation","Participation","المشاركة","Participation",[["participation_repartie","Chaque participant a eu l’occasion de s’exercer ou de contribuer à une activité.","أُتيحت لكل مشارك فرصة التدرّب أو المساهمة في نشاط.","Every participant had an opportunity to practise or contribute to an activity."]]],["supports","Moyens","الوسائل","Resources",[["moyens_disponibles","Le matériel nécessaire aux activités pratiques était disponible au moment voulu.","كانت المعدات اللازمة للأنشطة التطبيقية متاحة عند الحاجة.","The equipment needed for practical activities was available when needed."]]],["utilite","Acquis observés","المكتسبات الملاحظة","Observed learning",[["tache_realisee_autonomie","Lors de l’exercice de vérification, la plupart des participants ont réalisé la tâche clé sans mon aide.","خلال تمرين التحقّق، أنجز معظم المشاركين المهمة الرئيسية دون مساعدتي.","In the assessment exercise, most participants completed the key task without my help."]]],["appreciation","Application au poste","التطبيق في العمل","Workplace readiness",[["conditions_application_poste","D’après les échanges, les participants disposent au poste des moyens nécessaires pour appliquer les acquis.","استنادًا إلى النقاش، لدى المشاركين في أماكن عملهم الوسائل اللازمة لتطبيق ما تعلّموه.","Based on the discussion, participants have the resources at work to apply what they learned."]]]];
+const qs=groups.flatMap(g=>g[4]);
+const scale=[['Pas du tout d’accord','لا أوافق إطلاقًا','Strongly disagree'],['Plutôt pas d’accord','لا أوافق إلى حدّ ما','Somewhat disagree'],['Plutôt d’accord','أوافق إلى حدّ ما','Somewhat agree'],['Tout à fait d’accord','أوافق تمامًا','Strongly agree']];
+const form=document.getElementById('evaluation'), questions=document.getElementById('questions');
+const dateField=document.getElementById('signed-on');
+const now=new Date();
+const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+if(!dateField.value)dateField.value=today;
+dateField.defaultValue=today;
+function ar(s){const a=document.createElement('span');a.lang='ar';a.dir='rtl';a.textContent=s;return a}
+const chapterIds=["session-info","section-organisation","section-objectifs_pratique","section-animation","section-supports","section-utilite","section-appreciation","summary-info"];
+const chapterLinks=chapterIds.map((_,i)=>document.getElementById('chapter-'+i));
+let activeChapter=0;
+let activeWebAxis=-1;
+let webReport=[];
+let webMode='neutral';
+function chapterText(){
+ return ({
+ fr:['Progression',["Session","Organisation","Objectifs","Animation","Supports","Utilité","Appréciation","Bilan"],'réponses','À faire','Terminé','En cours','Une section à la fois.','Encore un effort, vous y êtes presque.','C’est terminé. Merci pour votre retour !','Chapitres','Prêt à exporter'],
+ ar:['التقدّم',['الدورة','التنظيم','الأهداف','التنشيط','المواد','الفائدة','التقييم','الملخّص'],'إجابات','لم يبدأ','مكتمل','قيد الإنجاز','أكمل قسمًا واحدًا في كل مرة.','بقي القليل لإكمال الاستمارة.','اكتمل التقييم. شكرًا على ملاحظاتك!','الأقسام','جاهز للتصدير'],
+ en:['Progress',['Session','Organisation','Objectives','Trainer','Materials','Usefulness','Overall','Summary'],'answers','Not started','Complete','In progress','Take it one section at a time.','Almost there. Just a few answers left.','Complete. Thanks for your feedback!','Chapters','Ready to export']
+ })[document.documentElement.lang||'fr']
+}
+function setActiveChapter(i){
+ activeChapter=i;const t=chapterText();
+ chapterLinks.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
+ document.getElementById('journey-active').textContent=t[1][i];
+ document.body.dataset.activeTone=document.getElementById(chapterIds[i]).dataset.tone||'neutral';
+}
+function updateJourney(total){
+ const t=chapterText(), lang=document.documentElement.lang||'fr', f=new Intl.NumberFormat(lang), percent=total/qs.length;
+ const sets=[...questions.querySelectorAll('fieldset')];let from=0;
+ t[1]=[t[1][0],...groups.map(g=>g[({fr:1,ar:2,en:3})[lang]]),t[1][7]];
+ const sc=groups.map(g=>{const size=g[4].length,n=sets.slice(from,from+size).filter(s=>s.querySelector(':checked')).length;from+=size;return [n,size]});
+ const welcome=({
+ fr:['Faites le bilan de la session : notez ce que vous avez observé et ce que vous changeriez la prochaine fois.','🗂️ 6 chapitres','🙂 6 questions','🕸️ Bilan en un coup d’œil','Commencer ↓'],
+ ar:['قيّم ما لاحظته خلال الدورة وحدّد ما ستغيّره في المرّة القادمة.','🗂️ 6 أقسام','🙂 6 أسئلة','🕸️ ملخّص بصري','ابدأ ↓'],
+ en:['Review what you observed and decide what to change next time.','🗂️ 6 chapters','🙂 6 questions','🕸️ Results at a glance','Start ↓']
+ })[lang];
+ document.getElementById('hero-intro').textContent=welcome[0];
+ for(let i=0;i<3;i++)document.getElementById('flow-'+i).textContent=welcome[i+1];
+ document.getElementById('start').textContent=welcome[4];
+ document.getElementById('journey-title').textContent=t[0];
+ document.getElementById('chapter-nav').setAttribute('aria-label',t[9]);
+ document.getElementById('journey-percent').textContent=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}).format(percent);
+ document.getElementById('journey-count').textContent=f.format(total)+' / '+f.format(qs.length)+' '+t[2];
+ document.getElementById('journey').style.setProperty('--progress',String(percent));
+ document.getElementById('journey-note').textContent=t[total===qs.length?8:percent>=.65?7:6];
+ chapterLinks.forEach((a,i)=>{
+   const nums=sc[i-1], filled=!!document.getElementById('theme').value.trim();
+   const done=nums?nums[0]===nums[1]:i===0?filled:total===qs.length;
+   const partial=nums?nums[0]>0:i===chapterIds.length-1&&total>0;
+   const state=done?(i===chapterIds.length-1?t[10]:t[4]):partial?t[5]:t[3];
+   const detail=nums?f.format(nums[0])+' / '+f.format(nums[1]):'';
+   a.dataset.state=done?'done':partial?'partial':'new';
+   a.querySelector('.chapter-name').textContent=['📋','🗓️','🎯','💬','📚','💡','⭐','🕸️'][i]+' '+t[1][i];
+   a.querySelector('.chapter-status').textContent=detail||state;
+   a.setAttribute('aria-label',t[1][i]+': '+state+(detail?' ('+detail+')':''));
+ });
+ setActiveChapter(activeChapter);
+}
+function trackChapter(){
+ const edge=window.matchMedia('(max-width:780px)').matches?document.getElementById('journey').getBoundingClientRect().bottom+26:115;
+ let i=0;
+ chapterIds.forEach((id,j)=>{if(document.getElementById(id).getBoundingClientRect().top<=edge)i=j});
+ if(i!==activeChapter)setActiveChapter(i);
+}
+for(const [i,a] of chapterLinks.entries())a.addEventListener('click',()=>setActiveChapter(i));
+let queued=false;
+if(typeof window.requestAnimationFrame==='function')window.addEventListener('scroll',()=>{if(!queued){queued=true;window.requestAnimationFrame(()=>{queued=false;trackChapter()})}},{passive:true});
+questions.querySelectorAll('fieldset').forEach(set=>set.querySelector('.clear-item').addEventListener('click',()=>{
+ const chosen=set.querySelector(':checked');if(chosen){chosen.checked=false;sync();chosen.focus()}
+}));
+function sync(){
+ let total=0;
+ for(const group of questions.querySelectorAll('fieldset')){
+  const yes=!!group.querySelector(':checked');group.classList.toggle('answered',yes);group.querySelector('.clear-item').hidden=!yes;total+=Number(yes);
+ }
+ document.getElementById('count').textContent=total+' / '+qs.length;
+ document.getElementById('progress').value=total;
+ for(const span of form.querySelectorAll('[data-for]')){
+  const field=document.getElementById(span.dataset.for), value=field.value;
+  span.textContent=field.tagName==='SELECT'?(value?field.selectedOptions[0].textContent:''):field.type==='date'&&value?value.split('-').reverse().join('/'):value;
+ }
+ for(const id of ['difficulty','barrier']){
+   const detail=document.getElementById(id+'-detail');
+   const show=document.getElementById(id).value==='oui';
+   detail.closest('label').hidden=true;detail.disabled=!show;
+ }
+ updateJourney(total);
+ renderRadar();
+}
+function tone(m){return m==null?'neutral':m<1.75?'fragile':m<2.5?'dusty':m<3.25?'steady':'fresh'}
+function renderRadar(){
+ const lang=document.documentElement.lang||'fr';
+ const t={
+ fr:['Bilan du formateur',['Déroulement','Objectifs','Participation','Supports','Pratique','Bilan'],'Moyenne sur 4 par thème. Les réponses non applicables sont exclues du calcul.','À compléter','Non applicable',['Trame fragile','Trame poussiéreuse','Trame régulière','Trame fraîche et solide']],
+ ar:['ملخّص تقييم المدرّب',['التنظيم','الأهداف','المشاركة','المواد','التطبيق','التقييم'],'متوسط كل محور من 4. تُستبعد الإجابات التي لا تنطبق.','غير مكتمل','لا ينطبق',['نسيج هشّ','نسيج باهت','نسيج متماسك','نسيج واضح ومتين']],
+ en:['Trainer review',['Delivery','Objectives','Participation','Materials','Practice','Overall'],'Section averages out of 4. Not-applicable answers are excluded.','Incomplete','Not applicable',['Fragile web','Dusty web','Steady web','Fresh, solid web']]
+ }[lang];
+ t[1]=groups.map(g=>g[({fr:1,ar:2,en:3})[lang]]);
+ const ends=[[207,33],[292.74,82.5],[292.74,181.5],[207,231],[121.26,181.5],[121.26,82.5]], points=[], means=[];const data=new FormData(form);let n=0,ready=0;
+ const f=new Intl.NumberFormat(lang,{maximumFractionDigits:2});
+ webReport=[];
+ document.getElementById('radar-title').textContent=t[0];
+ groups.forEach(([key,,,,items],i)=>{
+   const marks=items.map(()=>data.get('q'+(++n)));
+   const complete=marks.every(v=>v!==null), values=marks.filter(v=>/^[1-4]$/.test(v)).map(Number);
+   const mean=complete&&values.length?values.reduce((a,b)=>a+b,0)/values.length:null;
+   const el=document.getElementById('radar-point-'+i);
+   document.getElementById('radar-axis-'+i).textContent=t[1][i];
+   document.getElementById('radar-label-'+i).textContent=t[1][i];
+   const out=document.getElementById('radar-value-'+i),section=document.getElementById('section-'+key);
+   section.dataset.tone=tone(mean);
+   webReport.push({complete,total:items.length,scored:values.length,na:marks.filter(v=>v==='na').length,mean,label:t[1][i]});
+   chapterLinks[i+1].dataset.tone=tone(mean);
+   if(mean===null){el.setAttribute('visibility','hidden');out.textContent=complete?t[4]:t[3];return}
+   const [x,y]=ends[i], px=207+(x-207)*mean/4, py=132+(y-132)*mean/4;
+   el.setAttribute('cx',px);el.setAttribute('cy',py);el.setAttribute('visibility','visible');points.push(px+','+py);means.push(mean);
+   out.textContent=f.format(mean)+' / '+f.format(4);ready++;
+ });
+ const wrap=document.getElementById('summary-info'),shape=document.getElementById('radar-shape'),rib=document.getElementById('radar-rib'), full=ready===groups.length;
+ const mode=marksComplete(data)&&means.length?tone(means.reduce((a,b)=>a+b,0)/means.length):'neutral';
+ webMode=mode;
+ wrap.dataset.tone=mode;wrap.dataset.ready=String(ready);
+ shape.setAttribute('points',full?points.join(' '):'');shape.setAttribute('visibility',full?'visible':'hidden');
+ const depth=document.getElementById('web-depth');depth.setAttribute('points',full?points.join(' '):'');depth.setAttribute('visibility',full&&(mode==='fresh'||mode==='steady')?'visible':'hidden');
+ rib.setAttribute('points',full?points.map(p=>{const [x,y]=p.split(',').map(Number);return (207+(x-207)*.7)+','+(132+(y-132)*.7)}).concat(points.length?[(()=>{const [x,y]=points[0].split(',').map(Number);return (207+(x-207)*.7)+','+(132+(y-132)*.7)})()]:[]).join(' '):'');
+ rib.setAttribute('visibility',full&&(mode==='fresh'||mode==='steady')?'visible':'hidden');
+ document.getElementById('radar-summary').textContent=t[2];
+ document.getElementById('radar-tone-label').dataset.webTone=t[5][['fragile','dusty','steady','fresh'].indexOf(mode)]||'';
+ showWebSelection();
+ setActiveChapter(activeChapter);
+}
+function showWebSelection(){
+ const lang=document.documentElement.lang||'fr', f=new Intl.NumberFormat(lang,{maximumFractionDigits:2});
+ const marks=['fragile','dusty','steady','fresh'];
+ const t=({
+ fr:[['Très faible','Faible','Bon','Très bon'],'Touchez un axe ou son bouton pour voir le détail.','Axe incomplet : la moyenne s’affiche après la dernière réponse.','Aucune note applicable pour cet axe.','notes comptées','réponses non applicables','Profil global'],
+ ar:[['ضعيف جدًا','ضعيف','جيّد','جيّد جدًا'],'اضغط على محور أو زرّه لعرض التفاصيل.','المحور غير مكتمل: يظهر المتوسط عند اكتمال الإجابات.','لا توجد درجات قابلة للاحتساب لهذا المحور.','درجات محتسبة','إجابات لا تنطبق','النتيجة العامة'],
+ en:[['Very low','Low','Good','Very good'],'Tap a spoke or its button to see the details.','This section is incomplete. Its average appears after the last answer.','No applicable ratings for this section.','ratings counted','not applicable','Overall profile']
+ })[lang];
+ document.getElementById('web-tip').textContent=t[1];
+ marks.forEach((m,i)=>{
+  document.getElementById('web-key-label-'+i).textContent=t[0][i];
+  document.getElementById('web-key-'+i).classList.toggle('web-key-active',m===webMode);
+ });
+ const label=document.getElementById('radar-tone-label'),mode=marks.indexOf(webMode);
+ label.textContent=mode<0?'':t[6]+': '+t[0][mode]+' · '+label.dataset.webTone;
+ for(let i=0;i<webReport.length;i++){
+  const b=document.getElementById('web-axis-'+i);
+  b.setAttribute('aria-pressed',String(i===activeWebAxis));
+  b.dataset.tone=tone(webReport[i].mean);
+ }
+ const card=document.getElementById('web-detail'),focus=document.getElementById('web-focus-line'),halo=document.getElementById('web-halo');
+ const item=webReport[activeWebAxis], yes=item?.mean!=null;
+ card.hidden=!item;focus.setAttribute('visibility',yes?'visible':'hidden');halo.setAttribute('visibility',yes?'visible':'hidden');
+ if(!item)return;
+ const band=marks.indexOf(tone(item.mean));
+ document.getElementById('web-detail-title').textContent=item.label+(yes?' · '+f.format(item.mean)+' / '+f.format(4)+' · '+t[0][band]:'');
+ document.getElementById('web-detail-text').textContent=!item.complete?t[2]:!yes?t[3]:f.format(item.scored)+' '+t[4]+(item.na?' · '+f.format(item.na)+' '+t[5]:'');
+ card.dataset.tone=tone(item.mean);
+ if(yes){
+  const p=document.getElementById('radar-point-'+activeWebAxis),x=p.getAttribute('cx'),y=p.getAttribute('cy');
+  focus.setAttribute('x2',x);focus.setAttribute('y2',y);halo.setAttribute('cx',x);halo.setAttribute('cy',y);
+ }
+}
+function marksComplete(data){return qs.every((_,i)=>data.has('q'+(i+1)))}
+form.addEventListener('input',sync);form.addEventListener('submit',e=>e.preventDefault());
+window.addEventListener('beforeprint',sync);window.addEventListener('pageshow',sync);
+document.getElementById('print').addEventListener('click',()=>{sync();window.print()});
+document.getElementById('clear').addEventListener('click',()=>{
+ const entered=new FormData(form);
+ if(![...entered.entries()].some(([key,value])=>key==='signed-on'?value!==today:String(value).trim()))return;
+ if(window.confirm(words[language].resetConfirm)){status.textContent='';activeWebAxis=-1;form.reset();dateField.value=today;sync();document.getElementById('theme').focus()}
+});
+sync();
+
+const words={
+fr:{hero:'Évaluation de satisfaction', eyebrow:'Bilan du formateur', intro:'À remplir à la fin de la session.', ref:'Réf.', revision:'Date de révision', version:'Version', session:'Informations sur la session', theme:'Thème de la formation', 'session-date':'Date(s) de formation', participant:'Participant(e) (facultatif)', provider:'Organisme formateur', trainer:'Animateur / Animatrice', lot:'Lot / Réf. session', place:'Lieu de la formation', feedback:'Votre avis', tip:'Choisissez une réponse par question.', end:'Commentaire et signature', comment:'Commentaire général', 'signed-on':'Date de l’évaluation', signature:'Signature du formateur (facultative)', signatureHint:'Nom saisi ou signature sur papier', print:'Imprimer / Enregistrer en PDF', csv:'Exporter le CSV', clear:'Effacer le formulaire', foot:'Rien n’est envoyé. Utilisez le bouton Guide Formation pour enregistrer localement la fiche liée. Le CSV ne contient ni nom, ni signature, ni commentaire. Le PDF reprend la fiche complète.', progress:'Questions répondues', resetConfirm:'Effacer toutes les informations et réponses de cette fiche ?', missing:'Répondez aux 5 questions avant d’exporter le CSV.', exported:'CSV téléchargé. Les notes sont codées de 1 à 3.'},
+ar:{hero:'تقييم الرضا عن التدريب', eyebrow:'تقييم المدرّب', intro:'يُملأ في نهاية الدورة التدريبية.', ref:'مرجع الوثيقة', revision:'تاريخ المراجعة', version:'الإصدار', session:'معلومات الدورة', theme:'موضوع التدريب', 'session-date':'تاريخ التدريب', participant:'اسم المشارك (اختياري)', provider:'جهة التدريب', trainer:'المدرّب(ة)', lot:'رقم الدورة / الدفعة', place:'مكان التدريب', feedback:'رأيك', tip:'اختر إجابة واحدة لكل سؤال.', end:'الملاحظات والتوقيع', comment:'ملاحظات عامة', 'signed-on':'تاريخ التقييم', signature:'توقيع المدرّب (اختياري)', signatureHint:'اكتب الاسم أو وقّع على الورق', print:'طباعة / حفظ بصيغة PDF', csv:'تصدير CSV', clear:'مسح النموذج', foot:'لا يرسل النموذج البيانات ولا يحفظها. لا يتضمن ملف CSV الاسم أو التوقيع أو الملاحظات. أما ملف PDF فيتضمن الاستمارة كاملة.', progress:'الأسئلة المجاب عنها', resetConfirm:'هل تريد مسح جميع بيانات النموذج وإجاباته؟', missing:'أجب عن الأسئلة الخمسة قبل تصدير ملف CSV.', exported:'تم تنزيل ملف CSV. تُرمّز الإجابات من 1 إلى 3.'},
+en:{hero:'Training satisfaction survey', eyebrow:'Trainer review', intro:'Complete at the end of the session.', ref:'Document ref.', revision:'Revision date', version:'Version', session:'Session details', theme:'Training topic', 'session-date':'Training date(s)', participant:'Participant (optional)', provider:'Training provider', trainer:'Trainer', lot:'Session / batch reference', place:'Training location', feedback:'Your feedback', tip:'Choose one answer per question.', end:'Comments and signature', comment:'General comments', 'signed-on':'Evaluation date', signature:'Trainer signature (optional)', signatureHint:'Type your name or sign on paper', print:'Print / Save as PDF', csv:'Export CSV', clear:'Clear form', foot:'The form does not send or store responses. The CSV excludes names, signatures and comments. The PDF contains the full form.', progress:'Questions answered', resetConfirm:'Clear all information and answers on this form?', missing:'Answer all 5 questions before exporting the CSV.', exported:'CSV downloaded. Ratings are coded from 1 to 3.'}
+};
+let language='fr';
+const status=document.getElementById('status');
+function translate(next){
+ language=next;
+ const role=({fr:['Point de vue','👥 Participant','🎓 Formateur'],ar:['وجهة النظر','👥 المشارك','🎓 المدرّب'],en:['Perspective','👥 Participant','🎓 Trainer']})[next];
+ document.querySelector('.mode').setAttribute('aria-label',role[0]);
+ [['participant','./'],['formateur','./formateur.html']].forEach(([m,url],i)=>{const link=document.getElementById('mode-'+m);link.textContent=role[i+1];link.setAttribute('href',url+(next==='fr'?'':'?lang='+next))});
+ const w=words[next], x={fr:1,ar:2,en:3}[next];
+ const extras={fr:['Fonction (facultative)','J’ai suivi la formation','Choisir…','Totalement','Partiellement','Effacer cette réponse','Répondez aux 6 questions avant d’exporter le CSV.','CSV téléchargé. Notes : 1 = pas du tout d’accord, 4 = tout à fait d’accord.'],ar:['الوظيفة (اختياري)','حضرت الدورة التدريبية','اختر…','بالكامل','جزئيًا','مسح هذه الإجابة','أجب عن الأسئلة كلها قبل تصدير ملف CSV.','تم تنزيل الملف. الدرجات من 1 (لا أوافق إطلاقًا) إلى 4 (أوافق تمامًا).'],en:['Role (optional)','I attended the course','Choose…','In full','In part','Clear this answer','Answer all 6 questions before exporting the CSV.','CSV downloaded. Scores run from 1 (strongly disagree) to 4 (strongly agree).']}[next];
+ const additional={
+ fr:['Quel exercice ou résultat vous permet de juger les acquis du groupe ?','Avez-vous rencontré des difficultés pendant la formation ?','Si oui, lesquelles ?','Pensez-vous rencontrer des difficultés pour appliquer les acquis dans votre travail ?','Quel écart reste à corriger et quelle action de suivi proposez-vous ?','Choisir…','Oui','Non','Appréciation générale'],
+ ar:['ما التمرين أو النتيجة التي استندت إليها لتقييم مكتسبات المجموعة؟','هل واجهت صعوبات أثناء التدريب؟','إذا كانت الإجابة نعم، فما هي؟','هل تتوقع صعوبات في تطبيق ما تعلمته في عملك؟','ما الفجوة التي لا تزال تحتاج إلى معالجة، وما إجراء المتابعة الذي تقترحه؟','اختر…','نعم','لا','التقييم العام'],
+ en:['What exercise or result gave you evidence of the group’s learning?','Did you encounter any difficulties during the training?','If yes, what were they?','Do you expect difficulties applying what you learned at work?','What gap still needs attention, and what follow-up action do you recommend?','Choose…','Yes','No','Overall satisfaction']
+ }[next];
+ const attendance=document.getElementById('attendance');
+ for(const id of ['difficulty','barrier'])Array.from(document.getElementById(id).options).forEach((o,i)=>o.textContent=additional[i+5]);
+
+ Array.from(attendance.options).forEach((o,i)=>o.textContent=extras[i+2]);
+ document.documentElement.lang=next;document.documentElement.dir=next==='ar'?'rtl':'ltr';
+ document.title=w.hero;
+ const map={'.hero h1':'hero','#hero-eyebrow':'eyebrow','#session':'session','#feedback':'feedback','.tip':'tip','#end':'end','.foot':'foot','#print':'print','#csv':'csv','#clear':'clear','#ref-label':'ref','#revision-label':'revision','#version-label':'version'};
+ for(const [selector,key] of Object.entries(map))document.querySelector(selector).textContent=w[key];
+ document.querySelector('.hero > [lang=ar]').hidden=true;
+ for(const label of document.querySelectorAll('label[for]')){
+  label.firstChild.nodeValue=({role:extras[0],attendance:extras[1],liked:additional[0],difficulty:additional[1],'difficulty-detail':additional[2],barrier:additional[3],'barrier-detail':additional[2],comment:additional[4]})[label.htmlFor]??w[label.htmlFor];
+  const old=label.querySelector('span[lang=ar]');if(old)old.hidden=true;
+ }
+ document.getElementById('signature').placeholder=w.signatureHint;
+ document.getElementById('progress').setAttribute('aria-label',w.progress);
+ groups.forEach((g,i)=>{
+ document.getElementById('heading-'+g[0]).textContent=['🗓️','🎯','💬','📚','💡','⭐'][i]+' '+(i+1)+'. '+g[x];
+
+ });
+ document.querySelectorAll('legend').forEach((el,i)=>el.textContent=(i+1)+'. '+qs[i][x]);
+ document.querySelectorAll('.rating-word').forEach((el,i)=>el.textContent=scale[i%4][x-1]);
+ document.querySelectorAll('.clear-item').forEach(el=>el.textContent=extras[5]);
+ document.querySelectorAll('.na-word').forEach(el=>el.textContent=({fr:'Non applicable',ar:'لا ينطبق',en:'Not applicable'})[next]);
+ w.missing=extras[6];w.exported=extras[7];
+ sync();
+ for(const button of document.querySelectorAll('[data-lang]'))button.setAttribute('aria-pressed',String(button.dataset.lang===next));
+ status.textContent='';
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>translate(b.dataset.lang)));
+document.getElementById('csv').addEventListener('click',()=>{
+ const data=new FormData(form), ratings=qs.map((_,i)=>data.get('q'+(i+1)));
+ if(ratings.some(v=>!v)){status.textContent=words[language].missing;const i=ratings.findIndex(v=>!v);const field=questions.querySelectorAll('fieldset')[i];field.scrollIntoView({block:'center'});field.querySelector('input').focus({preventScroll:true});return}
+ const quote=v=>{let s=String(v??'');if(/^[\s\uFEFF]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const header=['version_formulaire','langue','point_de_vue','lot_session','theme','dates_formation','date_evaluation','presence','difficultes_formation','freins_application',...qs.map(q=>q[0]),...groups.map(g=>'moyenne_'+g[0]),'taux_notes_3_4_pct','nombre_non_applicables'];
+ let offset=0;
+ const means=groups.map(g=>{const values=ratings.slice(offset,offset+g[4].length).filter(v=>v!=='na').map(Number);offset+=g[4].length;return values.length?(values.reduce((sum,n)=>sum+n,0)/values.length).toFixed(2).replace('.',','):''});
+ const rated=ratings.filter(v=>v!=='na');
+ const satisfied=rated.length?(rated.filter(v=>Number(v)>=3).length*100/rated.length).toFixed(2).replace('.',','):'';
+ const row=['1.9',language,'formateur',data.get('lot'),data.get('theme'),data.get('session-date'),data.get('signed-on'),data.get('attendance'),data.get('difficulty'),data.get('barrier'),...ratings.map(v=>v==='na'?'':v),...means,satisfied,ratings.length-rated.length];
+ const blob=new Blob(['\uFEFF'+header.map(quote).join(';')+'\r\n'+row.map(quote).join(';')+'\r\n'],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob), a=document.createElement('a');a.href=url;a.download='Evaluation_formateur_V1.9.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent=words[language].exported;
+});
+document.querySelectorAll('[data-web-axis]').forEach(el=>el.addEventListener('click',()=>{
+ const i=Number(el.dataset.webAxis);activeWebAxis=activeWebAxis===i?-1:i;showWebSelection();
+}));
+translate(({ar:'ar',en:'en'})[new URLSearchParams(location.search).get('lang')]||'fr');
+document.getElementById('preview-note').hidden=true;
+
+const guideSaveArea=document.getElementById('guide-save-satisfaction');
+let guideArchiveLinked=false;
+function archiveLocalLabels(){
+ const t={fr:['Enregistrer dans Guide Formation','Participant inscrit','Choisir le participant','Enregistrer la réponse','Enregistrer le brouillon','Valider le bilan du formateur'],
+ en:['Save to Guide Formation','Enrolled participant','Select a participant','Save response','Save draft','Validate trainer review'],
+ ar:['الحفظ في دليل التكوين','المشارك المسجّل','اختر المشارك','حفظ الإجابة','حفظ المسودة','اعتماد تقييم المدرّب']}[document.documentElement.lang||'fr'];
+ if(!t)return;
+ const ids=['gs-title','gs-roster-label','gs-empty','gs-save','gs-draft','gs-validate'];ids.forEach((id,i)=>document.getElementById(id).textContent=t[i]);
+}
+new MutationObserver(archiveLocalLabels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+function receiveArchiveContext(m){
+ if(!m.sessionId)return;
+ guideArchiveLinked=true;guideSaveArea.hidden=false;
+ const picker=document.getElementById('gs-roster');
+ for(const r of (m.roster||[])){const o=document.createElement('option');o.value=r.id;o.textContent=r.name;picker.append(o)}
+ if(m.record){
+  const r=m.record;const date=document.getElementById('signed-on');date.value=r.date;
+  for(const [k,v] of Object.entries(r.fields)){const e=document.getElementById(k);if(e)e.value=v;}
+  for(const [i,score] of r.ratings.entries()){if(!score)continue;const field=questions.querySelectorAll('fieldset')[i];const radio=[...field.querySelectorAll('input[type="radio"]')].find(x=>x.value===score);if(radio)radio.checked=true;}
+  sync();
+ }
+ archiveLocalLabels();
+}
+for(const button of guideSaveArea.querySelectorAll('button[data-stage]'))button.addEventListener('click',()=>{
+ if(!guideArchiveLinked)return;
+ const data=new FormData(form), stage=button.dataset.stage;
+ const fields=Object.fromEntries(['liked','comment','signature','attendance','participant','trainer'].map(k=>[k,data.get(k)||'']));
+ parent.postMessage({type:'dsf-guide-save-response',record:{state:stage,date:data.get('signed-on'),ratings:qs.map((_,i)=>data.get('q'+(i+1))||''),fields,attendanceId:document.getElementById('gs-roster').value}},'*');
+});
+window.addEventListener('message',ev=>{
+ if(ev.source!==parent)return;
+ if(ev.data?.type==='dsf-satisfaction-context')receiveArchiveContext(ev.data);
+ if(ev.data?.type==='dsf-guide-save-result')document.getElementById('gs-result').textContent=ev.data.message;
+});
+
+
+document.querySelector('.mode').addEventListener('click',event=>{
+ const link=event.target.closest('a');
+ if(!link||parent===window)return;
+ event.preventDefault();
+ parent.postMessage({type:'dsf-satisfaction-switch',mode:link.id.slice(5),lang:language},'*');
+});
+window.addEventListener('message',event=>{
+ if(event.source!==parent)return;
+ if(event.data?.type==='dsf-satisfaction-context'){
+  for(const [key,value] of Object.entries(event.data.meta||{})){const field=document.getElementById(key);if(field&&value&&!field.value)field.value=value;}
+  sync();return;
+ }
+ if(event.data?.type!=='dsf-satisfaction-language')return;
+ const lang=event.data.lang;
+ if(['fr','ar','en'].includes(lang) && lang!==language)translate(lang);
+});
+</script></body></html>
