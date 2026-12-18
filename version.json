@@ -1,6 +1,12 @@
 {
-  "version": "0.9.1",
+  "version": "0.9.2",
   "releases": [
+    {
+      "version": "0.9.2",
+      "notes": [
+        "Logo DBS sous le numéro de version, dans le coin inférieur gauche sur le fond de l’application."
+      ]
+    },
     {
       "version": "0.9.1",
       "notes": [
@@ -350,8 +356,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.9.1",
-    "size": 6854455,
-    "sha256": "870ff4a1b84ec38762ae90f7d946540607a3a398a6a29c92caa165011c8ce2c3"
+    "version": "0.9.2",
+    "size": 6865260,
+    "sha256": "6c381e9420cf5dd144b9239292f811f1744bfc02ac4bd2bfca78ddb0e4ae5a09"
   }
 }
