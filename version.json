@@ -1,6 +1,12 @@
 {
-  "version": "0.18.15",
+  "version": "0.18.16",
   "releases": [
+    {
+      "version": "0.18.16",
+      "notes": [
+        "La fiche DBS est présélectionnée dans le menu Lien / QR des trois catégories d’évaluation."
+      ]
+    },
     {
       "version": "0.18.15",
       "notes": [
@@ -265,8 +271,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.15",
-    "size": 3114854,
-    "sha256": "13200722cb82ea327aa151c03a5304441810ebb3c6e98ce6885c10fc9503fc0f"
+    "version": "0.18.16",
+    "size": 3114827,
+    "sha256": "05aef36d18f8a737878ba410229bd6fdc0b0763490b4a9d37636377d80ff8365"
   }
 }
