@@ -1,6 +1,13 @@
 {
-  "version": "0.18.27",
+  "version": "0.9.0",
   "releases": [
+    {
+      "version": "0.9.0",
+      "notes": [
+        "Guide 0.9 Bêta : logo DBS, version visible et panneau de bonnes pratiques selon la rubrique, avec références officielles.",
+        "L’aide au survol s’affiche après cinq secondes sur le même titre. L’aide au clavier reste immédiate."
+      ]
+    },
     {
       "version": "0.18.27",
       "notes": [
@@ -337,8 +344,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.27",
-    "size": 6827364,
-    "sha256": "3369d75979b7adf347f3ccf0490d4e5a29bd96c89913b28b35326c91736f135c"
+    "version": "0.9.0",
+    "size": 6847052,
+    "sha256": "7a1ef83246714688a6a4eeba2e919a8711e1071a9a6a6407a808f9bb2938f1fd"
   }
 }
