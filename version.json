@@ -1,6 +1,12 @@
 {
-  "version": "0.18.24",
+  "version": "0.18.25",
   "releases": [
+    {
+      "version": "0.18.25",
+      "notes": [
+        "Checklist de formation : libellé unifié dans le formulaire, les analyses, les décisions et les exports."
+      ]
+    },
     {
       "version": "0.18.24",
       "notes": [
@@ -319,8 +325,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.24",
-    "size": 6825434,
-    "sha256": "5311389b51fdd4ad4cd72bff8b246144661e2a6b4f231d60d8e1511669e2fbca"
+    "version": "0.18.25",
+    "size": 6826030,
+    "sha256": "1807bedacad05c565afd4062536aa15ee1adff4255592be6f52ae504e09641c6"
   }
 }
