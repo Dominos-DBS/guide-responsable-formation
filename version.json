@@ -1,6 +1,12 @@
 {
-  "version": "0.18.16",
+  "version": "0.18.17",
   "releases": [
+    {
+      "version": "0.18.17",
+      "notes": [
+        "Observation formative : 10 contrôles ciblés et vérification obligatoire des signatures de la feuille de présence pour valider la fiche. Les anciennes fiches restent disponibles."
+      ]
+    },
     {
       "version": "0.18.16",
       "notes": [
@@ -271,8 +277,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.16",
-    "size": 3114827,
-    "sha256": "05aef36d18f8a737878ba410229bd6fdc0b0763490b4a9d37636377d80ff8365"
+    "version": "0.18.17",
+    "size": 3142891,
+    "sha256": "ced0cc865dd47ef297252bf0cc107cafd855990b3f7d96f113766529b6b17628"
   }
 }
