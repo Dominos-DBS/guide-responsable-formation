@@ -1,6 +1,12 @@
 {
-  "version": "0.18.19",
+  "version": "0.18.20",
   "releases": [
+    {
+      "version": "0.18.20",
+      "notes": [
+        "Onglets Évaluations lisibles, accès direct à une session de démonstration avec résultats et graphiques ouverts par défaut."
+      ]
+    },
     {
       "version": "0.18.19",
       "notes": [
@@ -289,8 +295,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.19",
-    "size": 3155783,
-    "sha256": "df57d84cecf9f678d4ef0d106688770f2089fa253580447d196e6c064e29e55a"
+    "version": "0.18.20",
+    "size": 3156910,
+    "sha256": "4814a43415e531ff4f64024ebc694bd9029e73d2a562e762f222f71ca9944855"
   }
 }
