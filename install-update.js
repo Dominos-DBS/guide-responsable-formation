@@ -17,7 +17,7 @@ function readInstalledVersion(bytes){
  const source=new TextDecoder().decode(bytes);
  if(!source.includes("const KEY='atelier-formation-data-v1';")||
   !source.includes('<title>Guide Responsable formation</title>'))return null;
- return source.match(/\bconst APP_VERSION='(\d{1,6}\.\d{1,6}\.\d{1,6})';/)?.[1]??null;
+ return source.match(/\bconst\s+APP_VERSION\s*=\s*["'](\d{1,6}\.\d{1,6}\.\d{1,6})["']\s*;/)?.[1]??null;
 }
 function isBetterLocalVersion(next,current){
  const a=next.split('.').map(Number), b=current.split('.').map(Number);

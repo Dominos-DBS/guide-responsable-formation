@@ -1,6 +1,12 @@
 {
-  "version": "0.18.10",
+  "version": "0.18.11",
   "releases": [
+    {
+      "version": "0.18.11",
+      "notes": [
+        "La version navigateur utilise toute la largeur disponible dans Codex. Le numéro affiché et la mise à jour de la version hors connexion ont été corrigés."
+      ]
+    },
     {
       "version": "0.18.10",
       "notes": [
@@ -234,8 +240,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.10",
-    "size": 3010795,
-    "sha256": "990adc1260c8240dddc433b4bc745a1c62bf90b4fffc09d334ad88e871878982"
+    "version": "0.18.11",
+    "size": 3010812,
+    "sha256": "15477c2b461d47c2118ab3a2652a9a68d075f108f5773384dd7bb9417e3b2282"
   }
 }
