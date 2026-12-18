@@ -1,6 +1,12 @@
 {
-  "version": "0.9.3",
+  "version": "0.9.4",
   "releases": [
+    {
+      "version": "0.9.4",
+      "notes": [
+        "Coin DBS plus compact, filet vert fondu dans le dégradé et logo sans sous-titre."
+      ]
+    },
     {
       "version": "0.9.3",
       "notes": [
@@ -362,8 +368,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.9.3",
-    "size": 6867115,
-    "sha256": "c3de62186f44db0e79001567095c8be20c997a5aaf16737efa66defbfe817885"
+    "version": "0.9.4",
+    "size": 6871259,
+    "sha256": "5e9458a8ac53949ba69bb9296def89f202f499a4d6b137643dcff61eb0d40af8"
   }
 }
