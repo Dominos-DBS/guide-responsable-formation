@@ -1,6 +1,12 @@
 {
-  "version": "0.18.25",
+  "version": "0.18.26",
   "releases": [
+    {
+      "version": "0.18.26",
+      "notes": [
+        "Nettoyage des anciennes vues d’évaluation. Les notes historiques existantes restent consultables, hors démo, sans modifier les résultats actuels."
+      ]
+    },
     {
       "version": "0.18.25",
       "notes": [
@@ -325,8 +331,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.25",
-    "size": 6826030,
-    "sha256": "1807bedacad05c565afd4062536aa15ee1adff4255592be6f52ae504e09641c6"
+    "version": "0.18.26",
+    "size": 6820015,
+    "sha256": "828d558d28774ac69b2555c6df46f5adfd5c8d94ebb441b8df27bb0c86ae6554"
   }
 }
