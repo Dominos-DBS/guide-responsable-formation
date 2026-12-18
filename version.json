@@ -1,6 +1,12 @@
 {
-  "version": "0.9.4",
+  "version": "0.19.0",
   "releases": [
+    {
+      "version": "0.19.0",
+      "notes": [
+        "La mise à jour de l’édition 0.9.4 Bêta est de nouveau proposée aux installations 0.18.x. Le numéro d’édition affiché et les fonctions restent inchangés."
+      ]
+    },
     {
       "version": "0.9.4",
       "notes": [
@@ -368,8 +374,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.9.4",
-    "size": 6871259,
-    "sha256": "5e9458a8ac53949ba69bb9296def89f202f499a4d6b137643dcff61eb0d40af8"
+    "version": "0.19.0",
+    "size": 6871260,
+    "sha256": "94f646d90e9e29a648eb9c77223394d723e64690bd47ce78d7cf9006271b8f4e"
   }
 }
