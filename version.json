@@ -1,6 +1,12 @@
 {
-  "version": "0.19.0",
+  "version": "0.19.1",
   "releases": [
+    {
+      "version": "0.19.1",
+      "notes": [
+        "Édition 0.9.5 Bêta : relecture IA à copier-coller, comparaison et validation des changements, retours locaux et réglage de vérification des outils."
+      ]
+    },
     {
       "version": "0.19.0",
       "notes": [
@@ -374,8 +380,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.19.0",
-    "size": 6871260,
-    "sha256": "94f646d90e9e29a648eb9c77223394d723e64690bd47ce78d7cf9006271b8f4e"
+    "version": "0.19.1",
+    "size": 6887900,
+    "sha256": "540e09cf57957be09e2222e8e6be5bf259784aa64767b44984743483b68a59ef"
   }
 }
