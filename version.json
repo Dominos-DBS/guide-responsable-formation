@@ -1,6 +1,12 @@
 {
-  "version": "0.9.2",
+  "version": "0.9.3",
   "releases": [
+    {
+      "version": "0.9.3",
+      "notes": [
+        "Dégradé blanc, bleu et vert dans le coin inférieur gauche. Le logo ouvre le site DBS dans un nouvel onglet."
+      ]
+    },
     {
       "version": "0.9.2",
       "notes": [
@@ -356,8 +362,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.9.2",
-    "size": 6865260,
-    "sha256": "6c381e9420cf5dd144b9239292f811f1744bfc02ac4bd2bfca78ddb0e4ae5a09"
+    "version": "0.9.3",
+    "size": 6867115,
+    "sha256": "c3de62186f44db0e79001567095c8be20c997a5aaf16737efa66defbfe817885"
   }
 }
