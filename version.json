@@ -1,6 +1,12 @@
 {
-  "version": "0.18.26",
+  "version": "0.18.27",
   "releases": [
+    {
+      "version": "0.18.27",
+      "notes": [
+        "Aide par rubrique au survol et au clavier. Le bouton Aide affiche aussi la liste des rubriques sur mobile."
+      ]
+    },
     {
       "version": "0.18.26",
       "notes": [
@@ -331,8 +337,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.26",
-    "size": 6820015,
-    "sha256": "828d558d28774ac69b2555c6df46f5adfd5c8d94ebb441b8df27bb0c86ae6554"
+    "version": "0.18.27",
+    "size": 6827364,
+    "sha256": "3369d75979b7adf347f3ccf0490d4e5a29bd96c89913b28b35326c91736f135c"
   }
 }
