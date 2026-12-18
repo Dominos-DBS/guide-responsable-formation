@@ -1,6 +1,12 @@
 {
-  "version": "0.18.18",
+  "version": "0.18.19",
   "releases": [
+    {
+      "version": "0.18.19",
+      "notes": [
+        "Dossier CNFCPP : Crédit d’impôt et Droits de tirage, pièces annuelles et par session, chemins locaux, copies et contrôle accompagné."
+      ]
+    },
     {
       "version": "0.18.18",
       "notes": [
@@ -283,8 +289,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.18",
-    "size": 3142656,
-    "sha256": "96dfebc61ec9cb08399865074c3cc0cae5c0d5ff3860490eca3da8cb3c014d9b"
+    "version": "0.18.19",
+    "size": 3155783,
+    "sha256": "df57d84cecf9f678d4ef0d106688770f2089fa253580447d196e6c064e29e55a"
   }
 }
