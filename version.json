@@ -1,6 +1,12 @@
 {
-  "version": "0.18.11",
+  "version": "0.18.12",
   "releases": [
+    {
+      "version": "0.18.12",
+      "notes": [
+        "En mode démo, les cinq cas pratiques se trouvent dans Évaluations → Cas pratiques, et non sur la page d’accueil."
+      ]
+    },
     {
       "version": "0.18.11",
       "notes": [
@@ -240,8 +246,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.18.11",
-    "size": 3010812,
-    "sha256": "15477c2b461d47c2118ab3a2652a9a68d075f108f5773384dd7bb9417e3b2282"
+    "version": "0.18.12",
+    "size": 3011382,
+    "sha256": "fe74aae66bee155b3074d746f6ae5b334eb40965da9c5e983c7709d391537dec"
   }
 }
