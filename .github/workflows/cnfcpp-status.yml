@@ -1,0 +1,38 @@
+name: CNFCPP official-source status
+on:
+  schedule:
+    - cron: '17 5,17 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cnfcpp-status
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check pinned catalogue and official procedure sources
+        shell: bash
+        run: python3 cnfcpp-monitor/check.py --baseline cnfcpp-monitor/baseline.json --status "$RUNNER_TEMP/cnfcpp-status.json"
+      - name: Publish only public status JSON on dedicated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin cnfcpp-status >/dev/null 2>&1; then
+            git fetch origin cnfcpp-status
+            git switch -C cnfcpp-status FETCH_HEAD
+          else
+            git switch --orphan cnfcpp-status
+          fi
+          cp "$RUNNER_TEMP/cnfcpp-status.json" cnfcpp-status.json
+          git add -- cnfcpp-status.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Observe official CNFCPP sources'
+            git push origin HEAD:refs/heads/cnfcpp-status
+          fi
+

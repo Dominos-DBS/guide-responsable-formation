@@ -1,6 +1,12 @@
 {
-  "version": "0.19.4",
+  "version": "0.19.5",
   "releases": [
+    {
+      "version": "0.19.5",
+      "notes": [
+        "Édition 0.9.9 Bêta : cloche compacte ; sessions réalisées dans les évaluations ; bibliothèque des formulaires officiels CNFCPP avec préremplissage contrôlé."
+      ]
+    },
     {
       "version": "0.19.4",
       "notes": [
@@ -398,8 +404,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.19.4",
-    "size": 6980077,
-    "sha256": "16ace6879aea9a447877fe2d8a0c0b01183b7e25fb54ce8744683b13f12d41c2"
+    "version": "0.19.5",
+    "size": 11544407,
+    "sha256": "1226b6785c856b74c12dde10714d198eaf3f25070b03bf95a655575603bfd1bc"
   }
 }
