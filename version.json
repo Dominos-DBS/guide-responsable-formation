@@ -1,6 +1,12 @@
 {
-  "version": "0.19.2",
+  "version": "0.19.3",
   "releases": [
+    {
+      "version": "0.19.3",
+      "notes": [
+        "Édition 0.9.7 Bêta : parcours de formation guidé, tableau de bord orienté actions, interfaces allégées et meilleure ergonomie mobile."
+      ]
+    },
     {
       "version": "0.19.2",
       "notes": [
@@ -386,8 +392,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.19.2",
-    "size": 6904646,
-    "sha256": "60addb9b0f33bd3af2688fed023be01337cb1ef3e3584683529b566f0181e225"
+    "version": "0.19.3",
+    "size": 6962035,
+    "sha256": "1bd7d94a3791e9fd622ddb5a07edd5d7f7b428a2bc0197748932e5581210c361"
   }
 }
