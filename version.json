@@ -1,6 +1,12 @@
 {
-  "version": "0.19.1",
+  "version": "0.19.2",
   "releases": [
+    {
+      "version": "0.19.2",
+      "notes": [
+        "Édition 0.9.6 Bêta : socle commun web et local, contrôles du cycle de formation et renforcement de la confidentialité."
+      ]
+    },
     {
       "version": "0.19.1",
       "notes": [
@@ -380,8 +386,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.19.1",
-    "size": 6887900,
-    "sha256": "540e09cf57957be09e2222e8e6be5bf259784aa64767b44984743483b68a59ef"
+    "version": "0.19.2",
+    "size": 6904646,
+    "sha256": "60addb9b0f33bd3af2688fed023be01337cb1ef3e3584683529b566f0181e225"
   }
 }

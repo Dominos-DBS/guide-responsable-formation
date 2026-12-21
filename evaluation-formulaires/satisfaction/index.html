@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <title>Évaluation de satisfaction</title>
 <style>
 [hidden]{display:none!important}
@@ -135,7 +135,7 @@ body[data-active-tone=fresh]{--scene:#dbf4e7}body[data-active-tone=steady]{--sce
  .questions legend{line-height:1.32}
  #guide-save-satisfaction .actions button{width:100%}
 }
-</style></head>
+</style><meta name="referrer" content="no-referrer"><script>if(window.top!==window.self){document.documentElement.style.display="none";window.addEventListener("DOMContentLoaded",()=>{document.body.replaceChildren(document.createTextNode("Open this form directly in a browser."));document.documentElement.style.display="";},{once:true});}</script><meta name="referrer" content="no-referrer"><style>#collect-actions{display:flex;flex-wrap:wrap;gap:10px}#collect-actions button{min-height:44px}#collect-send{flex:1 1 160px}#clear{margin-inline-start:auto;background:#fff;color:#8b2938;border:1px solid #8b2938}#collect-status{font-weight:600}#collect-send:disabled{opacity:.55}@media print{#collect-actions,#collect-status,#collect-recheck{display:none!important}}</style></head>
 <body><main>
 <header class="hero"><nav class="mode screen-only" aria-label="Point de vue"><a id="mode-participant" href="./index.html" aria-current="page">👥 Participant</a><a id="mode-formateur" href="./formateur.html">🎓 Formateur</a></nav><nav class="language screen-only" aria-label="Langue / Language / اللغة"><button type="button" lang="fr" data-lang="fr" aria-pressed="true">FR · Français</button><button type="button" lang="ar" data-lang="ar" aria-pressed="false">العربية</button><button type="button" lang="en" data-lang="en" aria-pressed="false">EN · English</button></nav><div class="eyebrow"><span aria-hidden="true">✨</span> <span id="hero-eyebrow">Fiche participant</span></div><h1>Évaluation de satisfaction</h1><span lang="ar" dir="rtl">تقييم الرضا عن التدريب</span><p id="hero-intro" class="muted screen-only">Votre avis nous aide à améliorer la prochaine formation. Faites défiler la fiche, choisissez vos réponses et retrouvez votre bilan à la fin.</p><div class="welcome-flow screen-only" aria-hidden="true"><span id="flow-0">🗂️ 6 chapitres</span><span id="flow-1">🙂 9 questions</span><span id="flow-2">🕸️ Bilan en un coup d’œil</span></div><a class="start screen-only" id="start" href="#session-info">Commencer ↓</a><div class="docmeta"><span><b id="ref-label">Réf.</b> : FORM-EVAL-01</span><span><b id="version-label">Version</b> : 1.9</span><span><b id="revision-label">Date de révision</b> : <time datetime="2026-12-15">15/12/2026</time></span></div></header>
 <form id="evaluation" autocomplete="off"><aside class="journey screen-only" id="journey" aria-labelledby="journey-title"><div class="journey-head"><strong id="journey-title">Progression</strong><bdi id="journey-percent">0 %</bdi></div><progress id="progress" aria-label="Questions répondues" max="9" value="0"></progress><div class="journey-caption"><span id="journey-count">0 / 9 réponses</span><span id="journey-active">Session</span></div><nav id="chapter-nav" aria-label="Chapitres"><ol><li><a href="#session-info" id="chapter-0" aria-label="Session" aria-current="step"><span class="bubble" aria-hidden="true"><span class="chapter-num">1</span></span><span class="chapter-name">Session</span><small class="chapter-status"></small></a></li><li><a href="#section-organisation" id="chapter-1" aria-label="Organisation"><span class="bubble" aria-hidden="true"><span class="chapter-num">2</span></span><span class="chapter-name">Organisation</span><small class="chapter-status"></small></a></li><li><a href="#section-objectifs_pratique" id="chapter-2" aria-label="Objectifs"><span class="bubble" aria-hidden="true"><span class="chapter-num">3</span></span><span class="chapter-name">Objectifs</span><small class="chapter-status"></small></a></li><li><a href="#section-animation" id="chapter-3" aria-label="Animation"><span class="bubble" aria-hidden="true"><span class="chapter-num">4</span></span><span class="chapter-name">Animation</span><small class="chapter-status"></small></a></li><li><a href="#section-supports" id="chapter-4" aria-label="Supports"><span class="bubble" aria-hidden="true"><span class="chapter-num">5</span></span><span class="chapter-name">Supports</span><small class="chapter-status"></small></a></li><li><a href="#section-utilite" id="chapter-5" aria-label="Utilité"><span class="bubble" aria-hidden="true"><span class="chapter-num">6</span></span><span class="chapter-name">Utilité</span><small class="chapter-status"></small></a></li><li><a href="#section-appreciation" id="chapter-6" aria-label="Appréciation"><span class="bubble" aria-hidden="true"><span class="chapter-num">7</span></span><span class="chapter-name">Appréciation</span><small class="chapter-status"></small></a></li><li><a href="#summary-info" id="chapter-7" aria-label="Bilan"><span class="bubble" aria-hidden="true"><span class="chapter-num">8</span></span><span class="chapter-name">Bilan</span><small class="chapter-status"></small></a></li></ol></nav><p id="journey-note">Une section à la fois.</p></aside><div class="sheet">
@@ -182,8 +182,8 @@ body[data-active-tone=fresh]{--scene:#dbf4e7}body[data-active-tone=steady]{--sce
 <label for="signed-on">Date de l’évaluation <span lang="ar" dir="rtl">تاريخ التقييم</span><input id="signed-on" name="signed-on" type="date"><span class="print-value" data-for="signed-on"></span></label>
 <label for="signature">Signature du participant <span lang="ar" dir="rtl">توقيع المشارك</span><input id="signature" name="signature" type="text" dir="auto" placeholder="Nom saisi ou signature sur papier"><span class="print-value" data-for="signature" dir="auto"></span></label>
 </div></section>
-<section id="guide-save-satisfaction" class="card screen-only" hidden><h2 id="gs-title">Enregistrer dans Guide Formation</h2><label id="gs-roster-label" for="gs-roster">Participant inscrit</label><select id="gs-roster"><option id="gs-empty" value="">Choisir le participant</option></select><div class="actions"><button id="gs-save" class="primary" type="button" data-stage="valid">Enregistrer la réponse</button><span id="gs-draft" hidden></span><span id="gs-validate" hidden></span></div><p id="gs-result" role="status"></p></section><div class="actions"><button class="primary" id="print" type="button">Imprimer / Enregistrer en PDF<span lang="ar" dir="rtl">طباعة / حفظ بصيغة PDF</span></button><button id="csv" type="button">Exporter la réponse en CSV</button><button id="clear" type="button">Effacer le formulaire<span lang="ar" dir="rtl">مسح النموذج</span></button></div>
-<p class="foot muted screen-only">Aucune donnée n’est envoyée ni enregistrée par ce formulaire. Pour garder une copie, imprimez-la ou choisissez « Enregistrer en PDF » dans la fenêtre d’impression.<span lang="ar" dir="rtl">لا يرسل هذا النموذج البيانات ولا يحفظها. للاحتفاظ بنسخة، اطبعها أو احفظها بصيغة PDF.</span></p>
+<section id="guide-save-satisfaction" class="card screen-only" hidden><h2 id="gs-title">Enregistrer dans Guide Formation</h2><label id="gs-roster-label" for="gs-roster">Participant inscrit</label><select id="gs-roster"><option id="gs-empty" value="">Choisir le participant</option></select><div class="actions"><button id="gs-save" class="primary" type="button" data-stage="valid">Enregistrer la réponse</button><span id="gs-draft" hidden></span><span id="gs-validate" hidden></span></div><p id="gs-result" role="status"></p></section><div class="actions screen-only" id="collect-actions"><button class="primary" id="collect-send" type="button" disabled>Envoyer</button><button id="print" type="button">Imprimer / Enregistrer en PDF<span lang="ar" dir="rtl">طباعة / حفظ بصيغة PDF</span></button><button id="csv" type="button">Exporter la réponse en CSV</button><button id="clear" type="button">Effacer le formulaire<span lang="ar" dir="rtl">مسح النموذج</span></button></div>
+<p id="collect-status" class="screen-only" role="status">Collecte en ligne uniquement.</p><button id="collect-recheck" class="screen-only" type="button" hidden>Vérifier la réception</button><p class="foot muted screen-only">Aucune donnée n’est envoyée ni enregistrée par ce formulaire. Pour garder une copie, imprimez-la ou choisissez « Enregistrer en PDF » dans la fenêtre d’impression.<span lang="ar" dir="rtl">لا يرسل هذا النموذج البيانات ولا يحفظها. للاحتفاظ بنسخة، اطبعها أو احفظها بصيغة PDF.</span></p>
 <p id="status" class="foot screen-only" role="status"></p></div></form></main>
 <script>
 'use strict';
@@ -457,10 +457,10 @@ for(const button of guideSaveArea.querySelectorAll('button[data-stage]'))button.
  if(!guideArchiveLinked)return;
  const data=new FormData(form), stage=button.dataset.stage;
  const fields=Object.fromEntries(['liked','comment','signature','attendance','participant','trainer'].map(k=>[k,data.get(k)||'']));
- parent.postMessage({type:'dsf-guide-save-response',record:{state:stage,date:data.get('signed-on'),ratings:qs.map((_,i)=>data.get('q'+(i+1))||''),fields,attendanceId:document.getElementById('gs-roster').value}},'*');
+ void({type:'dsf-guide-save-response',record:{state:stage,date:data.get('signed-on'),ratings:qs.map((_,i)=>data.get('q'+(i+1))||''),fields,attendanceId:document.getElementById('gs-roster').value}},'*');
 });
 window.addEventListener('message',ev=>{
- if(ev.source!==parent)return;
+ if(true||ev.source!==parent)return;
  if(ev.data?.type==='dsf-satisfaction-context')receiveArchiveContext(ev.data);
  if(ev.data?.type==='dsf-guide-save-result')document.getElementById('gs-result').textContent=ev.data.message;
 });
@@ -468,12 +468,12 @@ window.addEventListener('message',ev=>{
 
 document.querySelector('.mode').addEventListener('click',event=>{
  const link=event.target.closest('a');
- if(!link||parent===window)return;
+ if(true||!link||parent===window)return;
  event.preventDefault();
- parent.postMessage({type:'dsf-satisfaction-switch',mode:link.id.slice(5),lang:language},'*');
+ void({type:'dsf-satisfaction-switch',mode:link.id.slice(5),lang:language},'*');
 });
 window.addEventListener('message',event=>{
- if(event.source!==parent)return;
+ if(true||event.source!==parent)return;
  if(event.data?.type==='dsf-satisfaction-context'){
   for(const [key,value] of Object.entries(event.data.meta||{})){const field=document.getElementById(key);if(field&&value&&!field.value)field.value=value;}
   sync();return;
@@ -482,4 +482,24 @@ window.addEventListener('message',event=>{
  const lang=event.data.lang;
  if(['fr','ar','en'].includes(lang) && lang!==language)translate(lang);
 });
+</script><script id="dsf-first-party-collect">
+(()=>{'use strict';
+const $=id=>document.getElementById(id),form=$('evaluation'),send=$('collect-send'),info=$('collect-status'),retry=$('collect-recheck'),foot=document.querySelector('.foot.muted.screen-only');
+const invites=new URLSearchParams(location.hash.slice(1)).getAll('invite'),token=invites.length===1?invites[0]:'',hasInvite=invites.length>0,role='participant', valid=/^[A-Za-z0-9_-]{43}$/.test(token),secure=location.origin==='https://formation-direct.dominos-dbs.com';
+let ready=false,stored=false,busy=false,phase='offline';
+const messages={fr:['Envoyer','Vérifier la réception','En ligne uniquement : utilisez le lien individuel fourni. Conservez sinon un PDF ou CSV.','Vérification du lien…','Session liée. Seul le bouton Envoyer transmet vos réponses.','Merci. Votre réponse a bien été enregistrée.','Invitation invalide ou inaccessible. Demandez un nouveau lien.','Répondez à toutes les questions et indiquez une date valide.','Transmission en cours…','Impossible de confirmer la réception. Vérifiez ou conservez une copie.'],en:['Send','Check receipt','Online only: use the individual invitation. Otherwise keep a PDF or CSV.','Checking invitation…','Session linked. Responses are sent only when you select Send.','Thank you. Your response was recorded.','Invitation invalid or unavailable. Ask for a new link.','Answer every question and enter a valid date.','Sending…','Receipt not confirmed. Check again or keep a copy.'],ar:['إرسال','التحقق من الاستلام','عبر الإنترنت فقط: افتح الرابط الفردي أو احفظ نسخة PDF أو CSV.','جار التحقق من الدعوة…','تم ربط الدورة. ترسل الإجابات عند الضغط على إرسال فقط.','شكرًا، تم تسجيل إجابتك.','الدعوة غير صالحة أو غير متاحة. اطلب رابطًا جديدًا.','أجب عن جميع الأسئلة وأدخل تاريخًا صالحًا.','جار الإرسال…','تعذر تأكيد الاستلام. تحقق أو احفظ نسخة.']};
+const states={offline:2,loading:3,ready:4,stored:5,invalid:6,missing:7,sending:8,uncertain:9};
+function render(){const t=messages[document.documentElement.lang]||messages.fr;send.textContent=t[0];retry.textContent=t[1];info.textContent=t[states[phase]];send.disabled=!(ready&&!stored&&!busy&&navigator.onLine);retry.hidden=!hasInvite||!valid||!secure||stored||busy||!['invalid','uncertain','offline'].includes(phase);if(foot)foot.textContent='PDF / CSV · copie personnelle / personal copy / نسخة شخصية'}
+async function api(method,body){const opts={method,credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',headers:{Accept:'application/json'}};if(body){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(body)}const r=await fetch('/api/collect/'+token,opts);if(!r.ok)throw Error('http');return r.json()}
+async function verify(uncertain=false){ready=false;busy=true;phase='loading';render();if(!valid||!secure||!navigator.onLine){busy=false;phase=hasInvite?'invalid':'offline';render();return}
+ try{const m=await api('GET');if(m.kind!==role||!m.session||typeof m.stored!=='boolean')throw Error('invalid');stored=m.stored;
+ for(const [id,key] of Object.entries({'theme':'theme','session-date':'dates','lot':'lot','provider':'provider','trainer':'trainer','place':'place'})){const e=$(id);if(e&&typeof m.session[key]==='string'){e.value=e.defaultValue=m.session[key];e.readOnly=true}}
+ ready=!stored;phase=stored?'stored':'ready';try{if(typeof sync==='function')sync()}catch{}
+ }catch{phase=uncertain?'uncertain':'invalid'}finally{busy=false;render()}}
+send.onclick=async()=>{if(!ready||busy||stored)return;const d=new FormData(form),ratings=Array.from({length:role==='participant'?9:6},(_,i)=>d.get('q'+(i+1))),date=d.get('signed-on');if(ratings.some(v=>!['1','2','3','4','na'].includes(v))||role==='participant'&&ratings.at(-1)==='na'||typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)){phase='missing';render();return}
+ const fields={};for(const k of ['liked','comment','signature','attendance','participant','trainer'])fields[k]=String(d.get(k)||'');
+ busy=true;phase='sending';render();try{const out=await api('POST',{ratings,date,fields});if(out.stored!==true)throw Error('receipt');stored=true;ready=false;phase='stored'}catch{await verify(true)}finally{busy=false;render()}};
+retry.onclick=()=>verify(true);if(hasInvite){for(const id of ['mode-participant','mode-formateur','guide-save-satisfaction']){const e=$(id);if(e)e.hidden=true}for(const id of ['theme','session-date','lot','provider','trainer','place']){const e=$(id);if(e)e.readOnly=true}}
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});window.addEventListener('offline',()=>{ready=false;if(!stored)phase='offline';render()});window.addEventListener('online',()=>{if(hasInvite&&!stored)verify()});render();if(hasInvite)verify();
+})();
 </script></body></html>
