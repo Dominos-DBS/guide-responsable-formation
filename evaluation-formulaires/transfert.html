@@ -324,7 +324,7 @@ flow.m[0]=flow.m[0].filter(d=>d.key!=='target');
 flow.r[0]=flow.r[0].filter(d=>d.key!=='expectedChange');
 function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 states.common.date=today();initRef();
-function chapters(){return [role==='m'?[...shared,M[0][0]]:role==='r'?[...shared,respondent]:shared,...flow[role]]}
+const reviewerFunction=f('companyFunction','Fonction dans l’entreprise','Job title / company function','الوظيفة داخل المؤسسة','text',true);const learnerReviewer=f('learnerReviewer','Nom et prénom de l’évaluateur','Evaluator full name','اسم ولقب المقيّم','text',true);function chapters(){return [[...shared,role==='m'?M[0][0]:role==='r'?respondent:learnerReviewer,reviewerFunction],...flow[role]]}
 const sections=['sec1','sec2','sec3','sec4','decision'];
 const visible=d=>!d.when||d.when(states[role]);const vals=d=>states[shared.includes(d)?'common':role];const isFilled=d=>{const v=vals(d)[d.key];return Array.isArray(v)?!!v.length:String(v??'').trim()!==''};
 function field(d){
@@ -447,15 +447,16 @@ function validate(){
  return true;
 }
 el('form').addEventListener('input',()=>el('form').elements.namedItem('due')?.setCustomValidity(''));
-el('finish').onclick=()=>{if(validate()){done[role]=true;refresh();el('message').textContent=L(t.validated)}};
+el('finish').onclick=()=>{if(validate()){done[role]=true;refresh();el('message').textContent=L(t.validated);}};
 const chosen=d=>{const v=vals(d)[d.key];const read=x=>d.opts?(d.opts.find(o=>o[0]===x)?L(d.opts.find(o=>o[0]===x)[1]):''):String(x??'');return Array.isArray(v)?v.map(read).join(' · '):read(v)};
 function preparePrint(){
  el('printout').innerHTML='<h2>'+esc(L(t[role]))+' · '+esc(L(done[role]?['Validé','Validated','معتمد']:['Brouillon','Draft','مسودة']))+'</h2><p>'+esc(currentSummary()[1])+'</p>'+refSummaryHtml()+chapters().map((ds,i)=>'<h3>'+esc(L(t[sections[i]]))+'</h3>'+ds.filter(d=>visible(d)&&isFilled(d)).map(d=>'<div><strong>'+esc(L(d.label))+'</strong><p>'+esc(chosen(d))+'</p></div>').join('')).join('');
 }
 el('print').onclick=()=>{preparePrint();window.print()};window.addEventListener('beforeprint',preparePrint);
-el('copy').onclick=()=>{
+function transferPacket(){states[role].companyFunction=(states[role].companyFunction||'').trim();
  const sectionsData=chapters().map((ds,i)=>({chapter:sections[i],label:L(t[sections[i]]),answers:ds.filter(d=>visible(d)&&isFilled(d)).map(d=>({key:d.key,label:L(d.label),value:vals(d)[d.key],display:chosen(d)}))}));
- const obj={form:'GF-EVAL-02',version:'0.6',lang,role:roleName[role],state:done[role]?'validated':'draft',summary:currentSummary()[1],reference:referenceExport(),sections:sectionsData};
+ return {form:'GF-EVAL-02',version:'0.7',lang,role:roleName[role],state:done[role]?'validated':'draft',identity:{name:(states[role][role==='m'?'reviewer':role==='r'?'requester':'learnerReviewer']||'').trim(),companyFunction:(states[role].companyFunction||'').trim()},summary:currentSummary()[1],reference:referenceExport(),sections:sectionsData};}
+el('copy').onclick=()=>{ const obj=transferPacket();
  const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Evaluation-transfert-des-acquis-'+obj.role+'-'+(states.common.date||today())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);el('message').textContent=L(t.draft);
 };
 el('reset').onclick=()=>{if(confirm(L(t.resetAsk))){states[role]={};done[role]=false;render()}};

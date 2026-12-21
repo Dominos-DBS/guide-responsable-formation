@@ -1,6 +1,18 @@
 {
-  "version": "0.19.6",
+  "version": "0.19.8",
   "releases": [
+    {
+      "version": "0.19.8",
+      "notes": [
+        "Édition 0.9.12 Bêta : tableau de bord simplifié, aide au démarrage escamotable, indicateurs de participation clarifiés et masquage du budget."
+      ]
+    },
+    {
+      "version": "0.19.7",
+      "notes": [
+        "Édition 0.9.11 Bêta : résultats par type et rôle, identité de l’évaluateur de transfert, fiches JSON validées et recaps séparés."
+      ]
+    },
     {
       "version": "0.19.6",
       "notes": [
@@ -410,8 +422,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.19.6",
-    "size": 11568999,
-    "sha256": "d39452dde83092833f588b44ea90a1195e70626bcef4f531b500e66529b9a4d9"
+    "version": "0.19.8",
+    "size": 11598683,
+    "sha256": "48f10a14b2d8194387de81742df37f422f8c95137df6112067b72434bd32dc7b"
   }
 }
