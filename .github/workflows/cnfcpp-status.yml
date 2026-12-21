@@ -29,8 +29,13 @@ jobs:
           else
             git switch --orphan cnfcpp-status
           fi
-          cp "$RUNNER_TEMP/cnfcpp-status.json" cnfcpp-status.json
-          git add -- cnfcpp-status.json
+          # Record access failures without discarding a dated verified observation.
+          cp "$RUNNER_TEMP/cnfcpp-status.json" cnfcpp-attempt.json
+          if python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1]))["status"]=="unavailable")' "$RUNNER_TEMP/cnfcpp-status.json" || [ ! -f cnfcpp-status.json ]; then
+            cp "$RUNNER_TEMP/cnfcpp-status.json" cnfcpp-status.json
+            git add -- cnfcpp-status.json
+          fi
+          git add -- cnfcpp-attempt.json
           if ! git diff --cached --quiet; then
             git commit -m 'Observe official CNFCPP sources'
             git push origin HEAD:refs/heads/cnfcpp-status
