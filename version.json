@@ -1,6 +1,12 @@
 {
-  "version": "0.19.3",
+  "version": "0.19.4",
   "releases": [
+    {
+      "version": "0.19.4",
+      "notes": [
+        "Édition 0.9.8 Bêta : centre de notifications, échéances des formations et évaluations, suivi des pièces CNFCPP et relances e-mail / WhatsApp à relire avant envoi."
+      ]
+    },
     {
       "version": "0.19.3",
       "notes": [
@@ -392,8 +398,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.19.3",
-    "size": 6962035,
-    "sha256": "1bd7d94a3791e9fd622ddb5a07edd5d7f7b428a2bc0197748932e5581210c361"
+    "version": "0.19.4",
+    "size": 6980077,
+    "sha256": "16ace6879aea9a447877fe2d8a0c0b01183b7e25fb54ce8744683b13f12d41c2"
   }
 }
