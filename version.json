@@ -1,6 +1,12 @@
 {
-  "version": "0.19.8",
+  "version": "0.19.9",
   "releases": [
+    {
+      "version": "0.19.9",
+      "notes": [
+        "Édition 0.9.13 Bêta : masse salariale annuelle par exercice dans le profil de l’entreprise, accès direct depuis le budget et données de démonstration fictives. L’effort de formation reste calculé et masqué avec les montants."
+      ]
+    },
     {
       "version": "0.19.8",
       "notes": [
@@ -422,8 +428,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.19.8",
-    "size": 11598683,
-    "sha256": "48f10a14b2d8194387de81742df37f422f8c95137df6112067b72434bd32dc7b"
+    "version": "0.19.9",
+    "size": 11602080,
+    "sha256": "79f23e2bc954628611e6f1b25851c785bbddb4129f67e8016d3808e7d19d1259"
   }
 }
