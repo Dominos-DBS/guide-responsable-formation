@@ -1,6 +1,12 @@
 {
-  "version": "0.19.5",
+  "version": "0.19.6",
   "releases": [
+    {
+      "version": "0.19.6",
+      "notes": [
+        "Édition 0.9.10 Bêta : trois étapes d’évaluation, bibliothèque de modèles, état des réponses, analyses et décisions motivées."
+      ]
+    },
     {
       "version": "0.19.5",
       "notes": [
@@ -404,8 +410,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.19.5",
-    "size": 11544407,
-    "sha256": "1226b6785c856b74c12dde10714d198eaf3f25070b03bf95a655575603bfd1bc"
+    "version": "0.19.6",
+    "size": 11568999,
+    "sha256": "d39452dde83092833f588b44ea90a1195e70626bcef4f531b500e66529b9a4d9"
   }
 }
