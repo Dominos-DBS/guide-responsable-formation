@@ -1,6 +1,13 @@
 {
-  "version": "0.19.19",
+  "version": "0.19.20",
   "releases": [
+    {
+      "version": "0.19.20",
+      "notes": [
+        "Vue d’ensemble : illustration visible indépendamment du tableau de bord et de l’aide dépliable.",
+        "Rotation limitée aux quatre scènes de la même salle de formation. Titre de navigation simplifié."
+      ]
+    },
     {
       "version": "0.19.19",
       "notes": [
@@ -529,8 +536,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.19.19",
-    "size": 11920576,
-    "sha256": "97fa5b8c31aae5189a2722c59fb430561ec2eb8506201561ed47a133d76b19b6"
+    "version": "0.19.20",
+    "size": 11803815,
+    "sha256": "a7b3428ac094c7a898dfd7374ae273c401bb64ebf27555ffc4c74e42a614e43c"
   }
 }
