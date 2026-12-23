@@ -1,6 +1,13 @@
 {
-  "version": "0.19.18",
+  "version": "0.19.19",
   "releases": [
+    {
+      "version": "0.19.19",
+      "notes": [
+        "Vue d’ensemble : intégration de la quatrième formatrice dans la rotation des illustrations.",
+        "Titre du bandeau simplifié : Guide Formation."
+      ]
+    },
     {
       "version": "0.19.18",
       "notes": [
@@ -522,8 +529,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.19.18",
-    "size": 11712101,
-    "sha256": "517a9b9819bd7502d65fb210321558640e8e4212ed372ff47003818483c3843d"
+    "version": "0.19.19",
+    "size": 11920576,
+    "sha256": "97fa5b8c31aae5189a2722c59fb430561ec2eb8506201561ed47a133d76b19b6"
   }
 }
