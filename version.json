@@ -1,6 +1,100 @@
 {
-  "version": "0.19.9",
+  "version": "0.19.18",
   "releases": [
+    {
+      "version": "0.19.18",
+      "notes": [
+        "Correction du transfert : distinguer les réponses reçues, exploitables, non observées et les preuves mesurées ; les historiques incomplets restent consultables.",
+        "Détection triangulée, projets stratégiques, trois niveaux d’objectifs et plan d’évaluation approuvé avant consultation.",
+        "Fiches DBS acquis et impact HTML/PDF, retours personnalisés PDF ; résultats distincts des appréciations déclarées.",
+        "Planification triennale, préparation tripartite, historique contractuel et passeport formation ; vue ciblée par session.",
+        "Bilan annuel enrichi, scénarios ROI et bénéfice/coût documentés, auto-audit et grilles adaptables.",
+        "Collecte en ligne préparée et vérifiée en environnement de test selon les capacités disponibles ; hébergement non activé."
+      ]
+    },
+    {
+      "version": "0.19.17",
+      "notes": [
+        "Expression des besoins: formulaire harmonisé, retours structurés, analyse et recommandations à confirmer.",
+        "Formulaires d'évaluation et de besoins: partage HTML/PDF, retour des réponses et rattachement au bon dossier, local sans transmission automatique.",
+        "Contrôles des doublons, du rôle, du lot et des réponses; lecture des copies et revue des données incertaines.",
+        "Préparation opérationnelle: cohérence besoin/objectifs et validité des échelles; historique de réception et cas sans participants.",
+        "Compression sans perte des formulaires intégrés; mise à jour compatible et même version hors ligne."
+      ]
+    },
+    {
+      "version": "0.19.16",
+      "notes": [
+        "Restauration: remplacement intégral sans mélange des données, détection des entrées d'archive en double.",
+        "Compétences et décisions: preuve, historique et révision; diagnostic et acquis cohérents.",
+        "Achats: revalidation de l'attribution après modification des qualifications; conservation du cahier des charges gelé.",
+        "Personnel et sessions: dates cohérentes, recherche, filtres et pagination; alertes distinguant participation nulle et inconnue.",
+        "Dossier CNFCPP: choix du régime, liaison des pièces et des modèles, aide et contrôles renforcés.",
+        "Bilan annuel: export consolidé, contrôles des montants et limites de calcul."
+      ]
+    },
+    {
+      "version": "0.19.15",
+      "notes": [
+        "Cahiers des charges : modèles adaptables, prérequis et acquis attendus approuvés, objectifs et critères mesurables.",
+        "Achats : qualification des organismes et formateurs, comparaison documentée des offres, décision et validation traçables, suivi de commande et réception.",
+        "Revalidation après modification des besoins, des critères ou des décisions; conservation des preuves historiques.",
+        "Analyse : bornes et unités des scores, participation et couverture incertaines, conclusions prudentes.",
+        "CNFCPP : détection des dates contradictoires, contexte documentaire et montant monétaire.",
+        "Protection : contrôle des nouveaux liens aux salariés archivés, indication de capacité locale, notifications mobiles simplifiées."
+      ]
+    },
+    {
+      "version": "0.19.14",
+      "notes": [
+        "Coffre local requis pour les données réelles, migration et sauvegarde protégées, verrouillage des onglets et gestion des données individuelles.",
+        "Diagnostic documenté, hypothèses explicites, échelles d’acquis et qualité des preuves ; conclusions provisoires en cas de couverture insuffisante.",
+        "Formation interne intégrée à la réalisation ; historique daté des modifications et contrôles de revalidation.",
+        "Lecture CNFCPP partielle signalée ; contrôles locaux de structure des fichiers et protection renforcée des chemins de fichiers.",
+        "Formulaires plus clairs et adaptés au mobile ; notices des bibliothèques vérifiées complétées."
+      ]
+    },
+    {
+      "version": "0.19.13",
+      "notes": [
+        "Démonstration isolée en mémoire : restauration des sauvegardes réservée à l’espace réel ; gestion explicite des anciennes copies non chiffrées, sauvegardes et stockage local.",
+        "Diagnostic des besoins et fiabilité des évaluations : comparabilité des mesures, validation des dates et identités, dénominateurs, décisions et revue externe étayées.",
+        "Pilotage opérationnel : distinction entre approbation provisoire et préparation, suivi des présences partielles et des heures, preuves d’impact et suites non formatives.",
+        "CNFCPP et confidentialité : aucun chemin local structuré transmis en ligne, relances nominatives sur choix explicite, contrôles de version partiels et lecture documentaire signalés.",
+        "Interface : accès directs à la protection et aux sauvegardes, import et navigation simplifiés, ergonomie tactile améliorée.",
+        "Construction reproductible et contrôle de l’intégrité ; collecte en ligne, VPS et signature de production restent non activés."
+      ]
+    },
+    {
+      "version": "0.19.12",
+      "notes": [
+        "Audit indépendant : fiabilisation de la récupération des sauvegardes chiffrées, alertes de sauvegarde et avertissements de remplacement ; aucune réinstallation forcée.",
+        "Relecture IA : masquage renforcé des identifiants connus, prévisualisation et confirmation de confidentialité ; revue humaine toujours indispensable.",
+        "Évaluations : saisie MRP accessible pour une nouvelle session, séparation des échelles, preuves et décisions fiabilisées, bilan annuel et exports distinguant les statuts.",
+        "Interface : navigation compacte, commandes mobiles accessibles et espace de travail optimisé ; présentation de la version Bêta conservée.",
+        "CNFCPP : contrôles locaux renforcés et limites de validation explicites ; les fonctions partagées restent réservées au mode en ligne actif.",
+        "Construction reproductible de la version et signature cryptographique préparée ; clé de production et activation non intégrées."
+      ]
+    },
+    {
+      "version": "0.19.11",
+      "notes": [
+        "Édition 0.9.15 Bêta : parcours et navigation simplifiés ; vue mobile compacte, nouveaux besoins et formulaires plus accessibles ; alertes regroupées.",
+        "Évaluation : critères et cibles définissables avant la formation ; couverture individuelle ou collective, rapprochement des fiches et corrections historisées, séparation des rôles.",
+        "Protection locale : coffre chiffré facultatif avec phrase secrète, migration vérifiée et verrouillage ; fichiers exportés à protéger séparément. Relecture IA avec masquage par défaut, liens et pièces jointes mieux contrôlés.",
+        "Suivi administratif : échéances CNFCPP, état des dossiers, alertes de conflit et renouvellement, historique formation, heures déclarées et calendrier.",
+        "Identification DBS sur l’édition et les récapitulatifs ; collecte en ligne partagée non activée dans cette version. Signature de mise à jour préparée mais non activée."
+      ]
+    },
+    {
+      "version": "0.19.10",
+      "notes": [
+        "Édition 0.9.14 Bêta : démonstration fictive enrichie et cohérente sur le cycle complet ; liens des fiches de satisfaction préremplies corrigés ; QR DBS validés, collecte automatique réservée à l’espace partagé actif.",
+        "Exemples de sources de détection : aide au survol après 3 secondes, accessible au clavier et au toucher.",
+        "Aide : icône compacte et accès direct à l’équipe DBS par e-mail ou WhatsApp, sans envoi automatique.",
+        "Contact DBS en tête de l’aide ; icône ? à l’extrême droite après les notifications."
+      ]
+    },
     {
       "version": "0.19.9",
       "notes": [
@@ -428,8 +522,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.19.9",
-    "size": 11602080,
-    "sha256": "79f23e2bc954628611e6f1b25851c785bbddb4129f67e8016d3808e7d19d1259"
+    "version": "0.19.18",
+    "size": 11712101,
+    "sha256": "517a9b9819bd7502d65fb210321558640e8e4212ed372ff47003818483c3843d"
   }
 }
