@@ -1,6 +1,12 @@
 {
-  "version": "0.19.20",
+  "version": "0.19.21",
   "releases": [
+    {
+      "version": "0.19.21",
+      "notes": [
+        "Vue d’ensemble : accueil replié et tableau de bord détaillé ouvert par défaut ; illustration placée en dessous du tableau de bord, hors du panneau repliable."
+      ]
+    },
     {
       "version": "0.19.20",
       "notes": [
@@ -536,8 +542,8 @@
   ],
   "installedUpdate": {
     "file": "guide-responsable-formation-update.bin",
-    "version": "0.19.20",
+    "version": "0.19.21",
     "size": 11803815,
-    "sha256": "a7b3428ac094c7a898dfd7374ae273c401bb64ebf27555ffc4c74e42a614e43c"
+    "sha256": "150d096ff269519f5cebb0edcc8a10df8d009949fa3e2a2c85607a76d4eb8ae0"
   }
 }
